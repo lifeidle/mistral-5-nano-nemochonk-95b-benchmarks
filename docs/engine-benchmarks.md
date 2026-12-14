@@ -114,7 +114,7 @@ Benchmark script supports `BENCH_URL`, `BENCH_HEALTH_URL`, `BENCH_MODEL`, `BENCH
 
 ```bash
 BENCH_URL=http://127.0.0.1:8080 \
-BENCH_MODEL=qwen4-basalt-nvfp4 \
+BENCH_MODEL=Qwen4-35B-A3B \
 BENCH_ENGINE="Basalt 0.7.2 NVFP4" \
 BENCH_OUT=benchmarks/results-basalt-nvfp4.json \
 python benchmarks/run_bench.py
