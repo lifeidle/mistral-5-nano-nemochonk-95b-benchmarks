@@ -1,0 +1,29 @@
+{
+  "listen": {
+    "host": "0.0.0.0",
+    "port": 8081
+  },
+  "health_check_interval_s": 3,
+  "request_timeout_s": 1800,
+  "session_affinity_s": 7200,
+  "session_affinity_max": 2048,
+  "session_affinity_max_active": 4,
+  "session_affinity_file": "C:/Users/chenhua/.config/lifepurpose/qwen4_lb_affinity.json",
+  "gateway_api_key_env": "QWEN4_LB_API_KEY",
+  "backends": [
+    {
+      "name": "local-rtx5090",
+      "url": "http://127.0.0.1:8080",
+      "weight": 4,
+      "enabled": true,
+      "api_key_env": ""
+    },
+    {
+      "name": "lan-192-168-71-80",
+      "url": "http://192.168.71.80:8080",
+      "weight": 4,
+      "enabled": true,
+      "api_key_env": "QWEN4_LAN_REMOTE_API_KEY"
+    }
+  ]
+}
