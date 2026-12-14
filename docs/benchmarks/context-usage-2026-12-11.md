@@ -1,6 +1,6 @@
 # Context usage snapshot — 2026-12-11
 
-Scope: local RTX 5090 Laptop Basalt node only. The remote node at `192.168.71.80` was unavailable during report generation, so no remote distribution is included.
+Scope: local RTX 5090 Laptop Basalt node only. The remote node was unavailable during report generation, so no remote distribution is included.
 
 - Service started: `2026-12-10T08:12:01+00:00`
 - Uptime at snapshot: `15.5 h`
