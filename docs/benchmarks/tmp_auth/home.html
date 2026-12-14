@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specul AI</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%2354d6ff%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2236%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%2304101c%22>S</text></svg>">
+<style>
+:root{--bg:#07101f;--panel:#0d1a30;--line:#1d3556;--text:#eaf2ff;--muted:#94a9c6;--accent:#54d6ff;--good:#51e6a8;--bad:#ff6b7a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 20% 0%,#12294a 0,#07101f 43%,#040914 100%);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:28px 22px 60px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#54d6ff,#7c5cff);color:#04101c;font-size:20px;font-weight:900;box-shadow:0 0 28px rgba(84,214,255,.28)}
+.brand-text{font-size:18px}.brand-dot{color:var(--muted);font-weight:500}
+.panel{margin-top:22px;border:1px solid var(--line);border-radius:18px;background:rgba(13,26,48,.78);padding:26px;box-shadow:0 18px 60px rgba(0,0,0,.32)}
+h1,h2,h3{margin:0 0 14px}h1{font-size:38px;line-height:1.15}h2{font-size:24px}
+.muted{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#09172a}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 14px var(--good)}
+.dot.bad{background:var(--bad);box-shadow:0 0 14px var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(7,16,31,.6)}
+.card .k{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.card .v{margin-top:7px;font-size:18px;font-weight:650}
+input,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line)}
+input{width:min(420px,100%);background:#06101f;color:var(--text)}
+button{border:0;background:linear-gradient(135deg,#54d6ff,#7c5cff);color:#04101c;font-weight:750;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.err{color:var(--bad)}
+</style></head><body><div class="wrap">
+<div class="brand">
+<span class="mark">S</span>
+<span class="brand-text">SPECUL<span class="brand-dot">.com</span></span>
+</div>
+<div class="panel">
+<h1>Specul AI</h1>
+<p class="muted">Qwen4-35B-A3B · 多节点推理服务</p>
+<div class="status"><span class="dot" id="dot"></span><span id="status">正在检测服务状态…</span></div>
+<div class="grid">
+<div class="card"><div class="k">模型</div><div class="v">Qwen4-35B-A3B</div></div>
+<div class="card"><div class="k">API 入口</div><div class="v">/v1</div></div>
+<div class="card"><div class="k">鉴权</div><div class="v">API Key</div></div>
+</div>
+<div class="links">
+<a href="/lb/login">管理登录</a>
+<a href="/v1/models">模型列表（需 Key）</a>
+<a href="/lb/health">状态接口</a>
+</div>
+</div>
+</div>
+<script>
+async function refresh(){
+  try{
+    const r=await fetch('/lb/health',{cache:'no-store'});
+    const j=await r.json();
+    const ok=j.ok===true;
+    document.getElementById('status').textContent=j.label||(ok?'服务正常':'服务不可用');
+    document.getElementById('dot').className='dot'+(ok?'':' bad');
+  }catch(e){
+    document.getElementById('status').textContent='状态检测失败';
+    document.getElementById('dot').className='dot bad';
+  }
+}
+refresh();setInterval(refresh,10000);
+</script>
+</body></html>
