@@ -20,6 +20,13 @@
 | **VRAM** | llama.cpp **20,960 MiB (85.7%)**; Strata **~22.0 GB**; Basalt **~22.2 GB** |
 | **APIs** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
 
+> **2026-12-14 production stack update**: production now runs **Swift-Qwen4-35B-A3B-NVFP4 + Basalt 0.7.3** behind a dual-node gateway with default `reasoning-effort=xhigh`. At xhigh, Swift used **41% fewer output tokens** and **12% less wall time** with unchanged decode speed; with thinking off on 200K prompts it matched the original (1–3% slower). Decision chain, quality caveats, gateway fix and all raw data: [docs/production-stack-2026-12-14.md](production-stack-2026-12-14.md).
+>
+> <picture>
+>   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/swift-xhigh-ab.svg">
+>   <img src="assets/charts/swift-xhigh-ab.svg" alt="Original vs Swift xhigh output, wall time and decode comparison">
+> </picture>
+>
 > **2026-12-09 update**: the original conclusion was llama.cpp. We then benchmarked current Strata, Basalt 0.7.2 NVFP4 and Magnitude 0.3.23 NVFP4 on the same machine. See [docs/engine-benchmarks.md](engine-benchmarks.md).
 >
 > **2026-12-10 matrix update**: Basalt NVFP4 completed an **8 concurrency × 9 spec = 72 combination** matrix, five rounds each. **8 concurrent requests / DFlash2 spec 6 reached 829.5 tok/s aggregate**; single request **spec 8 reached 374.4 tok/s**. **1M context passed**. See [docs/basalt-matrix.md](basalt-matrix.md).
@@ -256,6 +263,7 @@ docs/engine-selection.md     engine trials and exact errors
 docs/benchmarks.md           llama.cpp methodology and raw data
 docs/engine-benchmarks.md    2026-12-09 four-engine cross-benchmark
 docs/basalt-matrix.md        2026-12-10 concurrency x spec matrix and 1M context
+docs/production-stack-2026-12-14.md  2026-12-14 Swift NVFP4 decision + dual-node gateway
 docs/faq.md                  FAQ (bilingual)
 assets/charts/*.svg          19 comparison charts (light/dark themes)
 tools/generate_charts.py     chart generator
