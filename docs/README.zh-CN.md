@@ -7,6 +7,13 @@
 
 [自动语言版 / Auto language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [English version](README.en.md) · [仓库根首页 / Repository home](https://github.com/lifeidle/qwen4-35b-a3b-5090-laptop-24gb)
 
+> **2026-12-14 生产栈更新**：当前生产已切换到 **Swift-Qwen4-35B-A3B-NVFP4 + Basalt 0.7.3 双机网关**，默认思考档 `xhigh`。理由与实测：xhigh 下输出 token −41%、墙钟 −12%，解码速度持平；思考关闭的 200K 场景与原版持平（慢 1–3%）。决策链、口径修正、网关调度优化与全部实测见 [docs/production-stack-2026-12-14.md](production-stack-2026-12-14.md)。
+>
+> <picture>
+>   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/swift-xhigh-ab.svg">
+>   <img src="assets/charts/swift-xhigh-ab.svg" alt="xhigh 下原版与 Swift 的输出、墙钟与解码对比">
+> </picture>
+
 ## 关键数据（置顶）
 
 | 项目 | 结果 |
