@@ -7,6 +7,8 @@
 
 本地部署与多引擎实测仓库。当前最快结果来自 **Basalt 0.7.2 + NVFP4 + DFlash2 spec 6 + 8 并发**。
 
+> **2026-12-14 生产栈更新**：生产已切换到 **Swift-Qwen4-35B-A3B-NVFP4 + Basalt 0.7.3**，双机网关 + 默认 `reasoning-effort=xhigh`。xhigh 实测输出 token −41%、墙钟 −12%；思考关闭的超长 prompt 场景与原版持平。完整决策链与实测见 [生产栈选型 2026-12-14](docs/production-stack-2026-12-14.md)。
+
 | 指标 | 结果 |
 |---|---:|
 | **最快聚合解码** | **829.5 tok/s**（5 轮中位数，719.3–844.3） |
@@ -29,6 +31,7 @@
 
 - [完整中文首页](docs/README.zh-CN.md)
 - [Full English home](docs/README.en.md)
+- [生产栈选型 2026-12-14：Swift NVFP4 + Basalt 0.7.3 双机网关](docs/production-stack-2026-12-14.md)
 - [Basalt 并发 × spec 全矩阵 + 1M 上下文](docs/basalt-matrix.md)
 - [四引擎横评：llama.cpp / Strata / Basalt / Magnitude](docs/engine-benchmarks.md)
 - [基准方法](docs/benchmarks.md) · [量化选型](docs/quantization.md) · [引擎历史](docs/engine-selection.md) · [FAQ](docs/faq.md)
