@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Qwen4 网关管理</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px}
+input{padding:10px;width:360px}button{padding:10px 18px}code{background:#eee;padding:2px 6px}</style>
+</head><body>
+<h2>Qwen4 网关管理登录</h2>
+
+<form method="post" action="/lb/login">
+<input type="password" name="api_key" placeholder="输入 API Key" autofocus>
+<button type="submit">登录</button>
+</form>
+<p>也可以用 URL 参数：<code>/lb/login?api_key=你的Key</code></p>
+</body></html>
