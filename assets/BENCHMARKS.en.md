@@ -106,6 +106,12 @@ Official AA Intelligence Index v5.0.2 (Max reasoning): Mistral 5 Nano **35.7** /
 
 ⚠️ Reference is UD-Q8_K_XL lossless (not BF16), 10 task areas; different ruler from Magnitude 3 tiers (vs native MXFP4, 24,325 assistant-token positions) — the two panorama curves compare shape only. RTX 5090 UD-Q4_K_XL measured 172 tok/s (Unsloth Desktop). Source: [Unsloth official](https://unsloth.ai/docs/models/nemochonk).
 
+
+### Comparison models' quant indices on the panorama
+
+- **Qwen4-35B-A3B**: the panorama uses the peer position from Mistral's official AA same-protocol table (index **56.7**) combined with its own repo's Unsloth UD **21-tier** fidelity (vs Qwen4 BF16, 94.0–100%), giving a Qwen4 quant curve (~53–56, clearly below Nano). ⚠️ Qwen4's index in its own repo is 93.3 (Qwen official 11-test panel) — different rulers; this repo standardizes on the Mistral AA table for same-chart comparison.
+- **AtomicChat GGUF**: 7 tiers (IQ1_S 23.91GB → Q4_K_M 59.05GB), but **no per-tier KLD/Top-1 fidelity table published** — only short-prompt checks (IQ1_S 8/10, IQ2_XXS 5/5, IQ2_M 5/5, IQ2_S 4/5), which the card says "do not measure general accuracy". On the panorama these are 4 **dashed diamonds** (pass rate 80%/100%), marked ⚠ and not mixed with solid fidelity curves. See `community/atomicchat/README.md`.
+
 ## 3. By engine
 
 - **chonk.cpp** (V3sr patched llama.cpp): expert cache + PCIe prefetch + MTP-2, six-GPU ladder with SHA256 receipts; 108+ tok/s on 24GB, 266.3 full-resident on 96GB.
