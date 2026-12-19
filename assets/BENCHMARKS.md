@@ -110,7 +110,8 @@
 ### 全景图上的对比模型量化指数
 
 - **Qwen4-35B-A3B**：本仓全景图用 Mistral 官方 AA 同协议表的同侪位置（index **56.7**），叠加其本仓的 Unsloth UD **21 档**保真度（相对 Qwen4 BF16，94.0–100%），得到 Qwen4 的量化曲线（约 53–56 分，明显低于 Nano）。⚠️ Qwen4 在自己仓里的 index 是 93.3（Qwen 官方 11 项面板），两套尺子不同——本仓统一用 Mistral AA 表以便同图对比。
-- **AtomicChat GGUF**：7 档体积（IQ1_S 23.91GB → Q4_K_M 59.05GB），但**没有发布逐档 KLD/Top-1 保真度表**——只有短提示检查（IQ1_S 8/10、IQ2_XXS 5/5、IQ2_M 5/5、IQ2_S 4/5），发布方明确说"不代表通用准确率"。全景图上画成 4 个**菱形虚线**（短提示通过率 80%/100%），标 ⚠ 不与实线保真度曲线混比。详见 `community/atomicchat/README.md`。
+- **Flash-Next Unsloth UD**：10 档 Top-1（72.5GB/77.3% → 188.2GB/94.1%），体积含 51B Engram 表所以远大于另两模型；同侪位置用 Mistral AA 表 67.9，在全景图上是一条 72–188GB 的曲线。
+- **AtomicChat GGUF**：7 档体积（IQ1_S 23.91GB → Q4_K_M 59.05GB），但**没有发布逐档 KLD/Top-1 保真度表**——只有短提示检查（IQ1_S 8/10、IQ2_XXS 5/5 等），发布方明确说"不代表通用准确率"。曾尝试把短提示通过率当保真度画在图上，但这会把 28.95GB 的 IQ2_XXS 顶到 92.7 分（等同无损），**是错误口径已撤回**——全景图不再包含 AtomicChat 质量点；仅保留体积档位文字说明。详见 `community/atomicchat/README.md`。
 
 ## 3. 按引擎细分
 
