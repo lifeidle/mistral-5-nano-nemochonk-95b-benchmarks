@@ -3,9 +3,9 @@
   "title": "Mistral 5 Nano · 选型对决器",
   "collected": "2026-12-19",
   "method": [
-   "第一步：Mistral 官方模型卡引用的 AA Intelligence Index v5.0.2 同协议表（10 项），逐项以最强=100 归一化后几何平均，得到各模型的同侪位置 index。",
-   "第二步：Magnitude 官方逐档 Top-1 保真度（vs 原生 MXFP4），仅 Nano 有逐档数据。",
-   "估算可比分 = 同侪位置 index × 量化保真度 fidelity/100；对比模型画满血基准点（fidelity=100）。"
+   "全仓统一算法（6 项共同分项）：AA Intelligence Index v5.0.2 官方模型卡中 6 个模型都发布过的分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond）。",
+   "每项以全体最强=100 归一化，再对 6 项取几何平均 = 同侪综合位置 index。几何平均惩罚短板，比单一综合分更能反映真实综合能力。",
+   "估算可比分 = 同侪位置 index × 逐档量化保真度 / 100（保真度来自各发布方实测，面板内可比）。两层拼接，方向性估算，非实测绝对分。"
   ],
   "rulerLogic": "若两模型原权重综合差距 > 两者量化损失之和，则量化翻不了盘。",
   "warning": [
@@ -13,30 +13,23 @@
    "估算分是跨口径拼接的方向性参考，不是实测绝对分；本地速度见 matrix3d/data.json。",
    "Nano 两条保真度曲线参考不同：Magnitude 相对原生 MXFP4，Unsloth 相对 UD-Q8_K_XL lossless——同模型内两面板可比形状，不与对比模型横比绝对分。",
    "Qwen4 的 21 档保真度来自其本仓（vs Qwen4 BF16），指数用 Mistral 官方 AA 同协议表（56.7）——与 Nano 的 92.7 是同一把尺子，但保真度参考各自原版权重；形状可比，绝对值谨慎。",
-   "Flash-Next 的 Unsloth 10 档体积 72–188GB（含 51B Engram 表），远大于 Nano/Qwen4；其 Top-1 参考 BF16、指数用 Mistral AA 表 67.9——同图只比形状与趋势。"
+   "Flash-Next 的 Unsloth 10 档体积 72–188GB（含 51B Engram 表），远大于 Nano/Qwen4；其 Top-1 参考 BF16、指数用 Mistral AA 表 67.9——同图只比形状与趋势。",
+   "全仓统一为 6 项 AA v5.0.2 共同分项归一化几何平均；Qwen3.8-27B 的 TB-Science=0.5 会显著拉低其几何平均，这是短板惩罚的正常结果。估算分是方向性参考，非实测绝对分。"
   ],
   "testKeys": [
-   "brief",
    "auto",
    "gdp",
    "fc",
    "tb",
    "tbs",
-   "crit",
-   "omni",
-   "hallu",
    "hle"
   ],
   "testNames": {
-   "brief": "AA-Briefcase",
    "auto": "AutomationBench",
    "gdp": "GDP.pdf",
    "fc": "FrontierCode",
    "tb": "Terminal-Bench 4.1",
    "tbs": "TB-Science",
-   "crit": "CritPt",
-   "omni": "Omniscience",
-   "hallu": "Non-hallucination",
    "hle": "HLE-Diamond"
   },
   "providerColors": {
@@ -50,141 +43,105 @@
    "color": "#e03131",
    "tag": "95B-A7B MoE · 单卡可跑",
    "scores": {
-    "brief": 54.6,
     "auto": 70.2,
     "gdp": 23.6,
     "fc": 28.2,
     "tb": 32.8,
     "tbs": 18.1,
-    "crit": 40.0,
-    "omni": 19.7,
-    "hallu": 82.4,
     "hle": 24.6
    },
    "norm": {
-    "brief": 100.0,
-    "auto": 100.0,
-    "gdp": 93.7,
-    "fc": 100.0,
-    "tb": 100.0,
-    "tbs": 100.0,
-    "crit": 100.0,
-    "omni": 58.3,
-    "hallu": 100.0,
-    "hle": 85.7
+    "auto": 95.6,
+    "gdp": 88.1,
+    "fc": 99.3,
+    "tb": 61.9,
+    "tbs": 59.3,
+    "hle": 74.5
    },
-   "index": 92.7,
+   "index": 78.2,
    "fidName": "Mistral 5 Nano",
-   "note": "AA v5.0.2 同协议官方分"
+   "note": "6 项 AA v5.0.2 官方分项归一化几何平均（全仓统一算法）"
   },
   {
    "name": "Inkling 2 Small",
    "color": "#2f9e44",
    "tag": "594B-A17B MoE",
    "scores": {
-    "brief": 51.4,
     "auto": 45.6,
     "gdp": 25.2,
     "fc": 25.4,
     "tb": 13.6,
     "tbs": 5.7,
-    "crit": 35.0,
-    "omni": 33.8,
-    "hallu": 73.3,
     "hle": 28.7
    },
    "norm": {
-    "brief": 94.1,
-    "auto": 65.0,
-    "gdp": 100.0,
-    "fc": 90.1,
-    "tb": 41.5,
-    "tbs": 31.5,
-    "crit": 87.5,
-    "omni": 100.0,
-    "hallu": 89.0,
-    "hle": 100.0
+    "auto": 62.1,
+    "gdp": 94.0,
+    "fc": 89.4,
+    "tb": 25.7,
+    "tbs": 18.7,
+    "hle": 87.0
    },
-   "index": 75.0,
+   "index": 52.9,
    "fidName": "Inkling 2 Small",
-   "note": "AA v5.0.2 同协议官方分"
+   "note": "6 项 AA v5.0.2 官方分项归一化几何平均（全仓统一算法）"
   },
   {
    "name": "Qwen4-35B-A3B",
    "color": "#e8590c",
    "tag": "35B-A3B MoE · 24GB 可跑",
    "scores": {
-    "brief": 49.4,
     "auto": 57.9,
     "gdp": 15.6,
     "fc": 16.1,
     "tb": 21.2,
     "tbs": 5.2,
-    "crit": 13.5,
-    "omni": 18.9,
-    "hallu": 79.6,
     "hle": 11.1
    },
    "norm": {
-    "brief": 90.5,
-    "auto": 82.5,
-    "gdp": 61.9,
-    "fc": 57.1,
-    "tb": 64.6,
-    "tbs": 28.7,
-    "crit": 33.8,
-    "omni": 55.9,
-    "hallu": 96.6,
-    "hle": 38.7
+    "auto": 78.9,
+    "gdp": 58.2,
+    "fc": 56.7,
+    "tb": 40.0,
+    "tbs": 17.0,
+    "hle": 33.6
    },
-   "index": 56.7,
+   "index": 42.6,
    "fidName": "Qwen4-35B-A3B",
-   "note": "AA v5.0.2 同协议官方分"
+   "note": "6 项 AA v5.0.2 官方分项归一化几何平均（全仓统一算法）"
   },
   {
    "name": "Qwen3.8-Flash-Next",
    "color": "#7048e8",
    "tag": "125B-A6B MoE",
    "scores": {
-    "brief": 53.2,
     "auto": 55.9,
     "gdp": 15.6,
     "fc": 27.1,
     "tb": 24.2,
     "tbs": 7.1,
-    "crit": 24.5,
-    "omni": 23.5,
-    "hallu": 53.2,
     "hle": 16.3
    },
    "norm": {
-    "brief": 97.4,
-    "auto": 79.6,
-    "gdp": 61.9,
-    "fc": 96.1,
-    "tb": 73.8,
-    "tbs": 39.2,
-    "crit": 61.3,
-    "omni": 69.5,
-    "hallu": 64.6,
-    "hle": 56.8
+    "auto": 76.2,
+    "gdp": 58.2,
+    "fc": 95.4,
+    "tb": 45.7,
+    "tbs": 23.3,
+    "hle": 49.4
    },
-   "index": 67.9,
+   "index": 53.0,
    "fidName": "Qwen3.8-Flash-Next",
-   "note": "AA v5.0.2 同协议官方分"
+   "note": "6 项 AA v5.0.2 官方分项归一化几何平均（全仓统一算法）"
   }
  ],
  "normMax": {
-  "brief": 54.6,
-  "auto": 70.2,
-  "gdp": 25.2,
-  "fc": 28.2,
-  "tb": 32.8,
-  "tbs": 18.1,
-  "crit": 40.0,
-  "omni": 33.8,
-  "hallu": 82.4,
-  "hle": 28.7
+  "auto": 73.4,
+  "gdp": 26.8,
+  "fc": 28.4,
+  "tb": 53.0,
+  "tbs": 30.5,
+  "hle": 33.0
  },
  "quants": [
   {
