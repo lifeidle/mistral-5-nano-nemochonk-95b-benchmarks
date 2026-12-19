@@ -46,9 +46,6 @@
    "oMLX",
    "MLX",
    "vLLM",
-   "MTP",
-   "DFlash2",
-   "NInfer-all",
    "Unsloth Desktop"
   ],
   "techniques": [
@@ -87,7 +84,7 @@
     "MTP"
    ],
    "context": "4K/128",
-   "decode": "18.3 多样4K / 19.2 热代码；8 用户 23.5",
+   "decode": "18.3 多样4K / 19.2 热代码 / 21.0 重复4K",
    "prefill": "389 prefill",
    "quality": "SHA256 回执；12GB 卡 8K 上下文",
    "memory": "21.88 GiB 峰值（3090）",
@@ -116,7 +113,7 @@
     "MTP"
    ],
    "context": "16K/128",
-   "decode": "54.4 多样4K / 64.3 热代码；8 用户 75.5",
+   "decode": "54.4 多样4K / 64.3 热代码 / 67.1 重复4K",
    "prefill": "1,185 prefill",
    "quality": "SHA256 回执",
    "memory": "16GB 卡 + 64GB RAM",
@@ -145,7 +142,7 @@
     "MTP"
    ],
    "context": "4K/128",
-   "decode": "108.2 多样4K / 119.3 热代码 / 121.2 重复4K；8 用户 130.6",
+   "decode": "108.2 多样4K / 119.3 热代码 / 121.2 重复4K",
    "prefill": "1,661 prefill",
    "quality": "对照：stock 37.2 → chonk v1.1 91.3（2.45× decode / 3.61× prefill）；PPL +0.17% / KLD 0.00211 / top-1 98.1%",
    "memory": "21.88 GiB 峰值",
@@ -174,7 +171,7 @@
     "MTP"
    ],
    "context": "4K/128",
-   "decode": "112.2 多样4K / 134.3 热代码 / 150.7 重复4K；8 用户 167.6",
+   "decode": "112.2 多样4K / 134.3 热代码 / 150.7 重复4K",
    "prefill": "2,187 prefill",
    "quality": "SHA256 回执",
    "memory": "24GB 卡 + 64GB RAM",
@@ -203,7 +200,7 @@
     "MTP"
    ],
    "context": "4K/128",
-   "decode": "122.0 多样4K / 171.4 热代码 / 170.8 重复4K；8 用户 143.3",
+   "decode": "122.0 多样4K / 171.4 热代码 / 170.8 重复4K",
    "prefill": "1,883 prefill",
    "quality": "SHA256 回执",
    "memory": "32GB 卡 + 64GB RAM",
@@ -232,7 +229,7 @@
     "MTP"
    ],
    "context": "4K/128",
-   "decode": "132.1 多样4K / 127.3 热代码；8 用户 145.1",
+   "decode": "132.1 多样4K / 127.3 热代码 / 136.0 重复4K",
    "prefill": "2,044 prefill",
    "quality": "SHA256 回执",
    "memory": "48GB 卡 + 64GB RAM",
@@ -259,7 +256,7 @@
     "MTP"
    ],
    "context": "4K/256",
-   "decode": "266.3 热代码（260.8 cold）；8 用户 637.4（79.7/u）",
+   "decode": "266.3 热代码（260.8 cold）",
    "prefill": "—",
    "quality": "质量：LiveCodeBench v6 89.1%（156/175）、GPQA-D 82.3%（163/198）",
    "memory": "55.4 GiB 峰值",
@@ -580,34 +577,8 @@
    "prefill": "—",
    "quality": "同探针：BF16 safetensors 49.27 med / Q8 MLX 68.27 / Q6 MLX 76.8–79.0；coding canary 4/5",
    "memory": "48.96 GiB build，peak MLX 52.0–52.9 GiB",
-   "source": "sh0wie HF 一手（RigBase 收录 12-18）",
-   "sourceUrl": "https://getrigbase.com/builds/showie-m4-max-128gb-mistral-5-nano-mlx-llamacpp",
-   "sourceKind": "community",
-   "derivative": false,
-   "lang": "zh"
-  },
-  {
-   "id": "20",
-   "hardware": "RTX 3090 24GB + 32GB DDR4",
-   "hwTier": "24GB",
-   "platform": "NVIDIA",
-   "quantText": "NemoChonk MXFP4（~58 GiB，专家在 RAM）",
-   "quantFamily": "MXFP4",
-   "bits": "4-bit",
-   "engines": [
-    "NInfer-all"
-   ],
-   "engineText": "NInfer-All fork（schlambos，Apache 2.0）",
-   "techniques": [
-    "基线"
-   ],
-   "context": "—",
-   "decode": "69.7 tok/s（另有 ~70 tok/s 报告）",
-   "prefill": "—",
-   "quality": "1–4 并发时 NInfer 63.2 > chonk.cpp 51.7 @1；8 并发 chonk.cpp 209.08 > NInfer 166.4；社区 fork",
-   "memory": "24GB VRAM + 32GB RAM",
-   "source": "社区 HN 报告（NInfer-All fork）",
-   "sourceUrl": "https://kblip.com/social/chonk-cpp-hits-107-9-tok-s-on-mistral-5-nano-95b-with-one-6d2OsRa",
+   "source": "sh0wie HF 一手实测",
+   "sourceUrl": "https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q4-MXFP4-MTP-MLX",
    "sourceKind": "community",
    "derivative": false,
    "lang": "zh"
