@@ -20,15 +20,15 @@
 
 **chonk.cpp six-GPU ladder (Q8_0 trunk + MXFP4 experts + MTP-2)**
 
-| GPU | Diverse 4K | Hot code | 8 users (agg) | Prefill | VRAM |
+| GPU | Diverse 4K | Hot code | Repeated 4K | Prefill | VRAM |
 |---|---:|---:|---:|---:|---:|
-| RTX 3060 12GB | 18.3 | 19.2 | 23.5 | 389 | -- |
-| RTX A4000 16GB | 54.4 | 64.3 | 75.5 | 1,185 | -- |
-| RTX 3090 24GB | 108.2 | 119.3 | 130.6 | 1,661 | 21.88 GiB |
-| RTX 4090 24GB | 112.2 | 134.3 | 167.6 | 2,187 | -- |
-| RTX 5090 32GB | 122.0 | 171.4 | 143.3 | 1,883 | -- |
-| RTX A6000 48GB | 132.1 | 127.3 | 145.1 | 2,044 | -- |
-| RTX PRO 6000 96GB | 266.3 | 260.8 cold | 637.4 | -- | 55.4 GiB |
+| RTX 3060 12GB | 18.3 | 19.2 | 21.0 | 389 | -- |
+| RTX A4000 16GB | 54.4 | 64.3 | 67.1 | 1,185 | -- |
+| RTX 3090 24GB | 108.2 | 119.3 | 121.2 | 1,661 | 21.88 GiB |
+| RTX 4090 24GB | 112.2 | 134.3 | 150.7 | 2,187 | -- |
+| RTX 5090 32GB | 122.0 | 171.4 | 170.8 | 1,883 | -- |
+| RTX A6000 48GB | 132.1 | 127.3 | 136.0 | 2,044 | -- |
+| RTX PRO 6000 96GB | 266.3 | 260.8 cold | -- | -- | 55.4 GiB |
 
 **3090 controlled (stock llama.cpp 80ca635e -> chonk v1 -> v1.1, median of 3, same weights)**
 
@@ -67,13 +67,13 @@ Active weights 9.61->5.53 GB (-42.5%); Q8_0 greedy 16 probes BF16 11/16 vs Q8 9/
 
 | # | Hardware | Engine | Quant | Context | Decode tok/s | Prefill | Quality / notes | VRAM | Three-layer tags | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | RTX 3060 12GB + 64GB RAM | chonk.cpp v1.2（专家缓存+PCIe预取+MTP-2） | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 18.3 多样4K / 19.2 热代码；8 用户 23.5 | 389 prefill | SHA256 回执；12GB 卡 8K 上下文 | 21.88 GiB 峰值（3090） | L1:12GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
-| 2 | RTX A4000 16GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 16K/128 | 54.4 多样4K / 64.3 热代码；8 用户 75.5 | 1,185 prefill | SHA256 回执 | 16GB 卡 + 64GB RAM | L1:16GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
-| 3 | RTX 3090 24GB + Ryzen 9 9950X3D + 64GB DDR5 | chonk.cpp v1.2（Q8_0-MXFP4 + Q3Kout-Q2Kexp drafter） | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 108.2 多样4K / 119.3 热代码 / 121.2 重复4K；8 用户 130.6 | 1,661 prefill | 对照：stock 37.2 → chonk v1.1 91.3（2.45× decode / 3.61× prefill）；PPL +0.17% / KLD 0.00211 / top-1 98.1% | 21.88 GiB 峰值 | L1:24GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
-| 4 | RTX 4090 24GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 112.2 多样4K / 134.3 热代码 / 150.7 重复4K；8 用户 167.6 | 2,187 prefill | SHA256 回执 | 24GB 卡 + 64GB RAM | L1:24GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
-| 5 | RTX 5090 32GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 122.0 多样4K / 171.4 热代码 / 170.8 重复4K；8 用户 143.3 | 1,883 prefill | SHA256 回执 | 32GB 卡 + 64GB RAM | L1:32GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
-| 6 | RTX A6000 48GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 132.1 多样4K / 127.3 热代码；8 用户 145.1 | 2,044 prefill | SHA256 回执 | 48GB 卡 + 64GB RAM | L1:48GB+·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
-| 7 | RTX PRO 6000 Max-Q 96GB（全驻留） | chonk.cpp v1.2（100% VRAM 驻留） | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/256 | 266.3 热代码（260.8 cold）；8 用户 637.4（79.7/u） | — | 质量：LiveCodeBench v6 89.1%（156/175）、GPQA-D 82.3%（163/198） | 55.4 GiB 峰值 | L1:96GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 1 | RTX 3060 12GB + 64GB RAM | chonk.cpp v1.2（专家缓存+PCIe预取+MTP-2） | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 18.3 多样4K / 19.2 热代码 / 21.0 重复4K | 389 prefill | SHA256 回执；12GB 卡 8K 上下文 | 21.88 GiB 峰值（3090） | L1:12GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 2 | RTX A4000 16GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 16K/128 | 54.4 多样4K / 64.3 热代码 / 67.1 重复4K | 1,185 prefill | SHA256 回执 | 16GB 卡 + 64GB RAM | L1:16GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 3 | RTX 3090 24GB + Ryzen 9 9950X3D + 64GB DDR5 | chonk.cpp v1.2（Q8_0-MXFP4 + Q3Kout-Q2Kexp drafter） | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 108.2 多样4K / 119.3 热代码 / 121.2 重复4K | 1,661 prefill | 对照：stock 37.2 → chonk v1.1 91.3（2.45× decode / 3.61× prefill）；PPL +0.17% / KLD 0.00211 / top-1 98.1% | 21.88 GiB 峰值 | L1:24GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 4 | RTX 4090 24GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 112.2 多样4K / 134.3 热代码 / 150.7 重复4K | 2,187 prefill | SHA256 回执 | 24GB 卡 + 64GB RAM | L1:24GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 5 | RTX 5090 32GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 122.0 多样4K / 171.4 热代码 / 170.8 重复4K | 1,883 prefill | SHA256 回执 | 32GB 卡 + 64GB RAM | L1:32GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 6 | RTX A6000 48GB + 64GB RAM | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/128 | 132.1 多样4K / 127.3 热代码 | 2,044 prefill | SHA256 回执 | 48GB 卡 + 64GB RAM | L1:48GB+·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
+| 7 | RTX PRO 6000 Max-Q 96GB（全驻留） | chonk.cpp v1.2（100% VRAM 驻留） | Q8_0 trunk + MXFP4 experts + MTP-2 | 4K/256 | 266.3 热代码（260.8 cold） | — | 质量：LiveCodeBench v6 89.1%（156/175）、GPQA-D 82.3%（163/198） | 55.4 GiB 峰值 | L1:96GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
 | 8 | RTX 3090 24GB（Windows 11，同机受控） | stock llama.cpp 80ca635e vs chonk v1 / v1.1 | Q8_0-MXFP4 + MTP-2 | 4K/16K/32K，128 输出，3 轮中位 | 4K：37.2 → 90.2 → 91.3（2.45×）；16K：34.8 → 72.4 → 79.4（2.28×）；32K：35.1 → 67.6 → 79.3（2.26×） | 4K：764 → 424 → 1,532.8（3.61×）；16K：864.9 → 392 | SHA256 回执 rtx3090_v2_release_matrix_receipt.json | 21,390 MiB | L1:24GB·NVIDIA / L2:Q8_0·8-bit / L3:chonk.cpp·llama.cpp | [https://github.com/V3sr/chonk.](https://github.com/V3sr/chonk.cpp) |
 | 9 | Apple M4 Max 128GB（546 GB/s） | llama.cpp（ggml #35025 @374b0e3，draft-mtp） | Q8_0 trunk + 原生 MXFP4 experts + MTP（51.39 GiB） | 32K，4×32K slots，temp 0，4 探针 | 1 lane：41.09（mtp0）/ 46.39（mtp1）/ 57.49（mtp3）；agentic 代码 69.76（peak 71.30） | — | 活动权重 9.61→5.53 GB（−42.5%）；Q8_0 greedy 16 探针 BF16 11/16 vs Q8 9/16（给思考预算后 6/16→12/16） | 54.76–56.55 GiB | L1:统一内存·Apple / L2:Q8_0·8-bit / L3:llama.cpp | [https://huggingface.co/sh0wie/](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
 | 10 | Apple M4 Max 128GB（adaptive-mtp.patch） | llama.cpp + adaptive-mtp.patch（22 行 patch） | Q8_0 trunk + MXFP4 + MTP，并发自适应深度 | 4×32K / 8×16K slots | 4 lane 63.16（per-lane 27.28）/ 纯 decode 87.75；8 lane 纯 decode 100.35（per-lane 12.54） | — | 1 lane 仍保持 mtp3（57.39），并发自动降深度避免专家扇出饱和 | 56.36–56.48 GiB | L1:统一内存·Apple / L2:Q8_0·8-bit / L3:llama.cpp | [https://huggingface.co/sh0wie/](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
@@ -85,8 +85,7 @@ Active weights 9.61->5.53 GB (-42.5%); Q8_0 greedy 16 probes BF16 11/16 vs Q8 9/
 | 16 | AMD Strix Halo 128GB（Vulkan） | llama.cpp PR #35025 @ea376968（Vulkan，100% GPU） | AtomicChat IQ2_XXS（28.95GB，2.0625bpw，text-only，无 MTP） | 2048（该 build 测试上限） | 37.03 tok/s（tg128）；CPU-only 16.59 | 572.43 @512 / 582.52 @2048 | ⚠ 2-bit 极限量化：CWE 审计/TCO 计算死循环失败；仅简单工具调用与拒绝可用；比 native MXFP4 快 24% 但质量差 | 26.96 GiB | ⚠衍生 · L1:统一内存·AMD / L2:IQ2_XXS·2-bit / L3:llama.cpp | [Pondhouse Data 一手实测（12-17/](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark) |
 | 17 | RTX 4080 16GB + Ryzen 9 5900X + 62GB DDR4（桌面负载仅 ~7.6GB VRAM/32GB RAM 空闲） | llama.cpp PR #35025 @ea376968（Vulkan，-ot exps=CPU 混合卸载） | AtomicChat IQ2_XXS（28.95GB，2.0625bpw） | 2048 | 29.87 tok/s（tg128）；CPU-only 5.85（hybrid 5.1×） | 356.43 @512 / 357.64 @2048 | ⚠ 2-bit；native MXFP4 装不下（55.78GiB > 32GB 空闲）；CWE 审计死循环；-ncmoe 28 失败因 MoE 层散布到 blk.37，-ot exps=CPU 才匹配全部 | 5,761 MiB VRAM（专家在 RAM） | ⚠衍生 · L1:16GB·NVIDIA / L2:IQ2_XXS·2-bit / L3:llama.cpp | [Pondhouse Data 一手实测（12-17/](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark) |
 | 18 | Apple M3 Max 128GB（ox-ox GGUF，未量化 MXFP4  experts） | llama.cpp master（#35028） | ox-ox BF16-MXFP4（58.0GB，专家 bit-exact 原生 MXFP4，trunk BF16） | 16K | 28 tok/s；+MTP(draft n-max 1) 34–35 tok/s | — | 社区转换（非量化，专家原样搬移）；测试到 10,846 tokens；trunk 的 qscale_weight 是 FP8 网格非反量化因子，误乘会输出乱码 | 58.0GB（2 分片）+ mmproj 3.4GB | L1:统一内存·Apple / L2:MXFP4·4-bit / L3:llama.cpp | [ox-ox HF 模型卡社区实测](https://huggingface.co/ox-ox/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
-| 19 | Apple M4 Max 128GB（546 GB/s） | MLX / oMLX（MTP 3，1 stream） | sh0wie Q4-trunk + 原生 MXFP4 experts + MTP（MLX，48.96 GiB） | 确定性 coding probes，temp 0 | 81.44 tok/s 中位（peak 96.23，mtp3） | — | 同探针：BF16 safetensors 49.27 med / Q8 MLX 68.27 / Q6 MLX 76.8–79.0；coding canary 4/5 | 48.96 GiB build，peak MLX 52.0– | L1:统一内存·Apple / L2:Q4_K·4-bit / L3:MLX·oMLX | [sh0wie HF 一手（RigBase 收录 12](https://getrigbase.com/builds/showie-m4-max-128gb-mistral-5-nano-mlx-llamacpp) |
-| 20 | RTX 3090 24GB + 32GB DDR4 | NInfer-All fork（schlambos，Apache 2.0） | NemoChonk MXFP4（~58 GiB，专家在 RAM） | — | 69.7 tok/s（另有 ~70 tok/s 报告） | — | 1–4 并发时 NInfer 63.2 > chonk.cpp 51.7 @1；8 并发 chonk.cpp 209.08 > NInfer 166.4；社区 fork | 24GB VRAM + 32GB RAM | L1:24GB·NVIDIA / L2:MXFP4·4-bit / L3:NInfer-all | [社区 HN 报告（NInfer-All fork）](https://kblip.com/social/chonk-cpp-hits-107-9-tok-s-on-mistral-5-nano-95b-with-one-6d2OsRa) |
+| 19 | Apple M4 Max 128GB（546 GB/s） | MLX / oMLX（MTP 3，1 stream） | sh0wie Q4-trunk + 原生 MXFP4 experts + MTP（MLX，48.96 GiB） | 确定性 coding probes，temp 0 | 81.44 tok/s 中位（peak 96.23，mtp3） | — | 同探针：BF16 safetensors 49.27 med / Q8 MLX 68.27 / Q6 MLX 76.8–79.0；coding canary 4/5 | 48.96 GiB build，peak MLX 52.0– | L1:统一内存·Apple / L2:Q4_K·4-bit / L3:MLX·oMLX | [sh0wie HF 一手](https://getrigbase.com/builds/showie-m4-max-128gb-mistral-5-nano-mlx-llamacpp) |
 
 ## 2. Quant quality baseline
 
