@@ -26,7 +26,7 @@
   <img src="assets/decision/panorama.png" alt="选型全景：体积 × 估算质量">
 </picture>
 
-> **为什么选 Mistral 5 Nano？** 上图用和 Qwen4 仓相同的方法——**横轴体积（对数）、纵轴估算可比分（同侪位置 × 量化保真度）**，同一把 Mistral 官方 AA 尺子上放了四个模型：**Nano 两条量化曲线**（Magnitude 三档 84.4→92.7 / Unsloth UD 六档，共 9 个量化点）、**Qwen4 UD 21 档曲线**、**Flash-Next UD 10 档曲线**（72–188GB，含大 Engram 表）。**Nano 又靠上又靠左，同质量下体积更小、同体积下质量更高**——官方 AA 智能指数 **35.7** 高于 Inkling 2 Small（30.7）、Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。三条曲线各参考自身原版权重，跨评测集方向性估算，不是实测绝对分。**完整数据 → [decision.html](assets/decision.html)**。
+> **为什么选 Mistral 5 Nano？** 首图把六款模型放在统一尺子上（6 项 AA 分项几何平均 × 逐档保真度）：**Nano 满血位置 78.2**，在 26–58GB 区间的量化曲线一路爬到满血；Muse 满血 78.8 但最低档约 10.7GB，DeepSeek 满血 97.5 但要 233GB 起。Nano 的定位是**大显存/统一内存机器上的高性价比选择**——官方 AA 智能指数 **35.7** 高于 Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。下面的本仓专属全景图展开 Nano 自身两条量化曲线（Magnitude + Unsloth UD）。估算是方向性参考，不是实测绝对分。**完整数据 → [decision.html](assets/decision.html)**。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
