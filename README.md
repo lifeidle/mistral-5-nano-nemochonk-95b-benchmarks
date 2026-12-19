@@ -18,7 +18,7 @@
   <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
 </picture>
 
-> **为什么选 Mistral 5 Nano？** 上图用和 Qwen4 仓相同的方法——**横轴体积（对数）、纵轴估算可比分（同侪位置 × 量化保真度）**：Nano 有**两条量化曲线、共 9 个量化点**——Magnitude 三档（29.7GB→58.5GB，估算分 84.4→92.7）和 Unsloth UD 六档（26.8GB→58GB，81.8%→100% Top-1），来自两家机构；对比之下 Qwen4 满血基准点（20.5GB）只有 **56.7**、Flash-Next（66GB）**67.9**——**Nano 又靠上又靠左，同质量下体积更小、同体积下质量更高**。官方 AA 智能指数 **35.7** 也高于 Inkling 2 Small（30.7）、Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。跨评测集方向性估算，不是实测绝对分。**完整数据、任意两档对决 → [decision.html](assets/decision.html)**。
+> **为什么选 Mistral 5 Nano？** 上图用和 Qwen4 仓相同的方法——**横轴体积（对数）、纵轴估算可比分（同侪位置 × 量化保真度）**，同一把 Mistral 官方 AA 尺子上放了四个模型：**Nano 两条量化曲线**（Magnitude 三档 84.4→92.7 / Unsloth UD 六档，共 9 个量化点）、**Qwen4 UD 21 档曲线**（同侪位置 56.7，明显在下方）、Flash-Next 基准点（67.9）；另有 **AtomicChat 4 个短提示检查菱形**（⚠ 非保真度、不与实线混比）。**Nano 又靠上又靠左，同质量下体积更小、同体积下质量更高**。官方 AA 智能指数 **35.7** 高于 Inkling 2 Small（30.7）、Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。跨评测集方向性估算，不是实测绝对分。**完整数据 → [decision.html](assets/decision.html)**。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
@@ -325,6 +325,7 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 - 2026-12-19：初版。仓由 `qwen4-35b-a3b-5090-laptop-24gb` 改名重建，13 条实测 / 8 引擎：chonk.cpp 六卡梯队 + 受控对比、sh0wie Apple M4 Max 多配置、Magnitude 三档保真度、官方 AA 基准。
 - 2026-12-19：结构与姊妹仓 `qwen4-35b-a3b-benchmarks` 对齐——10 节 README、8 张 author 图（明暗）、4 个社区档案、启动脚本、实测模板、双语交接/项目总结；全景/硬件速查/速度/对决器齐全。
 - 2026-12-19：扩充数据源——新增 7 条实测（14–20，Unsloth Desktop 5090 172 / Pondhouse Strix Halo+RTX 4080 / ox-ox M3 Max / sh0wie Q4 MLX 81.44 / NInfer-All 3090 69.7），矩阵 13→20 条、引擎 8→10；全景图加入 Unsloth UD 六档保真度（多机构量化，共 9 个量化点 + 2 个对比基准点）；首页全景图置顶、hero 后置，结构说明精简。
+- 2026-12-19：全景图再加 Qwen4 UD 21 档量化曲线（同侪位置用 Mistral AA 表 56.7，与 Nano 92.7 同尺子）+ AtomicChat 短提示检查菱形（⚠ 非保真度）；新增 AtomicChat 社区档案。
 
 ## 10. 数据来源
 
