@@ -11,7 +11,9 @@
   "warning": [
    "Nano 的保真度参考是原生 MXFP4（非 BF16），对比模型只有满血基准点无逐档保真度——曲线只画 Nano，对比点仅供方向参考。",
    "估算分是跨口径拼接的方向性参考，不是实测绝对分；本地速度见 matrix3d/data.json。",
-   "Nano 两条保真度曲线参考不同：Magnitude 相对原生 MXFP4，Unsloth 相对 UD-Q8_K_XL lossless——同模型内两面板可比形状，不与对比模型横比绝对分。"
+   "Nano 两条保真度曲线参考不同：Magnitude 相对原生 MXFP4，Unsloth 相对 UD-Q8_K_XL lossless——同模型内两面板可比形状，不与对比模型横比绝对分。",
+   "Qwen4 的 21 档保真度来自其本仓（vs Qwen4 BF16），指数用 Mistral 官方 AA 同协议表（56.7）——与 Nano 的 92.7 是同一把尺子，但保真度参考各自原版权重；形状可比，绝对值谨慎。",
+   "AtomicChat 只有短提示检查通过率（4 档），不是逐档保真度——虚线菱形，明确不与 Magnitude/Unsloth 的保真度曲线混比。"
   ],
   "testKeys": [
    "brief",
@@ -40,7 +42,8 @@
   "providerColors": {
    "Magnitude 官方 GGUF": "#e03131",
    "官方 AA 同协议基准": "#8c959f",
-   "Unsloth Dynamic v3.1": "#f0883e"
+   "Unsloth Dynamic v3.1": "#e8590c",
+   "AtomicChat 短提示检查": "#bc8cff"
   }
  },
  "baseModels": [
@@ -241,23 +244,6 @@
    "panelColor": "#e03131"
   },
   {
-   "model": "Qwen4-35B-A3B",
-   "q": "UD-IQ4_XS 20.5GB",
-   "gb": 20.5,
-   "fidelity": 100.0,
-   "tests": 1,
-   "detail": {
-    "aa": 24.7
-   },
-   "tag": "",
-   "color": "#e8590c",
-   "provider": "官方 AA 同协议基准",
-   "testNote": "24GB 代表量化档，fidelity=100 为原版满血基准点",
-   "panel": "qwen4-aa",
-   "primary": false,
-   "panelColor": "#e8590c"
-  },
-  {
    "model": "Qwen3.8-Flash-Next",
    "q": "代表档 ~66GB",
    "gb": 66.0,
@@ -381,6 +367,431 @@
    "panel": "nano-unsloth",
    "primary": true,
    "panelColor": "#f0883e"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ1_S",
+   "gb": 9.8,
+   "fidelity": 94.02,
+   "tests": 1,
+   "detail": {
+    "acc": 94.02
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ1_M",
+   "gb": 10.8,
+   "fidelity": 98.01,
+   "tests": 1,
+   "detail": {
+    "acc": 98.01
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ2_XXS",
+   "gb": 11.9,
+   "fidelity": 98.22,
+   "tests": 1,
+   "detail": {
+    "acc": 98.22
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ2_XS",
+   "gb": 13.0,
+   "fidelity": 98.43,
+   "tests": 1,
+   "detail": {
+    "acc": 98.43
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ2_S",
+   "gb": 14.0,
+   "fidelity": 99.37,
+   "tests": 1,
+   "detail": {
+    "acc": 99.37
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ2_M",
+   "gb": 15.1,
+   "fidelity": 98.95,
+   "tests": 1,
+   "detail": {
+    "acc": 98.95
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q2_K_XL",
+   "gb": 16.2,
+   "fidelity": 99.48,
+   "tests": 1,
+   "detail": {
+    "acc": 99.48
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ3_XXS",
+   "gb": 17.2,
+   "fidelity": 99.48,
+   "tests": 1,
+   "detail": {
+    "acc": 99.48
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ3_S",
+   "gb": 18.3,
+   "fidelity": 99.37,
+   "tests": 1,
+   "detail": {
+    "acc": 99.37
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q3_K_XL",
+   "gb": 19.4,
+   "fidelity": 98.64,
+   "tests": 1,
+   "detail": {
+    "acc": 98.64
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ4_XS",
+   "gb": 20.5,
+   "fidelity": 99.9,
+   "tests": 1,
+   "detail": {
+    "acc": 99.9
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ4_NL",
+   "gb": 21.6,
+   "fidelity": 99.69,
+   "tests": 1,
+   "detail": {
+    "acc": 99.69
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q4_K_S",
+   "gb": 22.7,
+   "fidelity": 99.16,
+   "tests": 1,
+   "detail": {
+    "acc": 99.16
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q4_K_M",
+   "gb": 23.7,
+   "fidelity": 99.06,
+   "tests": 1,
+   "detail": {
+    "acc": 99.06
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q4_K_XL",
+   "gb": 24.7,
+   "fidelity": 99.69,
+   "tests": 1,
+   "detail": {
+    "acc": 99.69
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q5_K_S",
+   "gb": 25.9,
+   "fidelity": 100.0,
+   "tests": 1,
+   "detail": {
+    "acc": 100.0
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q5_K_M",
+   "gb": 27.0,
+   "fidelity": 99.9,
+   "tests": 1,
+   "detail": {
+    "acc": 99.9
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q5_K_XL",
+   "gb": 27.8,
+   "fidelity": 99.69,
+   "tests": 1,
+   "detail": {
+    "acc": 99.69
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q6_K",
+   "gb": 29.2,
+   "fidelity": 100.0,
+   "tests": 1,
+   "detail": {
+    "acc": 100.0
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q6_K_XL",
+   "gb": 30.5,
+   "fidelity": 99.58,
+   "tests": 1,
+   "detail": {
+    "acc": 99.58
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-Q8_K_XL",
+   "gb": 40.5,
+   "fidelity": 99.48,
+   "tests": 1,
+   "detail": {
+    "acc": 99.48
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "11 评测集准确率相对 Qwen4 BF16（Qwen4 仓原数据），指数用 Mistral 官方 AA 表同侪位置",
+   "panel": "qwen4-ud",
+   "primary": true,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "AtomicChat IQ1_S",
+   "gb": 23.91,
+   "fidelity": 80,
+   "tests": 1,
+   "detail": {
+    "short_prompt": 80
+   },
+   "tag": "",
+   "color": "#bc8cff",
+   "provider": "AtomicChat 短提示检查",
+   "testNote": "短提示检查通过率 80%（5 或 10 题 smoke test，非通用准确率、非保真度）",
+   "panel": "nano-atomic",
+   "primary": false,
+   "panelColor": "#bc8cff"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "AtomicChat IQ2_XXS",
+   "gb": 28.95,
+   "fidelity": 100,
+   "tests": 1,
+   "detail": {
+    "short_prompt": 100
+   },
+   "tag": "",
+   "color": "#bc8cff",
+   "provider": "AtomicChat 短提示检查",
+   "testNote": "短提示检查通过率 100%（5 或 10 题 smoke test，非通用准确率、非保真度）",
+   "panel": "nano-atomic",
+   "primary": false,
+   "panelColor": "#bc8cff"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "AtomicChat IQ2_S",
+   "gb": 28.79,
+   "fidelity": 80,
+   "tests": 1,
+   "detail": {
+    "short_prompt": 80
+   },
+   "tag": "",
+   "color": "#bc8cff",
+   "provider": "AtomicChat 短提示检查",
+   "testNote": "短提示检查通过率 80%（5 或 10 题 smoke test，非通用准确率、非保真度）",
+   "panel": "nano-atomic",
+   "primary": false,
+   "panelColor": "#bc8cff"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "AtomicChat IQ2_M",
+   "gb": 34.71,
+   "fidelity": 100,
+   "tests": 1,
+   "detail": {
+    "short_prompt": 100
+   },
+   "tag": "",
+   "color": "#bc8cff",
+   "provider": "AtomicChat 短提示检查",
+   "testNote": "短提示检查通过率 100%（5 或 10 题 smoke test，非通用准确率、非保真度）",
+   "panel": "nano-atomic",
+   "primary": false,
+   "panelColor": "#bc8cff"
   }
  ],
  "panels": [
@@ -393,16 +804,6 @@
    "baseline": "MXFP4 lossless",
    "tiers": 3,
    "color": "#e03131"
-  },
-  {
-   "model": "Qwen4-35B-A3B",
-   "panel": "qwen4-aa",
-   "provider": "官方 AA 同协议基准",
-   "note": "满血基准点（方向参考）",
-   "primary": false,
-   "baseline": "原版权重",
-   "tiers": 1,
-   "color": "#e8590c"
   },
   {
    "model": "Qwen3.8-Flash-Next",
@@ -423,6 +824,26 @@
    "baseline": "UD-Q8_K_XL lossless",
    "tiers": 6,
    "color": "#f0883e"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "panel": "qwen4-ud",
+   "provider": "Unsloth Dynamic v3.1",
+   "note": "21 档，vs Qwen4 BF16；指数用 AA 同协议表",
+   "primary": true,
+   "baseline": "Qwen4 BF16",
+   "tiers": 21,
+   "color": "#e8590c"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "panel": "nano-atomic",
+   "provider": "AtomicChat 短提示检查",
+   "note": "⚠ 短提示通过率，非保真度；虚线菱形，不与实线混比",
+   "primary": false,
+   "baseline": "短提示检查",
+   "tiers": 4,
+   "color": "#bc8cff"
   }
  ],
  "gaps": [
