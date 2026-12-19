@@ -3,15 +3,14 @@
   "title": "Mistral 5 Nano · 选型对决器",
   "collected": "2026-12-19",
   "method": [
-   "第一步：AA Intelligence Index v5.0.2 四模型同协议表（10 项），最强=100 归一化后几何平均。",
-   "第二步：Magnitude 官方逐档保真度（Top-1 / Forward KL），仅同面板内可比。",
-   "估算分 = 原模型归一化位置 × 保真度/100，跨口径拼接，只判方向。"
+   "第一步：Mistral 官方模型卡引用的 AA Intelligence Index v5.0.2 同协议表（10 项），逐项以最强=100 归一化后几何平均，得到各模型的同侪位置 index。",
+   "第二步：Magnitude 官方逐档 Top-1 保真度（vs 原生 MXFP4），仅 Nano 有逐档数据。",
+   "估算可比分 = 同侪位置 index × 量化保真度 fidelity/100；对比模型画满血基准点（fidelity=100）。"
   ],
   "rulerLogic": "若两模型原权重综合差距 > 两者量化损失之和，则量化翻不了盘。",
   "warning": [
-   "四模型 AA 分来自 Mistral 模型卡引用的同一张表，仅 Nano 为 Max 推理强度实测。",
-   "Magnitude 保真度只有三档，fidelity 是方向性近似，不是下游任务保持率。",
-   "本仓主打本地实测速度；此对决器仅供跨模型方向性参考。"
+   "Nano 的保真度参考是原生 MXFP4（非 BF16），对比模型只有满血基准点无逐档保真度——曲线只画 Nano，对比点仅供方向参考。",
+   "估算分是跨口径拼接的方向性参考，不是实测绝对分；本地速度见 matrix3d/data.json。"
   ],
   "testKeys": [
    "brief",
@@ -36,6 +35,10 @@
    "omni": "Omniscience",
    "hallu": "Non-hallucination",
    "hle": "HLE-Diamond"
+  },
+  "providerColors": {
+   "Magnitude 官方 GGUF": "#e03131",
+   "官方 AA 同协议基准": "#8c959f"
   }
  },
  "baseModels": [
@@ -183,45 +186,9 @@
  "quants": [
   {
    "model": "Mistral 5 Nano",
-   "q": "MXFP4 (lossless)",
-   "gb": 58.5,
-   "fidelity": 3400.0,
-   "tests": 2,
-   "detail": {
-    "top1": 100.0,
-    "kl": 0.0
-   },
-   "tag": "",
-   "color": "#e03131",
-   "provider": "Magnitude 官方保真度表",
-   "testNote": "Top-1 + Forward KL，方向性近似",
-   "panel": "nano-mag",
-   "primary": true,
-   "panelColor": "#e03131"
-  },
-  {
-   "model": "Mistral 5 Nano",
-   "q": "IQ3_XXS",
-   "gb": 41.0,
-   "fidelity": 3232.55,
-   "tests": 2,
-   "detail": {
-    "top1": 95.04,
-    "kl": 0.0318
-   },
-   "tag": "",
-   "color": "#e03131",
-   "provider": "Magnitude 官方保真度表",
-   "testNote": "Top-1 + Forward KL，方向性近似",
-   "panel": "nano-mag",
-   "primary": true,
-   "panelColor": "#e03131"
-  },
-  {
-   "model": "Mistral 5 Nano",
-   "q": "IQ2_XXS",
+   "q": "IQ2_XXS 29.7GB",
    "gb": 29.7,
-   "fidelity": 3096.26,
+   "fidelity": 91.1,
    "tests": 2,
    "detail": {
     "top1": 91.1,
@@ -229,23 +196,113 @@
    },
    "tag": "",
    "color": "#e03131",
-   "provider": "Magnitude 官方保真度表",
-   "testNote": "Top-1 + Forward KL，方向性近似",
+   "provider": "Magnitude 官方 GGUF",
+   "testNote": "Top-1 vs 原生 MXFP4，24,325 token positions",
    "panel": "nano-mag",
    "primary": true,
    "panelColor": "#e03131"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "IQ3_XXS 41GB",
+   "gb": 41.0,
+   "fidelity": 95.04,
+   "tests": 2,
+   "detail": {
+    "top1": 95.04,
+    "kl": 0.0318
+   },
+   "tag": "",
+   "color": "#e03131",
+   "provider": "Magnitude 官方 GGUF",
+   "testNote": "Top-1 vs 原生 MXFP4，压缩甜点",
+   "panel": "nano-mag",
+   "primary": true,
+   "panelColor": "#e03131"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "MXFP4 58.5GB",
+   "gb": 58.5,
+   "fidelity": 100.0,
+   "tests": 2,
+   "detail": {
+    "top1": 100.0,
+    "kl": 0.0
+   },
+   "tag": "",
+   "color": "#e03131",
+   "provider": "Magnitude 官方 GGUF",
+   "testNote": "无损参考（参考是原生 MXFP4 非 BF16）",
+   "panel": "nano-mag",
+   "primary": true,
+   "panelColor": "#e03131"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "q": "UD-IQ4_XS 20.5GB",
+   "gb": 20.5,
+   "fidelity": 100.0,
+   "tests": 1,
+   "detail": {
+    "aa": 24.7
+   },
+   "tag": "",
+   "color": "#e8590c",
+   "provider": "官方 AA 同协议基准",
+   "testNote": "24GB 代表量化档，fidelity=100 为原版满血基准点",
+   "panel": "qwen4-aa",
+   "primary": false,
+   "panelColor": "#e8590c"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "代表档 ~66GB",
+   "gb": 66.0,
+   "fidelity": 100.0,
+   "tests": 1,
+   "detail": {
+    "aa": 28.2
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "官方 AA 同协议基准",
+   "testNote": "66GB+ 代表档，fidelity=100 为原版满血基准点",
+   "panel": "flash-aa",
+   "primary": false,
+   "panelColor": "#7048e8"
   }
  ],
  "panels": [
   {
    "model": "Mistral 5 Nano",
    "panel": "nano-mag",
-   "provider": "Magnitude 官方",
-   "note": "Top-1 + Forward KL，三档",
+   "provider": "Magnitude 官方 GGUF",
+   "note": "Top-1 vs 原生 MXFP4，三档",
    "primary": true,
    "baseline": "MXFP4 lossless",
    "tiers": 3,
    "color": "#e03131"
+  },
+  {
+   "model": "Qwen4-35B-A3B",
+   "panel": "qwen4-aa",
+   "provider": "官方 AA 同协议基准",
+   "note": "满血基准点（方向参考）",
+   "primary": false,
+   "baseline": "原版权重",
+   "tiers": 1,
+   "color": "#e8590c"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "panel": "flash-aa",
+   "provider": "官方 AA 同协议基准",
+   "note": "满血基准点（方向参考）",
+   "primary": false,
+   "baseline": "原版权重",
+   "tiers": 1,
+   "color": "#7048e8"
   }
  ],
  "gaps": [
