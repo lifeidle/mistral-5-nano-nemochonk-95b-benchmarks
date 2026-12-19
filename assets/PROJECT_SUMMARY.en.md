@@ -22,7 +22,7 @@ This repo only does **data curation, indexing and selection tooling**; no benchm
 | First-hand | chonk.cpp ladder with SHA256 receipts; sh0wie Apple multi-MTP + oMLX; Magnitude official fidelity |
 | Quant tiers | MXFP4 (58.5GB lossless ref) / IQ3_XXS (41GB) / IQ2_XXS (29.7GB) / Q8_0 trunk + MXFP4 experts (chonk.cpp) |
 | Engines | chonk.cpp, llama.cpp (ggml #35025 + adaptive-mtp.patch), oMLX, MLX, Magnitude, Mistral vLLM fork |
-| Decision tool | `assets/decision.html`: 4-model AA same-protocol scores + Magnitude three-tier fidelity, dual ruler, 24GB line, raw table |
+| Decision tool | `assets/decision.html`: 4-model AA same-protocol scores + 5 panels (Nano Magnitude/Unsloth + Qwen4 UD 21-tier + AtomicChat short-prompt + Flash ref), dual ruler, 24GB line, raw table |
 | Top charts | hero, panorama (size x estimated quality), hardware map; 8 author charts (light/dark), 2x PNG + SVG, repo address watermark |
 | Docs | Root only `README.md` / `README.en.md`; everything else in `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, log template |
 
