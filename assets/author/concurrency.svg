@@ -1,39 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Concurrent requests — aggregate throughput vs per-request speed"><rect width="860" height="400" fill="#ffffff"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#1f2328">Concurrent requests — aggregate throughput vs per-request speed</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Concurrent requests — aggregate throughput (RTX 3090 24GB, chonk.cpp, SHA256 receipt)"><rect width="860" height="400" fill="#ffffff"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#1f2328">Concurrent requests — aggregate throughput (RTX 3090 24GB, chonk.cpp, SHA256 receipt)</text>
 <line x1="110" y1="330" x2="800" y2="330" stroke="#57606a" stroke-width="1.5"/>
 <text x="44" y="210" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">tok/s</text>
 <line x1="110" y1="330.0" x2="800" y2="330.0" stroke="#d8dee4" stroke-width="1"/>
 <text x="98" y="334.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">0</text>
 <line x1="110" y1="270.0" x2="800" y2="270.0" stroke="#d8dee4" stroke-width="1"/>
-<text x="98" y="274.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">175</text>
+<text x="98" y="274.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">58</text>
 <line x1="110" y1="210.0" x2="800" y2="210.0" stroke="#d8dee4" stroke-width="1"/>
-<text x="98" y="214.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">350</text>
+<text x="98" y="214.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">115</text>
 <line x1="110" y1="150.0" x2="800" y2="150.0" stroke="#d8dee4" stroke-width="1"/>
-<text x="98" y="154.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">525</text>
+<text x="98" y="154.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">172</text>
 <line x1="110" y1="90.0" x2="800" y2="90.0" stroke="#d8dee4" stroke-width="1"/>
-<text x="98" y="94.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">700</text>
-<rect x="138.75" y="285.22285714285715" width="51.5" height="44.777142857142856" rx="4" fill="#0969da"/>
-<text x="164.5" y="279.22285714285715" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">130.6</text>
-<rect x="196.25" y="292.90285714285716" width="51.5" height="37.097142857142856" rx="4" fill="#bf8700"/>
-<text x="222.0" y="286.90285714285716" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bf8700" text-anchor="middle">108.2</text>
-<text x="196.25" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">RTX 3090 24GB</text>
-<rect x="311.25" y="272.53714285714284" width="51.5" height="57.462857142857146" rx="4" fill="#0969da"/>
-<text x="337.0" y="266.53714285714284" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">167.6</text>
-<rect x="368.75" y="291.5314285714286" width="51.5" height="38.46857142857143" rx="4" fill="#bf8700"/>
-<text x="394.5" y="285.5314285714286" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bf8700" text-anchor="middle">112.2</text>
-<text x="368.75" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">RTX 4090 24GB</text>
-<rect x="483.75" y="280.86857142857144" width="51.5" height="49.13142857142857" rx="4" fill="#0969da"/>
-<text x="509.5" y="274.86857142857144" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">143.3</text>
-<rect x="541.25" y="288.1714285714286" width="51.5" height="41.82857142857143" rx="4" fill="#bf8700"/>
-<text x="567.0" y="282.1714285714286" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bf8700" text-anchor="middle">122.0</text>
-<text x="541.25" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">RTX 5090 32GB</text>
-<rect x="656.25" y="111.46285714285713" width="51.5" height="218.53714285714287" rx="4" fill="#0969da"/>
-<text x="682.0" y="105.46285714285713" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">637.4</text>
-<rect x="713.75" y="238.69714285714286" width="51.5" height="91.30285714285715" rx="4" fill="#bf8700"/>
-<text x="739.5" y="232.69714285714286" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bf8700" text-anchor="middle">266.3</text>
-<text x="713.75" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">RTX PRO 6000 96GB</text>
-<rect x="420" y="50" width="13" height="13" rx="3" fill="#0969da"/>
-<text x="439" y="62" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start">aggregate tok/s</text>
-<rect x="547" y="50" width="13" height="13" rx="3" fill="#bf8700"/>
-<text x="566" y="62" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#1f2328" text-anchor="start">per-request tok/s</text>
-<text x="110" y="384" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="start">Batching raises total throughput; per-request speed holds up on 96GB full-resident card.</text>
+<text x="98" y="94.0" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">230</text>
+<rect x="165.25" y="276.0521739130435" width="56" height="53.947826086956525" rx="4" fill="#0969da"/>
+<text x="193.25" y="270.0521739130435" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">51.7</text>
+<text x="196.25" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">1 request</text>
+<rect x="337.75" y="247.1478260869565" width="56" height="82.85217391304347" rx="4" fill="#0969da"/>
+<text x="365.75" y="241.1478260869565" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">79.4</text>
+<text x="368.75" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">2 requests</text>
+<rect x="510.25" y="188.08695652173913" width="56" height="141.91304347826087" rx="4" fill="#0969da"/>
+<text x="538.25" y="182.08695652173913" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">136.0</text>
+<text x="541.25" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">4 requests</text>
+<rect x="682.75" y="111.80869565217392" width="56" height="218.19130434782608" rx="4" fill="#0969da"/>
+<text x="710.75" y="105.80869565217392" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0969da" text-anchor="middle">209.1</text>
+<text x="713.75" y="354" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="middle">8 requests</text>
+<rect x="580" y="50" width="14" height="14" rx="3" fill="#0969da"/>
+<text x="600" y="62" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">aggregate tok/s</text>
+<text x="110" y="384" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="start">Concurrent batching amortizes PCIe expert transfers: cache hit 80.4%→87.8%, traffic 161.5→47.8 MiB/tok. Single-request decode 108.2 tok/s (4K diverse).</text>
 </svg>
