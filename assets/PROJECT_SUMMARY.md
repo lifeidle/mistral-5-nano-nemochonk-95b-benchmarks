@@ -17,12 +17,12 @@ Mistral 5 Nano Preview（NemoChonk-Nano-95B-A7B-Preview）于 2026-12-17 由 Mis
 
 | 内容 | 数量 / 说明 |
 | --- | --- |
-| 硬件实测矩阵 | **13 条**：chonk.cpp 六卡梯队（3060/A4000/3090/4090/5090/A6000/PRO 6000）+ 3090 受控对比、sh0wie Apple M4 Max 多配置、Magnitude 三档保真度、官方 AA 基准 |
+| 硬件实测矩阵 | **20 条**：chonk.cpp 六卡梯队（3060/A4000/3090/4090/5090/A6000/PRO 6000）+ 3090 受控对比、sh0wie Apple M4 Max 多配置、Magnitude 三档 + Unsloth 六档保真度、Pondhouse Strix Halo/RTX 4080、ox-ox M3 Max、sh0wie Q4 MLX、NInfer-All、官方 AA 基准 |
 | 三层分类矩阵 | 每条实测打三个标签（L1 硬件/显存 × L2 量化 × L3 引擎驱动技术）；离线交互筛选页 `matrix3d.html` + 静态总览图 + `matrix3d/data.json`（唯一数据源） |
 | 一手实测 | chonk.cpp 六卡梯队带 SHA256 回执；sh0wie Apple 多 MTP 配置 + oMLX 参考；Magnitude 官方保真度表 |
 | 量化档位 | MXFP4（58.5GB 无损参考）/ IQ3_XXS（41GB）/ IQ2_XXS（29.7GB）/ Q8_0 trunk + MXFP4 experts（chonk.cpp） |
 | 引擎 | chonk.cpp、llama.cpp（ggml #35025 + adaptive-mtp.patch）、oMLX、MLX、Magnitude、Mistral vLLM fork |
-| 选型对决器 | `assets/decision.html`：4 模型 AA 同协议分 + Magnitude 三档保真度，双口径、24GB 竖线、原始数据表 |
+| 选型对决器 | `assets/decision.html`：4 模型 AA 同协议分 + 5 面板量化曲线（Nano Magnitude/Unsloth + Qwen4 UD 21 档 + AtomicChat 短提示 + Flash 基准），双口径、24GB 竖线、原始数据表 |
 | 顶部静态图 | hero、全景图（体积 × 估算质量）、硬件速查地图；8 张 author 图（明暗），2 倍 PNG + SVG，右下角带仓库地址 |
 | 文档 | 根目录只有 `README.md` / `README.en.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
 
