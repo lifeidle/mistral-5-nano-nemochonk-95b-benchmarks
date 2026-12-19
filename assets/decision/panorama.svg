@@ -1,33 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="100%" role="img" aria-label="Model selection panorama: size vs estimated comparable score">
 <rect width="1000" height="610" fill="#ffffff"/>
-<text x="70" y="30" font-size="19" font-weight="700" fill="#1f2328">选型全景：体积 × 估算质量（同侪位置 × 量化保真度）</text>
-<text x="70" y="52" font-size="12" fill="#656d76">线色=模型 · 点色=量化机构（Unsloth 橙 / GSQ-RCO 紫）· 实心圆=主机构 / 菱形=补充机构 · 竖虚线=24GB 上限</text>
+<text x="70" y="30" font-size="19" font-weight="700" fill="#1f2328">选型全景：体积 × 估算质量（同侪位置 × 量化保真度）· Mistral 5 Nano</text>
+<text x="70" y="52" font-size="12" fill="#656d76">线色=模型 · 点色=量化机构 · 实线实心圆=Nano 逐档保真度 / 菱形=对比模型满血基准点 · 竖虚线=24GB 上限</text>
 <line x1="70" y1="500.0" x2="980" y2="500.0" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="504.0" font-size="12" fill="#656d76" text-anchor="end">35</text>
-<line x1="70" y1="467.2" x2="980" y2="467.2" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="471.2" font-size="12" fill="#656d76" text-anchor="end">40</text>
-<line x1="70" y1="434.5" x2="980" y2="434.5" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="438.5" font-size="12" fill="#656d76" text-anchor="end">45</text>
-<line x1="70" y1="401.7" x2="980" y2="401.7" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="405.7" font-size="12" fill="#656d76" text-anchor="end">50</text>
-<line x1="70" y1="368.9" x2="980" y2="368.9" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="372.9" font-size="12" fill="#656d76" text-anchor="end">55</text>
-<line x1="70" y1="336.2" x2="980" y2="336.2" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="340.2" font-size="12" fill="#656d76" text-anchor="end">60</text>
-<line x1="70" y1="303.4" x2="980" y2="303.4" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="307.4" font-size="12" fill="#656d76" text-anchor="end">65</text>
-<line x1="70" y1="270.6" x2="980" y2="270.6" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="274.6" font-size="12" fill="#656d76" text-anchor="end">70</text>
-<line x1="70" y1="237.8" x2="980" y2="237.8" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="241.8" font-size="12" fill="#656d76" text-anchor="end">75</text>
-<line x1="70" y1="205.1" x2="980" y2="205.1" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="209.1" font-size="12" fill="#656d76" text-anchor="end">80</text>
-<line x1="70" y1="172.3" x2="980" y2="172.3" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="176.3" font-size="12" fill="#656d76" text-anchor="end">85</text>
-<line x1="70" y1="139.5" x2="980" y2="139.5" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="143.5" font-size="12" fill="#656d76" text-anchor="end">90</text>
-<line x1="70" y1="106.8" x2="980" y2="106.8" stroke="#d8dee4" stroke-width="1"/>
-<text x="60" y="110.8" font-size="12" fill="#656d76" text-anchor="end">95</text>
+<text x="60" y="504.0" font-size="12" fill="#656d76" text-anchor="end">45</text>
+<line x1="70" y1="461.3" x2="980" y2="461.3" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="465.3" font-size="12" fill="#656d76" text-anchor="end">50</text>
+<line x1="70" y1="422.5" x2="980" y2="422.5" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="426.5" font-size="12" fill="#656d76" text-anchor="end">55</text>
+<line x1="70" y1="383.8" x2="980" y2="383.8" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="387.8" font-size="12" fill="#656d76" text-anchor="end">60</text>
+<line x1="70" y1="345.1" x2="980" y2="345.1" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="349.1" font-size="12" fill="#656d76" text-anchor="end">65</text>
+<line x1="70" y1="306.4" x2="980" y2="306.4" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="310.4" font-size="12" fill="#656d76" text-anchor="end">70</text>
+<line x1="70" y1="267.6" x2="980" y2="267.6" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="271.6" font-size="12" fill="#656d76" text-anchor="end">75</text>
+<line x1="70" y1="228.9" x2="980" y2="228.9" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="232.9" font-size="12" fill="#656d76" text-anchor="end">80</text>
+<line x1="70" y1="190.2" x2="980" y2="190.2" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="194.2" font-size="12" fill="#656d76" text-anchor="end">85</text>
+<line x1="70" y1="151.5" x2="980" y2="151.5" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="155.5" font-size="12" fill="#656d76" text-anchor="end">90</text>
+<line x1="70" y1="112.7" x2="980" y2="112.7" stroke="#d8dee4" stroke-width="1"/>
+<text x="60" y="116.7" font-size="12" fill="#656d76" text-anchor="end">95</text>
 <line x1="70" y1="74.0" x2="980" y2="74.0" stroke="#d8dee4" stroke-width="1"/>
 <text x="60" y="78.0" font-size="12" fill="#656d76" text-anchor="end">100</text>
 <line x1="70.0" y1="500" x2="70.0" y2="506" stroke="#656d76"/>
@@ -56,16 +52,24 @@
 <text x="16" y="287" transform="rotate(-90 16 287)" font-size="12.5" fill="#656d76" text-anchor="middle">估算可比分（四模型同侪位置 × 保真度）</text>
 <line x1="457.0" y1="74" x2="457.0" y2="500" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="463.0" y="88" font-size="12" fill="#2563eb" font-weight="700">24GB</text>
-<polyline points="509.5,-18081.7 589.1,-18909.7 676.7,-19927.0" fill="none" stroke="#e03131" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="676.7" cy="-19927.0" r="5.5" fill="#e03131" fill-opacity="0.9" stroke="#e03131" stroke-width="1.6"/>
-<circle cx="589.1" cy="-18909.7" r="5.5" fill="#e03131" fill-opacity="0.9" stroke="#e03131" stroke-width="1.6"/>
-<circle cx="509.5" cy="-18081.7" r="5.5" fill="#e03131" fill-opacity="0.9" stroke="#e03131" stroke-width="1.6"/>
-<rect x="647" y="264" width="312" height="62" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#d8dee4" stroke-width="1"/>
-<text x="655" y="283" font-size="12" font-weight="700" fill="#1f2328">图例 · 线色=模型 / 点色=量化机构</text>
-<line x1="655" y1="294.0" x2="681" y2="294.0" stroke="#e03131" stroke-width="2.4"/>
-<circle cx="668" cy="294.0" r="3.4" fill="#e03131" stroke="#e03131" stroke-width="1.2"/>
-<text x="687" y="298.0" font-size="11" fill="#1f2328">Mistral 5 Nano × Magnitude 官方 (3)</text>
-<text x="70" y="568" font-size="11" fill="#656d76">同色线=同模型，点的填充色区分量化机构（橙=Unsloth、紫=GSQ-RCO），描边=模型色；实线实心圆=主机构，虚线菱形=补充机构，括号为档数。</text>
-<text x="70" y="592" font-size="11" fill="#656d76">方向性估算，非实测绝对分。数据 2026-12-06。</text>
-<text x="980" y="592" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<polyline points="509.5,194.4 589.1,166.2 676.7,130.5" fill="none" stroke="#e03131" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="509.5" cy="194.4" r="5.5" fill="#e03131" fill-opacity="0.9" stroke="#e03131" stroke-width="1.6"/>
+<circle cx="589.1" cy="166.2" r="5.5" fill="#e03131" fill-opacity="0.9" stroke="#e03131" stroke-width="1.6"/>
+<circle cx="676.7" cy="130.5" r="5.5" fill="#e03131" fill-opacity="0.9" stroke="#e03131" stroke-width="1.6"/>
+<polygon points="418.1,404.4 423.1,409.4 418.1,414.4 413.1,409.4" fill="#e8590c" fill-opacity="0.82" stroke="#e8590c" stroke-width="1.6"/>
+<polygon points="706.5,317.6 711.5,322.6 706.5,327.6 701.5,322.6" fill="#7048e8" fill-opacity="0.82" stroke="#7048e8" stroke-width="1.6"/>
+<rect x="84" y="250" width="312" height="102" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#d8dee4" stroke-width="1"/>
+<text x="92" y="269" font-size="12" font-weight="700" fill="#1f2328">图例 · 线色=模型 / 点色=量化机构</text>
+<line x1="92" y1="280.0" x2="118" y2="280.0" stroke="#e03131" stroke-width="2.4"/>
+<circle cx="105" cy="280.0" r="3.4" fill="#e03131" stroke="#e03131" stroke-width="1.2"/>
+<text x="124" y="284.0" font-size="11" fill="#1f2328">Mistral 5 Nano × Magnitude (3)</text>
+<line x1="92" y1="300.0" x2="118" y2="300.0" stroke="#e8590c" stroke-width="2.4" stroke-dasharray="4 3"/>
+<circle cx="105" cy="300.0" r="3.4" fill="#e8590c" stroke="#e8590c" stroke-width="1.2"/>
+<text x="124" y="304.0" font-size="11" fill="#1f2328">千问4-35B × AA 基准 (1)</text>
+<line x1="92" y1="320.0" x2="118" y2="320.0" stroke="#7048e8" stroke-width="2.4" stroke-dasharray="4 3"/>
+<circle cx="105" cy="320.0" r="3.4" fill="#7048e8" stroke="#7048e8" stroke-width="1.2"/>
+<text x="124" y="324.0" font-size="11" fill="#1f2328">Flash-Next × AA 基准 (1)</text>
+<text x="70" y="568" font-size="11" fill="#656d76">红线= Nano 逐档保真度（Magnitude Top-1 vs 原生 MXFP4）；菱形=对比模型满血基准点（fidelity=100，方向参考）。估算分=同侪 index × fidelity，跨口径只判方向。</text>
+<text x="70" y="592" font-size="11" fill="#656d76">方向性估算，非实测绝对分。数据 2026-12-19 · 本地速度见 matrix3d/data.json。</text>
+<text x="980" y="592" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
