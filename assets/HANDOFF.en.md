@@ -26,13 +26,13 @@ This doc is for the next AI: goals, state, file roles, operations, known pitfall
 | --- | --- |
 | `README.md` / `README.en.md` | Homepage: hero / panorama / hardware map; 10-section structure |
 | `assets/BENCHMARKS.md` / `.en.md` | Main data: §0 first-hand, §1 13-run matrix, §2 quality baseline, §3 by engine, §4 template, §5 sources |
-| `assets/matrix3d.html` + `matrix3d/data.json` | Three-layer interactive filter + its single source of truth (13 runs) |
+| `assets/matrix3d.html` + `matrix3d/data.json` | Three-layer interactive filter + its single source of truth (20 runs) |
 | `assets/matrix3d/overview*.{svg,png}` | Static taxonomy overview (light/dark) |
-| `assets/decision.html` + `decision/data.json` | Decision tool + its source of truth (4-model AA table + Magnitude tiers) |
+| `assets/decision.html` + `decision/data.json` | Decision tool + its source of truth (4-model AA table + 5 panels (Nano Magnitude/Unsloth/AtomicChat + Qwen4 UD 21-tier + Flash ref)) |
 | `assets/decision/panorama*.{svg,png}` | Top panorama (light/dark) |
 | `assets/decision/hardware-map*.{svg,png}` | Homepage hardware lookup map (zh/en x light/dark, 8 files) |
 | `assets/decision/cross-model-quality*.svg` | Cross-model quality (AA v5.0.2, 5-test geometric mean) |
-| `assets/hardware-guide.html` | Offline interactive hardware guide (13 runs embedded) |
+| `assets/hardware-guide.html` | Offline interactive hardware guide (20 runs embedded) |
 | `assets/author/` | 8 author charts (light/dark SVG), generator `gen_author_charts.py` |
 | `assets/hero-*.{svg,png}` | Homepage banner |
 | `assets/community/{chonk.cpp,sh0wie-apple,magnitude-gguf,mistral-official}/` | First-hand raw tables + caveats |
