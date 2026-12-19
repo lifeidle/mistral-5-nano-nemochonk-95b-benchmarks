@@ -13,7 +13,7 @@
    "估算分是跨口径拼接的方向性参考，不是实测绝对分；本地速度见 matrix3d/data.json。",
    "Nano 两条保真度曲线参考不同：Magnitude 相对原生 MXFP4，Unsloth 相对 UD-Q8_K_XL lossless——同模型内两面板可比形状，不与对比模型横比绝对分。",
    "Qwen4 的 21 档保真度来自其本仓（vs Qwen4 BF16），指数用 Mistral 官方 AA 同协议表（56.7）——与 Nano 的 92.7 是同一把尺子，但保真度参考各自原版权重；形状可比，绝对值谨慎。",
-   "AtomicChat 只有短提示检查通过率（4 档），不是逐档保真度——虚线菱形，明确不与 Magnitude/Unsloth 的保真度曲线混比。"
+   "Flash-Next 的 Unsloth 10 档体积 72–188GB（含 51B Engram 表），远大于 Nano/Qwen4；其 Top-1 参考 BF16、指数用 Mistral AA 表 67.9——同图只比形状与趋势。"
   ],
   "testKeys": [
    "brief",
@@ -42,8 +42,7 @@
   "providerColors": {
    "Magnitude 官方 GGUF": "#e03131",
    "官方 AA 同协议基准": "#8c959f",
-   "Unsloth Dynamic v3.1": "#e8590c",
-   "AtomicChat 短提示检查": "#bc8cff"
+   "Unsloth Dynamic v3.1": "#e8590c"
   }
  },
  "baseModels": [
@@ -726,72 +725,184 @@
    "panelColor": "#e8590c"
   },
   {
-   "model": "Mistral 5 Nano",
-   "q": "AtomicChat IQ1_S",
-   "gb": 23.91,
-   "fidelity": 80,
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-IQ1_S",
+   "gb": 72.5,
+   "fidelity": 77.325,
    "tests": 1,
    "detail": {
-    "short_prompt": 80
+    "top1": 77.325,
+    "kl": 0.39607
    },
    "tag": "",
-   "color": "#bc8cff",
-   "provider": "AtomicChat 短提示检查",
-   "testNote": "短提示检查通过率 80%（5 或 10 题 smoke test，非通用准确率、非保真度）",
-   "panel": "nano-atomic",
-   "primary": false,
-   "panelColor": "#bc8cff"
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
   },
   {
-   "model": "Mistral 5 Nano",
-   "q": "AtomicChat IQ2_XXS",
-   "gb": 28.95,
-   "fidelity": 100,
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-IQ1_M",
+   "gb": 74.5,
+   "fidelity": 79.691,
    "tests": 1,
    "detail": {
-    "short_prompt": 100
+    "top1": 79.691,
+    "kl": 0.314739
    },
    "tag": "",
-   "color": "#bc8cff",
-   "provider": "AtomicChat 短提示检查",
-   "testNote": "短提示检查通过率 100%（5 或 10 题 smoke test，非通用准确率、非保真度）",
-   "panel": "nano-atomic",
-   "primary": false,
-   "panelColor": "#bc8cff"
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
   },
   {
-   "model": "Mistral 5 Nano",
-   "q": "AtomicChat IQ2_S",
-   "gb": 28.79,
-   "fidelity": 80,
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-Q2_K_XL",
+   "gb": 78.9,
+   "fidelity": 82.715,
    "tests": 1,
    "detail": {
-    "short_prompt": 80
+    "top1": 82.715,
+    "kl": 0.224607
    },
    "tag": "",
-   "color": "#bc8cff",
-   "provider": "AtomicChat 短提示检查",
-   "testNote": "短提示检查通过率 80%（5 或 10 题 smoke test，非通用准确率、非保真度）",
-   "panel": "nano-atomic",
-   "primary": false,
-   "panelColor": "#bc8cff"
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
   },
   {
-   "model": "Mistral 5 Nano",
-   "q": "AtomicChat IQ2_M",
-   "gb": 34.71,
-   "fidelity": 100,
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-IQ3_XXS",
+   "gb": 82.0,
+   "fidelity": 85.414,
    "tests": 1,
    "detail": {
-    "short_prompt": 100
+    "top1": 85.414,
+    "kl": 0.16512
    },
    "tag": "",
-   "color": "#bc8cff",
-   "provider": "AtomicChat 短提示检查",
-   "testNote": "短提示检查通过率 100%（5 或 10 题 smoke test，非通用准确率、非保真度）",
-   "panel": "nano-atomic",
-   "primary": false,
-   "panelColor": "#bc8cff"
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-Q3_K_XL",
+   "gb": 90.0,
+   "fidelity": 88.315,
+   "tests": 1,
+   "detail": {
+    "top1": 88.315,
+    "kl": 0.106504
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-IQ4_XS",
+   "gb": 93.7,
+   "fidelity": 89.554,
+   "tests": 1,
+   "detail": {
+    "top1": 89.554,
+    "kl": 0.08363
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-Q4_K_XL",
+   "gb": 111.3,
+   "fidelity": 92.255,
+   "tests": 1,
+   "detail": {
+    "top1": 92.255,
+    "kl": 0.046893
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-Q5_K_XL",
+   "gb": 158.3,
+   "fidelity": 93.68,
+   "tests": 1,
+   "detail": {
+    "top1": 93.68,
+    "kl": 0.030415
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "UD-Q6_K_XL",
+   "gb": 169.2,
+   "fidelity": 94.089,
+   "tests": 1,
+   "detail": {
+    "top1": 94.089,
+    "kl": 0.027091
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "q": "Q8_0",
+   "gb": 188.2,
+   "fidelity": 94.122,
+   "tests": 1,
+   "detail": {
+    "top1": 94.122,
+    "kl": 0.026574
+   },
+   "tag": "",
+   "color": "#7048e8",
+   "provider": "Unsloth Dynamic v3.1",
+   "testNote": "Top-1 vs BF16，10 任务域；指数用 Mistral AA 同协议表",
+   "panel": "flash-ud",
+   "primary": true,
+   "panelColor": "#7048e8"
   }
  ],
  "panels": [
@@ -836,14 +947,14 @@
    "color": "#e8590c"
   },
   {
-   "model": "Mistral 5 Nano",
-   "panel": "nano-atomic",
-   "provider": "AtomicChat 短提示检查",
-   "note": "⚠ 短提示通过率，非保真度；虚线菱形，不与实线混比",
-   "primary": false,
-   "baseline": "短提示检查",
-   "tiers": 4,
-   "color": "#bc8cff"
+   "model": "Qwen3.8-Flash-Next",
+   "panel": "flash-ud",
+   "provider": "Unsloth Dynamic v3.1",
+   "note": "10 档 Top-1 vs BF16，72–188GB",
+   "primary": true,
+   "baseline": "BF16",
+   "tiers": 10,
+   "color": "#7048e8"
   }
  ],
  "gaps": [
