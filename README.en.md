@@ -12,13 +12,7 @@
   <img src="assets/decision/panorama.png" alt="Selection panorama: size x estimated quality">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
-</picture>
-
-> **Why Mistral 5 Nano?** Same method as the Qwen4 repo — **X = size (log), Y = estimated comparable score (peer position x quant fidelity)** — four models on one AA ruler: **Nano two quant curves** (Magnitude 3 tiers est 84.4→92.7 / Unsloth UD 6 tiers, 9 points), **Qwen4 UD 21-tier curve** (peer position 56.7, clearly lower), Flash-Next reference (67.9), plus **AtomicChat 4 short-prompt check diamonds** (⚠ not fidelity, not mixed with solid curves). **Nano sits higher and left: smaller at equal quality, higher quality at equal size**. Official AA index **35.7** beats Inkling 2 Small (30.7), Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B/6.7B MoE, single-GPU, 1M context. Directional estimate, not absolute. **Full data -> [decision.html](assets/decision.html)**.
+> **Why Mistral 5 Nano?** Same method as the Qwen4 repo — **X = size (log), Y = estimated comparable score (peer position x quant fidelity)** — four models on one AA ruler: **Nano two quant curves** (Magnitude 3 tiers est 84.4→92.7 / Unsloth UD 6 tiers, 9 points), **Qwen4 UD 21-tier curve**, and **Flash-Next UD 10-tier curve** (72–188GB, large Engram table). **Nano sits higher and left: smaller at equal quality, higher quality at equal size** — official AA index **35.7** beats Inkling 2 Small (30.7), Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B/6.7B MoE, single-GPU, 1M context. Each curve references its own original weights; directional estimate, not absolute. **Full data -> [decision.html](assets/decision.html)**.
 
 **Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only. Offline counterparts: [decision.html](assets/decision.html) (cross-model quality) and [matrix3d.html](assets/matrix3d.html) (device benchmarks).
 
@@ -297,3 +291,5 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 - Community archives with verbatim tables and caveats: `assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/`
 
 > Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream.
+
+- 2026-12-19: corrected AtomicChat methodology — mapping short-prompt pass rate to fidelity wrongly put the 28.95GB IQ2_XXS at 92.7 (equal to lossless); retracted its chart points; added Flash-Next Unsloth UD 10-tier fidelity curve (72–188GB); removed homepage hero image.
