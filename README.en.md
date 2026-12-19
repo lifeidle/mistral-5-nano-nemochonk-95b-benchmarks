@@ -1,14 +1,10 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) Benchmark Matrix: Quantization x Hardware x Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![13 data rows](https://img.shields.io/badge/13-data%20rows-blue?style=flat-square) ![8 engines](https://img.shields.io/badge/8-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![20 data rows](https://img.shields.io/badge/20-data%20rows-blue?style=flat-square) ![10 engines](https://img.shields.io/badge/10-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 简体中文 · [English](README.en.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
-</picture>
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
@@ -16,17 +12,23 @@
   <img src="assets/decision/panorama.png" alt="Selection panorama: size x estimated quality">
 </picture>
 
-> **Why Mistral 5 Nano?** The chart above uses the same method as the Qwen4 repo — **X = size (log), Y = estimated comparable score (peer position x quant fidelity)**: the red line is Nano's three quant fidelity tiers (Magnitude Top-1 vs native MXFP4), rising from **84.4** at 29.7GB to **92.7** at lossless 58.5GB; by comparison the Qwen4 full-weight reference point (20.5GB) is only **56.7** and Flash-Next (66GB) **67.9** — **Nano sits higher and left: smaller at equal quality, higher quality at equal size**. Official AA Intelligence Index **35.7** also beats Inkling 2 Small (30.7), Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B total / 6.7B active MoE, single-GPU, native 1M context. Directional cross-eval estimate, not an exact measurement. **Full data, any two-tier duel, dual ruler -> [decision.html](assets/decision.html)**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
+</picture>
+
+> **Why Mistral 5 Nano?** The chart uses the same method as the Qwen4 repo — **X = size (log), Y = estimated comparable score (peer position x quant fidelity)**: Nano has **two quant curves / 9 quant points** from two providers — Magnitude 3 tiers (29.7GB→58.5GB, est 84.4→92.7) and Unsloth UD 6 tiers (26.8GB→58GB, 81.8%→100% Top-1); by comparison the Qwen4 full-weight reference (20.5GB) is only **56.7** and Flash-Next (66GB) **67.9** — **Nano sits higher and left: smaller at equal quality, higher quality at equal size**. Official AA Intelligence Index **35.7** also beats Inkling 2 Small (30.7), Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B total / 6.7B active MoE, single-GPU, native 1M context. Directional estimate, not absolute. **Full data, any two-tier duel -> [decision.html](assets/decision.html)**.
 
 **Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only. Offline counterparts: [decision.html](assets/decision.html) (cross-model quality) and [matrix3d.html](assets/matrix3d.html) (device benchmarks).
 
 **Keywords:** Mistral 5 Nano benchmark, NemoChonk-Nano-95B-A7B benchmark, quantization matrix, speed and quality comparison, GGUF, MXFP4, Q8_0, chonk.cpp, llama.cpp, Magnitude, oMLX, MLX, M4 Max, RTX 3090, RTX 4090, RTX 5090, RTX PRO 6000, MTP, expert cache, PCIe prefetch, 95B-A7B MoE.
 
-> This repo is mainly a public-benchmark "quant x hardware x engine" lookup and detail table (below and [BENCHMARKS.md](assets/BENCHMARKS.md)); charts support light/dark. Structure and analysis mirror the sister repo `lifeidle/qwen4-35b-a3b-benchmarks`; the only difference is the subject model.
+> Public "quant x hardware x engine" benchmarks for Mistral 5 Nano, using the same method as sister repo `lifeidle/qwen4-35b-a3b-benchmarks` — only the subject model differs. Full per-run data: [BENCHMARKS.md](assets/BENCHMARKS.md).
 
 ### Three-layer taxonomy: reading each run
 
-> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 13 runs, 11 community/first-hand, 2 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
+> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 20 runs, 17 community/first-hand, 3 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware speed lookup
 
@@ -36,7 +38,7 @@
   <img src="assets/decision/hardware-map.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
 </picture>
 
-> The map lays all **13 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 13 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> The map lays all **20 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 20 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 **Start here: pick a route by tier**
 
@@ -78,6 +80,9 @@
 - **MTP depth 3 is the Apple sweet spot**: mtp0 41.09 -> mtp3 57.49 tok/s (+40%); use adaptive-mtp.patch for concurrency, 8-lane 100.35.
 - **96GB full-resident is the speed ceiling**: RTX PRO 6000 Max-Q chonk.cpp 266.3 tok/s single, 637.4 8-user aggregate, LCB v6 89.1%.
 - **Official AA index 35.7 leads**: above Inkling 2 Small / Flash-Next / Qwen4-35B ([cross-model chart](assets/decision/cross-model-quality.svg)).
+- **Multi-provider quant fidelity**: Magnitude 3 tiers (vs native MXFP4) + **Unsloth UD 6 tiers** (vs lossless, UD-Q4_K_XL 98.28% Top-1 / KLD 0.0016) — two curves / 9 quant points on the panorama.
+- **Unsloth Desktop RTX 5090 172 tok/s**: UD-Q4_K_XL 53.38GB, native MXFP4 experts kept.
+- **Strix Halo 128GB full-resident**: ox-ox MXFP4 20.18 tok/s (MTP2 22.15), IQ2_XXS 37.03; flat 0–8K context, 6/6 enterprise tests passed ([Pondhouse Data](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark)).
 
 **Aliases:**
 
@@ -279,6 +284,7 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 
 - 2026-12-19: initial version. Repo rebuilt from `qwen4-35b-a3b-5090-laptop-24gb`, 13 runs / 8 engines: chonk.cpp six-GPU ladder + controlled comparison, sh0wie Apple M4 Max multi-config, Magnitude three-tier fidelity, official AA benchmark.
 - 2026-12-19: structure aligned with sister repo `qwen4-35b-a3b-benchmarks` — 10-section README, 8 author charts (light/dark), 4 community archives, launch scripts, log template, bilingual handoff/project summary; panorama/hardware-map/speed/decision complete.
+- 2026-12-19: expanded data sources — 7 new runs (14–20: Unsloth Desktop 5090 172 / Pondhouse Strix Halo + RTX 4080 / ox-ox M3 Max / sh0wie Q4 MLX 81.44 / NInfer-All 3090 69.7), matrix 13→20, engines 8→10; panorama adds Unsloth UD 6-tier fidelity (multi-provider, 9 quant points + 2 comparison refs); homepage panorama promoted above hero, structure note trimmed.
 
 ## 10. Sources
 
