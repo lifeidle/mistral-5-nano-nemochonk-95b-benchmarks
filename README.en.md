@@ -18,7 +18,7 @@
   <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
 </picture>
 
-> **Why Mistral 5 Nano?** The chart uses the same method as the Qwen4 repo — **X = size (log), Y = estimated comparable score (peer position x quant fidelity)**: Nano has **two quant curves / 9 quant points** from two providers — Magnitude 3 tiers (29.7GB→58.5GB, est 84.4→92.7) and Unsloth UD 6 tiers (26.8GB→58GB, 81.8%→100% Top-1); by comparison the Qwen4 full-weight reference (20.5GB) is only **56.7** and Flash-Next (66GB) **67.9** — **Nano sits higher and left: smaller at equal quality, higher quality at equal size**. Official AA Intelligence Index **35.7** also beats Inkling 2 Small (30.7), Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B total / 6.7B active MoE, single-GPU, native 1M context. Directional estimate, not absolute. **Full data, any two-tier duel -> [decision.html](assets/decision.html)**.
+> **Why Mistral 5 Nano?** Same method as the Qwen4 repo — **X = size (log), Y = estimated comparable score (peer position x quant fidelity)** — four models on one AA ruler: **Nano two quant curves** (Magnitude 3 tiers est 84.4→92.7 / Unsloth UD 6 tiers, 9 points), **Qwen4 UD 21-tier curve** (peer position 56.7, clearly lower), Flash-Next reference (67.9), plus **AtomicChat 4 short-prompt check diamonds** (⚠ not fidelity, not mixed with solid curves). **Nano sits higher and left: smaller at equal quality, higher quality at equal size**. Official AA index **35.7** beats Inkling 2 Small (30.7), Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B/6.7B MoE, single-GPU, 1M context. Directional estimate, not absolute. **Full data -> [decision.html](assets/decision.html)**.
 
 **Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only. Offline counterparts: [decision.html](assets/decision.html) (cross-model quality) and [matrix3d.html](assets/matrix3d.html) (device benchmarks).
 
@@ -285,6 +285,7 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 - 2026-12-19: initial version. Repo rebuilt from `qwen4-35b-a3b-5090-laptop-24gb`, 13 runs / 8 engines: chonk.cpp six-GPU ladder + controlled comparison, sh0wie Apple M4 Max multi-config, Magnitude three-tier fidelity, official AA benchmark.
 - 2026-12-19: structure aligned with sister repo `qwen4-35b-a3b-benchmarks` — 10-section README, 8 author charts (light/dark), 4 community archives, launch scripts, log template, bilingual handoff/project summary; panorama/hardware-map/speed/decision complete.
 - 2026-12-19: expanded data sources — 7 new runs (14–20: Unsloth Desktop 5090 172 / Pondhouse Strix Halo + RTX 4080 / ox-ox M3 Max / sh0wie Q4 MLX 81.44 / NInfer-All 3090 69.7), matrix 13→20, engines 8→10; panorama adds Unsloth UD 6-tier fidelity (multi-provider, 9 quant points + 2 comparison refs); homepage panorama promoted above hero, structure note trimmed.
+- 2026-12-19: panorama adds Qwen4 UD 21-tier quant curve (peer position on Mistral AA table 56.7, same ruler as Nano 92.7) + AtomicChat short-prompt diamonds (⚠ not fidelity); new AtomicChat community archive.
 
 ## 10. Sources
 
