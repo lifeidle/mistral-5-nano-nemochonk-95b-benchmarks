@@ -1,14 +1,10 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![13 data rows](https://img.shields.io/badge/13-data%20rows-blue?style=flat-square) ![8 engines](https://img.shields.io/badge/8-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![20 data rows](https://img.shields.io/badge/20-data%20rows-blue?style=flat-square) ![10 engines](https://img.shields.io/badge/10-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
-</picture>
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
@@ -16,17 +12,23 @@
   <img src="assets/decision/panorama.png" alt="选型全景：体积 × 估算质量">
 </picture>
 
-> **为什么选 Mistral 5 Nano？** 上图用和 Qwen4 仓相同的方法——**横轴体积（对数）、纵轴估算可比分（同侪位置 × 量化保真度）**：红线是 Nano 的三档量化保真度（Magnitude Top-1 vs 原生 MXFP4），从 29.7GB 的 **84.4** 一路升到 58.5GB 无损的 **92.7**；对比之下 Qwen4 满血基准点（20.5GB）只有 **56.7**、Flash-Next（66GB）**67.9**——**Nano 又靠上又靠左，同质量下体积更小、同体积下质量更高**。官方 AA 智能指数 **35.7** 也高于 Inkling 2 Small（30.7）、Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。这是跨评测集的方向性估算，不是精确实测分。**完整数据、任意两档对决、双口径切换 → [decision.html](assets/decision.html)**。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
+</picture>
+
+> **为什么选 Mistral 5 Nano？** 上图用和 Qwen4 仓相同的方法——**横轴体积（对数）、纵轴估算可比分（同侪位置 × 量化保真度）**：Nano 有**两条量化曲线、共 9 个量化点**——Magnitude 三档（29.7GB→58.5GB，估算分 84.4→92.7）和 Unsloth UD 六档（26.8GB→58GB，81.8%→100% Top-1），来自两家机构；对比之下 Qwen4 满血基准点（20.5GB）只有 **56.7**、Flash-Next（66GB）**67.9**——**Nano 又靠上又靠左，同质量下体积更小、同体积下质量更高**。官方 AA 智能指数 **35.7** 也高于 Inkling 2 Small（30.7）、Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。跨评测集方向性估算，不是实测绝对分。**完整数据、任意两档对决 → [decision.html](assets/decision.html)**。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
 **关键词 / Keywords:** Mistral 5 Nano benchmark, NemoChonk-Nano-95B-A7B benchmark, quantization matrix, speed and quality comparison, GGUF, MXFP4, Q8_0, chonk.cpp, llama.cpp, Magnitude, oMLX, MLX, M4 Max, RTX 3090, RTX 4090, RTX 5090, RTX PRO 6000, MTP, expert cache, PCIe prefetch, 95B-A7B MoE 量化 速度 对比.
 
-> 本仓主体是公开实测的「量化档 × 硬件 × 引擎」速查表与明细（见下方及 [BENCHMARKS.md](assets/BENCHMARKS.md)），图表均支持明暗主题。结构与分析方法同姊妹仓 `lifeidle/qwen4-35b-a3b-benchmarks`，唯一区别是主模型不同。
+> 本仓记录 Mistral 5 Nano 的「量化 × 硬件 × 引擎」公开实测，方法与姊妹仓 `lifeidle/qwen4-35b-a3b-benchmarks` 一致，仅主模型不同。完整逐条数据见 [BENCHMARKS.md](assets/BENCHMARKS.md)。
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 13 条、社区/一手 11 条、官方/机构 2 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 20 条、社区/一手 17 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -36,7 +38,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **13 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 13 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **20 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 20 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -78,6 +80,9 @@
 - **MTP 深度 3 是 Apple 甜点**：mtp0 41.09 → mtp3 57.49 tok/s（+40%）；并发时用 adaptive-mtp.patch 自动降深度，8 lane 纯 decode 100.35。
 - **96GB 全驻留是速度天花板**：RTX PRO 6000 Max-Q 上 chonk.cpp 266.3 tok/s 单流、8 用户聚合 637.4，质量 LiveCodeBench v6 89.1%。
 - **官方 AA 指数 35.7 领跑**：高于 Inkling 2 Small / Flash-Next / Qwen4-35B（[跨模型图](assets/decision/cross-model-quality.svg)）。
+- **多机构量化保真度**：Magnitude 三档（vs 原生 MXFP4）+ **Unsloth UD 六档**（vs lossless，UD-Q4_K_XL 98.28% Top-1 / KLD 0.0016）——全景图上两条曲线共 9 个量化点。
+- **Unsloth Desktop RTX 5090 172 tok/s**：UD-Q4_K_XL 53.38GB，保留原生 MXFP4 experts。
+- **Strix Halo 128GB 全驻留**：ox-ox MXFP4 20.18 tok/s（MTP2 22.15），IQ2_XXS 37.03；上下文 0–8K 无减速，6/6 企业测试通过（[Pondhouse Data](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark)）。
 
 **常见叫法 / Aliases**（便于搜索）：
 
@@ -319,6 +324,7 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 
 - 2026-12-19：初版。仓由 `qwen4-35b-a3b-5090-laptop-24gb` 改名重建，13 条实测 / 8 引擎：chonk.cpp 六卡梯队 + 受控对比、sh0wie Apple M4 Max 多配置、Magnitude 三档保真度、官方 AA 基准。
 - 2026-12-19：结构与姊妹仓 `qwen4-35b-a3b-benchmarks` 对齐——10 节 README、8 张 author 图（明暗）、4 个社区档案、启动脚本、实测模板、双语交接/项目总结；全景/硬件速查/速度/对决器齐全。
+- 2026-12-19：扩充数据源——新增 7 条实测（14–20，Unsloth Desktop 5090 172 / Pondhouse Strix Halo+RTX 4080 / ox-ox M3 Max / sh0wie Q4 MLX 81.44 / NInfer-All 3090 69.7），矩阵 13→20 条、引擎 8→10；全景图加入 Unsloth UD 六档保真度（多机构量化，共 9 个量化点 + 2 个对比基准点）；首页全景图置顶、hero 后置，结构说明精简。
 
 ## 10. 数据来源
 
