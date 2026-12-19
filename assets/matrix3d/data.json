@@ -29,7 +29,8 @@
    "IQ2_XXS",
    "Q4_K_M",
    "Q6_K",
-   "其他"
+   "其他",
+   "UD-Q"
   ],
   "bitWidths": [
    "2-bit",
@@ -46,7 +47,9 @@
    "MLX",
    "vLLM",
    "MTP",
-   "DFlash2"
+   "DFlash2",
+   "NInfer-all",
+   "Unsloth Desktop"
   ],
   "techniques": [
    "MTP",
@@ -423,6 +426,189 @@
    "source": "Mistral 官方模型卡",
    "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
    "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "14",
+   "hardware": "RTX 5090 32GB（Unsloth Desktop）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "UD-Q4_K_XL（53.38GB，保留原生 MXFP4 experts）",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "Unsloth Desktop"
+   ],
+   "engineText": "Unsloth Desktop（llama.cpp）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "32K",
+   "decode": "172 tok/s（Unsloth Desktop 官方）",
+   "prefill": "—",
+   "quality": "UD-Q4_K_XL 逐档：Top-1 98.28% / KLD 0.0016；UD-Q8_K_XL 无损参考",
+   "memory": "53.38GB GGUF",
+   "source": "Unsloth 官方指南",
+   "sourceUrl": "https://unsloth.ai/docs/models/nemochonk",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "15",
+   "hardware": "AMD Strix Halo 128GB（Ryzen AI Max+ 395，Radeon 8060S iGPU，Vulkan）",
+   "hwTier": "统一内存",
+   "platform": "AMD",
+   "quantText": "ox-ox BF16-MXFP4-MTP（59.90GB，专家原生 MXFP4，trunk BF16）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp PR #35025 @ea376968（Vulkan，100% GPU 驻留）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "16K；上下文深度 0/2K/4K/8K 无减速",
+   "decode": "20.18 tok/s（tg128）；MTP2 22.15（256 greedy）；上下文深度 19.19–20.31 平稳",
+   "prefill": "336.59 @512 / 324.88 @2048 / 370.92 @4096",
+   "quality": "6/6 企业测试通过（CWE 审计/TCO/并行工具/长上下文 8529tok/视觉发票/拒绝）；IQ2_XXS 仅 2/4 通过且在 CWE 上死循环",
+   "memory": "55.78 GiB GGUF 全驻留 iGPU；KV 5 KiB/token（1M=5GiB）",
+   "source": "Pondhouse Data 一手实测（Andreas Nigg，12-17/18）",
+   "sourceUrl": "https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "16",
+   "hardware": "AMD Strix Halo 128GB（Vulkan）",
+   "hwTier": "统一内存",
+   "platform": "AMD",
+   "quantText": "AtomicChat IQ2_XXS（28.95GB，2.0625bpw，text-only，无 MTP）",
+   "quantFamily": "IQ2_XXS",
+   "bits": "2-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp PR #35025 @ea376968（Vulkan，100% GPU）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "2048（该 build 测试上限）",
+   "decode": "37.03 tok/s（tg128）；CPU-only 16.59",
+   "prefill": "572.43 @512 / 582.52 @2048",
+   "quality": "⚠ 2-bit 极限量化：CWE 审计/TCO 计算死循环失败；仅简单工具调用与拒绝可用；比 native MXFP4 快 24% 但质量差",
+   "memory": "26.96 GiB",
+   "source": "Pondhouse Data 一手实测（12-17/18）",
+   "sourceUrl": "https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh"
+  },
+  {
+   "id": "17",
+   "hardware": "RTX 4080 16GB + Ryzen 9 5900X + 62GB DDR4（桌面负载仅 ~7.6GB VRAM/32GB RAM 空闲）",
+   "hwTier": "16GB",
+   "platform": "NVIDIA",
+   "quantText": "AtomicChat IQ2_XXS（28.95GB，2.0625bpw）",
+   "quantFamily": "IQ2_XXS",
+   "bits": "2-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp PR #35025 @ea376968（Vulkan，-ot exps=CPU 混合卸载）",
+   "techniques": [
+    "专家卸载"
+   ],
+   "context": "2048",
+   "decode": "29.87 tok/s（tg128）；CPU-only 5.85（hybrid 5.1×）",
+   "prefill": "356.43 @512 / 357.64 @2048",
+   "quality": "⚠ 2-bit；native MXFP4 装不下（55.78GiB > 32GB 空闲）；CWE 审计死循环；-ncmoe 28 失败因 MoE 层散布到 blk.37，-ot exps=CPU 才匹配全部",
+   "memory": "5,761 MiB VRAM（专家在 RAM）",
+   "source": "Pondhouse Data 一手实测（12-17/18）",
+   "sourceUrl": "https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh"
+  },
+  {
+   "id": "18",
+   "hardware": "Apple M3 Max 128GB（ox-ox GGUF，未量化 MXFP4  experts）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "ox-ox BF16-MXFP4（58.0GB，专家 bit-exact 原生 MXFP4，trunk BF16）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp master（#35028）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "16K",
+   "decode": "28 tok/s；+MTP(draft n-max 1) 34–35 tok/s",
+   "prefill": "—",
+   "quality": "社区转换（非量化，专家原样搬移）；测试到 10,846 tokens；trunk 的 qscale_weight 是 FP8 网格非反量化因子，误乘会输出乱码",
+   "memory": "58.0GB（2 分片）+ mmproj 3.4GB",
+   "source": "ox-ox HF 模型卡社区实测",
+   "sourceUrl": "https://huggingface.co/ox-ox/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "19",
+   "hardware": "Apple M4 Max 128GB（546 GB/s）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "sh0wie Q4-trunk + 原生 MXFP4 experts + MTP（MLX，48.96 GiB）",
+   "quantFamily": "Q4_K",
+   "bits": "4-bit",
+   "engines": [
+    "MLX",
+    "oMLX"
+   ],
+   "engineText": "MLX / oMLX（MTP 3，1 stream）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "确定性 coding probes，temp 0",
+   "decode": "81.44 tok/s 中位（peak 96.23，mtp3）",
+   "prefill": "—",
+   "quality": "同探针：BF16 safetensors 49.27 med / Q8 MLX 68.27 / Q6 MLX 76.8–79.0；coding canary 4/5",
+   "memory": "48.96 GiB build，peak MLX 52.0–52.9 GiB",
+   "source": "sh0wie HF 一手（RigBase 收录 12-18）",
+   "sourceUrl": "https://getrigbase.com/builds/showie-m4-max-128gb-mistral-5-nano-mlx-llamacpp",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "20",
+   "hardware": "RTX 3090 24GB + 32GB DDR4",
+   "hwTier": "24GB",
+   "platform": "NVIDIA",
+   "quantText": "NemoChonk MXFP4（~58 GiB，专家在 RAM）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "NInfer-all"
+   ],
+   "engineText": "NInfer-All fork（schlambos，Apache 2.0）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "—",
+   "decode": "69.7 tok/s（另有 ~70 tok/s 报告）",
+   "prefill": "—",
+   "quality": "1–4 并发时 NInfer 63.2 > chonk.cpp 51.7 @1；8 并发 chonk.cpp 209.08 > NInfer 166.4；社区 fork",
+   "memory": "24GB VRAM + 32GB RAM",
+   "source": "社区 HN 报告（NInfer-All fork）",
+   "sourceUrl": "https://kblip.com/social/chonk-cpp-hits-107-9-tok-s-on-mistral-5-nano-95b-with-one-6d2OsRa",
+   "sourceKind": "community",
    "derivative": false,
    "lang": "zh"
   }
