@@ -1,6 +1,6 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) Benchmark Matrix: Quantization x Hardware x Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![19 data rows](https://img.shields.io/badge/19-data%20rows-blue?style=flat-square) ![7 engines](https://img.shields.io/badge/7-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/29-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/11-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/14-quant%20families-green?style=flat-square)
 
 简体中文 · [English](README.en.md)
 
@@ -22,7 +22,7 @@
 
 ### Three-layer taxonomy: reading each run
 
-> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 19 runs, 16 community/first-hand, 3 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
+> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 29 runs, 26 community/first-hand, 3 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware speed lookup
 
@@ -32,7 +32,7 @@
   <img src="assets/decision/hardware-map.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
 </picture>
 
-> The map lays all **19 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 19 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> The map lays all **29 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 29 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 **Start here: pick a route by tier**
 
@@ -226,6 +226,10 @@ Besides chonk.cpp, these quant sources as of 2026-12-19, by reliability:
 | Source | Tier | Size | Feasibility | Notes |
 | --- | --- | --- | --- | --- |
 | [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) | Q8_0 trunk + MXFP4 MTP | 51.39 GiB | Mac 128GB unified | repack (⚠ derivative), MTP head, adaptive-mtp patch |
+| [schlambos NInfer-All 3090](https://github.com/schlambos/ninfer-nemochonk-3090) | MXFP4 + mixed 6/8-bit dense | 24GB+32GB DDR4 | runs on 3090 24GB | first-hand fork, no speculative decoding, 76.87 tok/s, PPL 4.99853, NVMe streaming |
+| [boomskats gufochonk](https://github.com/boomskats/gufochonk) | MXFP4 experts + Q8_0 dense + MTP-3 | ~53.4GB | Strix Halo 128GB unified | Gufo ROCm 10.2, 41.4 tok/s @30.6k, retrieval 49.1 |
+| [sojufx NVFP4 DGX Spark](https://github.com/sojufx/Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark) | NVFP4 experts + mixed trunk + MTP1 | ~59GiB | DGX Spark GB10 128GB | 60.7 tok/s 1 user, repack (⚠ derivative), KL 0.0659 |
+| [synthetic0x Heretic GGUF](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) | IQ1_S to MXFP4_MOE tiers | 22.3-59.9GB | 96GB fully resident | abliterated (⚠ derivative); 109-192 tok/s on PRO 6000, per-tier KLD |
 | [Magnitude GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | IQ2_XXS / IQ3_XXS / MXFP4 | 29.7–58.5 GB | IQ2_XXS on 32GB | fidelity table; lossless ref is MXFP4 not BF16 |
 | [chonk.cpp Q8_0-MXFP4](https://github.com/V3sr/chonk.cpp) | Q8_0 + MXFP4 | ~21.9 GiB resident (3090) | 24GB main | patched engine, SHA256 receipt, cache is key |
 | [Mistral model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | BF16 / MXFP4 weights | -- | server reference | AA index 35.7; not local tok/s |
@@ -289,6 +293,8 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 - [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) (Apple M4 Max multi-MTP + oMLX reference)
 - [Magnitude official GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) (three-tier Top-1 / Forward KL fidelity)
 - Community archives with verbatim tables and caveats: `assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/`
+
+- 2026-12-19: **Collected GitHub/HF user benchmarks** - 10 new first-hand repo runs (20-29: boomskats gufochonk / synthetic0x Heretic / mw00 project-maya / Xylolabs GSQ-RCO / totally-tim chonkengine dual-Spark / dedene Spark / sojufx NVFP4 / Does It Run Local / schlambos NInfer 3090 / WaveCut NInfer PRO 6000), matrix 19->29 runs, engines 7->11, quant families 7->14; single-stream and aggregate separated, derivative weights (Heretic / sojufx) marked.
 
 > Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream.
 
