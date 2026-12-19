@@ -1,6 +1,6 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![20 data rows](https://img.shields.io/badge/20-data%20rows-blue?style=flat-square) ![10 engines](https://img.shields.io/badge/10-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![19 data rows](https://img.shields.io/badge/19-data%20rows-blue?style=flat-square) ![7 engines](https://img.shields.io/badge/7-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
 
@@ -22,7 +22,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 20 条、社区/一手 17 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 19 条、社区/一手 16 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -32,7 +32,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **20 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 20 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **19 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 19 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -43,22 +43,22 @@
 | **24GB** | chonk.cpp Q8_0 + MXFP4 + MTP-2 | 108.2（3090）/ 112.2（4090） tok/s | 同权重 stock llama.cpp 仅 37.2；缓存命中是关键 |
 | **32GB+** | chonk.cpp MTP-2；本机专家全驻留 | 122（5090）/ 132（A6000 48GB） | 再往上加卡收益递减，PCIe 预取吃带宽 |
 | **统一内存** | oMLX / llama.cpp draft-mtp；adaptive-mtp 并发 | 68.27 单流 / 100.35（8 lane 聚合） | 单流与并发聚合不可混排；PLE 表流式读盘 |
-| **服务器 / 全驻留** | chonk.cpp RTX PRO 6000 96GB（100% VRAM） | **266.3** 单流 / 637.4（8 用户聚合） | 55.4 GiB 峰值；质量 LiveCodeBench v6 89.1% / GPQA-D 82.3% |
+| **服务器 / 全驻留** | chonk.cpp RTX PRO 6000 96GB（100% VRAM） | **266.3** 单流 | 55.4 GiB 峰值；质量 LiveCodeBench v6 89.1% / GPQA-D 82.3% |
 
 **完整明细（按档位分组，档位内按代表速度降序）**
 
 | 档位 | 硬件 | 引擎 | 量化 | 解码 tok/s | 质量 / 条件 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 96GB | RTX PRO 6000 Max-Q（全驻留） | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | **266.3** 热代码（260.8 cold）；8 用户 637.4 | LiveCodeBench v6 89.1%（156/175）、GPQA-D 82.3%（163/198） | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 48GB+ | RTX A6000 48GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 132.1 多样4K / 127.3 热代码；8 用户 145.1 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 32GB | RTX 5090 32GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 122.0 多样4K / 171.4 热代码；8 用户 143.3 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 24GB | RTX 4090 24GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 112.2 多样4K / 134.3 热代码；8 用户 167.6 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 24GB | RTX 3090 24GB + 9950X3D | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 108.2 多样4K / 119.3 热代码 / 121.2 重复4K；8 用户 130.6 | stock 37.2 → 91.3（2.45×）；PPL +0.17% / KLD 0.00211 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 96GB | RTX PRO 6000 Max-Q（全驻留） | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | **266.3** 热代码（260.8 cold） | LiveCodeBench v6 89.1%（156/175）、GPQA-D 82.3%（163/198） | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 48GB+ | RTX A6000 48GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 132.1 多样4K / 127.3 热代码 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 32GB | RTX 5090 32GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 122.0 多样4K / 171.4 热代码 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 24GB | RTX 4090 24GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 112.2 多样4K / 134.3 热代码 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 24GB | RTX 3090 24GB + 9950X3D | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 108.2 多样4K / 119.3 热代码 / 121.2 重复4K | stock 37.2 → 91.3（2.45×）；PPL +0.17% / KLD 0.00211 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
 | 统一内存 | Mac M4 Max 128GB | oMLX + MLX | Q8-trunk safetensors + MTP3 | 68.27（peak 77.14）；BF16 49.27 | 单流比 llama.cpp GGUF 快 ~19%；mtp4 掉到 58.84 | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
 | 统一内存 | Mac M4 Max 128GB | llama.cpp + adaptive-mtp.patch | Q8_0 + MXFP4 + MTP | 8 lane 纯 decode 100.35；4 lane 63.16 | 并发自适应深度，避免专家扇出饱和 | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
 | 统一内存 | Mac M4 Max 128GB | llama.cpp #35025 | Q8_0 + MXFP4；mtp0/1/3 | 41.09 / 46.39 / 57.49；agentic 69.76 | mtp3 比 mtp0 +40%；活动权重 −42.5% | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
-| 16GB | RTX A4000 16GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 54.4 多样4K / 64.3 热代码；8 用户 75.5 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 12GB | RTX 3060 12GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 18.3 多样4K / 19.2 热代码；8 用户 23.5 | 专家多数落内存 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 16GB | RTX A4000 16GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 54.4 多样4K / 64.3 热代码 / 67.1 重复4K | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 12GB | RTX 3060 12GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 18.3 多样4K / 19.2 热代码 / 21.0 重复4K | 专家多数落内存 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
 | 多卡 / 质量 | Magnitude 三档（跨设备） | Magnitude | MXFP4 / IQ3_XXS / IQ2_XXS | —（质量表） | MXFP4 无损；IQ3_XXS Top-1 95.04%；IQ2_XXS 91.10% | [Magnitude 官方](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
 | 官方基准 | H100 / H200 | Mistral vLLM fork | BF16（MXFP4 精度） | —（质量分） | AA 智能指数 35.7；AutomationBench 70.2；Terminal-Bench 32.8 | [Mistral 官方](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
 
@@ -72,7 +72,7 @@
 - **引擎差异可达 2.5 倍**：同一张 3090 上 stock llama.cpp 37.2 → chonk.cpp v1.1 91.3 tok/s（[受控对比](assets/community/chonk.cpp/README.md)）。
 - **Apple 单流选 oMLX safetensors**：M4 Max 128GB 上 Q8-trunk 68.27 tok/s（peak 77.14），比 llama.cpp GGUF 快 ~19%。
 - **MTP 深度 3 是 Apple 甜点**：mtp0 41.09 → mtp3 57.49 tok/s（+40%）；并发时用 adaptive-mtp.patch 自动降深度，8 lane 纯 decode 100.35。
-- **96GB 全驻留是速度天花板**：RTX PRO 6000 Max-Q 上 chonk.cpp 266.3 tok/s 单流、8 用户聚合 637.4，质量 LiveCodeBench v6 89.1%。
+- **96GB 全驻留是速度天花板**：RTX PRO 6000 Max-Q 上 chonk.cpp 266.3 tok/s 单流，质量 LiveCodeBench v6 89.1%。
 - **官方 AA 指数 35.7 领跑**：高于 Inkling 2 Small / Flash-Next / Qwen4-35B（[跨模型图](assets/decision/cross-model-quality.svg)）。
 - **多机构量化保真度**：Magnitude 三档（vs 原生 MXFP4）+ **Unsloth UD 六档**（vs lossless，UD-Q4_K_XL 98.28% Top-1 / KLD 0.0016）——全景图上两条曲线共 9 个量化点。
 - **Unsloth Desktop RTX 5090 172 tok/s**：UD-Q4_K_XL 53.38GB，保留原生 MXFP4 experts。
@@ -229,7 +229,7 @@ Magnitude 官方给的整机内存档位：IQ2_XXS 29.7 GB / IQ3_XXS 41.0 GB / M
 | 16GB | chonk.cpp / oMLX | Q8_0 + MXFP4 | MTP-2 / safetensors | 54.4（A4000）/ 68.27（M4 Max） | 入门主力 |
 | 24GB（3090/4090） | chonk.cpp | **Q8_0 + MXFP4 + MTP-2** | 专家缓存；--spec-draft-n-max 2 | 108.2 / 112.2 tok/s | 日常主力 |
 | 32GB+ | chonk.cpp | Q8_0 + MXFP4 | 专家全驻留 + MTP-2 | 122（5090）/ 132（A6000） | 高质量 |
-| 96GB 全驻留 | chonk.cpp | Q8_0 + MXFP4 | 100% VRAM 驻留，8 用户 | 266.3 单流 / 637.4 聚合 | 极限速度 |
+| 96GB 全驻留 | chonk.cpp | Q8_0 + MXFP4 | 100% VRAM 驻留 | 266.3 单流 | 极限速度 |
 | 64GB+ Mac | oMLX / llama.cpp | Q8-trunk safetensors / Q8_0 GGUF | MTP3；adaptive-mtp 并发 | 68.27 单流 / 100.35 并发 | Mac 首选 |
 | 质量验证 | Magnitude | IQ3_XXS / MXFP4 | Top-1 + Forward KL | 95.04% / 100% | 量化选型 |
 
@@ -333,3 +333,4 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 > 数据核对时间：2026-12-19。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排。
 
 - 2026-12-19：修正 AtomicChat 口径错误——短提示通过率当保真度会把 28.95GB IQ2_XXS 顶到 92.7 分（等同无损），已撤掉图中质量点；补入 Flash-Next Unsloth UD 10 档保真度曲线（72–188GB）；移除首页 hero 图。
+- 2026-12-19：**数据核查**——删除无一手来源的 NInfer-All 3090 69.7（聚合站转述）、删除 chonk.cpp 六卡表无来源的「8 用户」数字（GitHub README 六卡表只有 4 列）、删除全景图编造的 Flash-Next「66GB 基准点」；记录 19 来源改 sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
