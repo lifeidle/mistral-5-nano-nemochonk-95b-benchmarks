@@ -106,6 +106,12 @@
 
 ⚠️ 参考是 UD-Q8_K_XL lossless（非 BF16），语料是 10 任务域；与 Magnitude 三档（vs 原生 MXFP4、24,325 assistant-token 位置）**不同尺子**，全景图里两条曲线只比形状。RTX 5090 上 UD-Q4_K_XL 实测 172 tok/s（Unsloth Desktop）。来源：[Unsloth 官方](https://unsloth.ai/docs/models/nemochonk)。
 
+
+### 全景图上的对比模型量化指数
+
+- **Qwen4-35B-A3B**：本仓全景图用 Mistral 官方 AA 同协议表的同侪位置（index **56.7**），叠加其本仓的 Unsloth UD **21 档**保真度（相对 Qwen4 BF16，94.0–100%），得到 Qwen4 的量化曲线（约 53–56 分，明显低于 Nano）。⚠️ Qwen4 在自己仓里的 index 是 93.3（Qwen 官方 11 项面板），两套尺子不同——本仓统一用 Mistral AA 表以便同图对比。
+- **AtomicChat GGUF**：7 档体积（IQ1_S 23.91GB → Q4_K_M 59.05GB），但**没有发布逐档 KLD/Top-1 保真度表**——只有短提示检查（IQ1_S 8/10、IQ2_XXS 5/5、IQ2_M 5/5、IQ2_S 4/5），发布方明确说"不代表通用准确率"。全景图上画成 4 个**菱形虚线**（短提示通过率 80%/100%），标 ⚠ 不与实线保真度曲线混比。详见 `community/atomicchat/README.md`。
+
 ## 3. 按引擎细分
 
 - **chonk.cpp**（V3sr patched llama.cpp）：专家缓存 + PCIe 预取 + MTP-2，六卡梯队带 SHA256 回执；24GB 卡 108+ tok/s，96GB 全驻留 266.3。
