@@ -1,45 +1,38 @@
+# Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 本地实测矩阵
+
+> 追踪 Mistral 5 Nano Preview 的引擎 × 量化 × 硬件实测 · 数据核对：2026-12-19 · 方法同 `lifeidle/qwen4-35b-a3b-benchmarks`
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/dark/hero-summary.svg">
-  <img src="docs/assets/charts/hero-summary.svg" alt="Qwen4 RTX 5090 Laptop 24GB 最快实测：829.5 tok/s 聚合解码">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
+  <img src="assets/decision/panorama.png" alt="选型全景：体积 × 估算质量">
 </picture>
 
-# Qwen4-35B-A3B · RTX 5090 Laptop 24GB
+## 模型简介
 
-本地部署与多引擎实测仓库。当前最快结果来自 **Basalt 0.7.2 + NVFP4 + DFlash2 spec 6 + 8 并发**。
+**Mistral 5 Nano Preview**（`mistralai/NemoChonk-Nano-95B-A7B-Preview`，Mistral × NVIDIA，2026-12-17 发布）：
+- 95.2B 总参 / 6.7B 激活，MoE（40 层：32 Gated DeltaProduct 线性 + 8 Sparse MQA），512 路由专家 top-10
+- 原生 1M 上下文，文本+图像输入，可调推理强度（low/high/max）
+- 官方 AA 智能指数 **35.7**，高于 Inkling 2 Small（30.7）、Qwen3.8-Flash-Next（28.2）、Qwen4-35B-A3B（24.7）
+- License：**Mistral 5 Ecosystem Open-Weight License**（非 Apache，年营收 >$1B 需单独授权）
 
-> **2026-12-14 生产栈更新**：生产已切换到 **Swift-Qwen4-35B-A3B-NVFP4 + Basalt 0.7.3**，双机网关 + 默认 `reasoning-effort=xhigh`。xhigh 实测输出 token −41%、墙钟 −12%；思考关闭的超长 prompt 场景与原版持平。完整决策链与实测见 [生产栈选型 2026-12-14](docs/production-stack-2026-12-14.md)。
+## 核心结论
 
-| 指标 | 结果 |
-|---|---:|
-| **最快聚合解码** | **829.5 tok/s**（5 轮中位数，719.3–844.3） |
-| 单请求聚合 | **374.4 tok/s**（DFlash2 spec 8） |
-| 单请求引擎内 decode | **440.9 tok/s**（DFlash2 spec 7） |
-| 配置矩阵 | 并发 1–8 × spec 0–8，共 **72 组**，每组 5 轮 |
-| 长上下文 | 实测通过 **1,048,446 tokens**，TTFT 117.6 s，decode 113.9 tok/s |
-| 不换模型最佳 | **Strata 0.2.29 + UD-IQ4_XS**，代码 265 tok/s |
-| 显存 | 24,463 MiB；最快配置峰值 22,332 MiB |
+| 场景 | 结果 |
+|---|---|
+| **最快单卡（96GB 全驻留）** | chonk.cpp RTX PRO 6000 Max-Q **266.3** tok/s（8 用户 637.4） |
+| **24GB 消费卡** | RTX 3090 chonk.cpp **108.2** / 4090 **112.2** tok/s；MTP-2 + 专家缓存 |
+| **Apple Silicon 单流** | oMLX Q8-trunk safetensors **68.27** tok/s（M4 Max 128GB） |
+| **Apple 多并发** | llama.cpp Q8_0 GGUF 8 lane 纯 decode **100.35** tok/s（adaptive-mtp） |
+| **量化保真度** | Magnitude MXFP4 无损 / IQ3_XXS Top-1 95.04% / IQ2_XXS 91.10% |
 
-## 先看结论
+## 图
 
-- **追速度**：Basalt NVFP4，8 并发 + DFlash2 spec 6，**829.5 tok/s**
-- **不换模型**：Strata 0.2.29 直接加载现有 UD-IQ4_XS，代码 **265 tok/s**
-- **最稳配置**：Basalt NVFP4，6 并发 + spec 7，**733.5 tok/s**，CV 仅 1.37%
-- **MTP 对照**：比 DFlash2 慢，单请求 315.8、8 并发 527.0 tok/s
-- **质量**：UD-IQ4_XS 是 24GB GGUF 稳妥默认；NVFP4 更快，但量化保真度不同
+![全景](assets/decision/panorama.png) · ![硬件速查](assets/decision/hardware-map.png) · ![速度](assets/decision/speed-by-hardware.png)
 
-## 文档
+完整逐条数据 → [BENCHMARKS](assets/BENCHMARKS.md) · [离线交互矩阵](assets/matrix3d.html) · [硬件速查](assets/hardware-guide.html) · [选型对决器](assets/decision.html)
 
-- [完整中文首页](docs/README.zh-CN.md)
-- [Full English home](docs/README.en.md)
-- [生产栈选型 2026-12-14：Swift NVFP4 + Basalt 0.7.3 双机网关](docs/production-stack-2026-12-14.md)
-- [Basalt 并发 × spec 全矩阵 + 1M 上下文](docs/basalt-matrix.md)
-- [四引擎横评：llama.cpp / Strata / Basalt / Magnitude](docs/engine-benchmarks.md)
-- [基准方法](docs/benchmarks.md) · [量化选型](docs/quantization.md) · [引擎历史](docs/engine-selection.md) · [FAQ](docs/faq.md)
+## 口径
 
-## 原始数据
-
-- [Basalt 矩阵 JSON](docs/benchmarks/basalt-matrix.json) · [CSV](docs/benchmarks/basalt-matrix.csv) · [每轮数据](docs/benchmarks/basalt-matrix-rounds.csv)
-- [MTP 对照](docs/benchmarks/basalt-mtp-reference.json) · [长上下文](docs/benchmarks/basalt-long-context.json)
-- [四引擎原始数据目录](docs/benchmarks/)：Strata / Basalt / Magnitude / llama.cpp
-
-在线页面：https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/
+- 聚合吞吐与单流永不混排；衍生权重（chonk.cpp Q8_0 trunk、sh0wie GGUF、Maya 系列）标 ⚠
+- 只收发布方原始文本表格 / SHA256 回执数字，不从图片反读
+- 跨协议只判方向，不引用绝对分

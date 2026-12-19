@@ -1,0 +1,272 @@
+{
+ "meta": {
+  "title": "Mistral 5 Nano · 选型对决器",
+  "collected": "2026-12-19",
+  "method": [
+   "第一步：AA Intelligence Index v5.0.2 四模型同协议表（10 项），最强=100 归一化后几何平均。",
+   "第二步：Magnitude 官方逐档保真度（Top-1 / Forward KL），仅同面板内可比。",
+   "估算分 = 原模型归一化位置 × 保真度/100，跨口径拼接，只判方向。"
+  ],
+  "rulerLogic": "若两模型原权重综合差距 > 两者量化损失之和，则量化翻不了盘。",
+  "warning": [
+   "四模型 AA 分来自 Mistral 模型卡引用的同一张表，仅 Nano 为 Max 推理强度实测。",
+   "Magnitude 保真度只有三档，fidelity 是方向性近似，不是下游任务保持率。",
+   "本仓主打本地实测速度；此对决器仅供跨模型方向性参考。"
+  ],
+  "testKeys": [
+   "brief",
+   "auto",
+   "gdp",
+   "fc",
+   "tb",
+   "tbs",
+   "crit",
+   "omni",
+   "hallu",
+   "hle"
+  ],
+  "testNames": {
+   "brief": "AA-Briefcase",
+   "auto": "AutomationBench",
+   "gdp": "GDP.pdf",
+   "fc": "FrontierCode",
+   "tb": "Terminal-Bench 4.1",
+   "tbs": "TB-Science",
+   "crit": "CritPt",
+   "omni": "Omniscience",
+   "hallu": "Non-hallucination",
+   "hle": "HLE-Diamond"
+  }
+ },
+ "baseModels": [
+  {
+   "name": "Mistral 5 Nano",
+   "color": "#e03131",
+   "tag": "95B-A7B MoE · 单卡可跑",
+   "scores": {
+    "brief": 54.6,
+    "auto": 70.2,
+    "gdp": 23.6,
+    "fc": 28.2,
+    "tb": 32.8,
+    "tbs": 18.1,
+    "crit": 40.0,
+    "omni": 19.7,
+    "hallu": 82.4,
+    "hle": 24.6
+   },
+   "norm": {
+    "brief": 100.0,
+    "auto": 100.0,
+    "gdp": 93.7,
+    "fc": 100.0,
+    "tb": 100.0,
+    "tbs": 100.0,
+    "crit": 100.0,
+    "omni": 58.3,
+    "hallu": 100.0,
+    "hle": 85.7
+   },
+   "index": 92.7,
+   "fidName": "Mistral 5 Nano",
+   "note": "AA v5.0.2 同协议官方分"
+  },
+  {
+   "name": "Inkling 2 Small",
+   "color": "#2f9e44",
+   "tag": "594B-A17B MoE",
+   "scores": {
+    "brief": 51.4,
+    "auto": 45.6,
+    "gdp": 25.2,
+    "fc": 25.4,
+    "tb": 13.6,
+    "tbs": 5.7,
+    "crit": 35.0,
+    "omni": 33.8,
+    "hallu": 73.3,
+    "hle": 28.7
+   },
+   "norm": {
+    "brief": 94.1,
+    "auto": 65.0,
+    "gdp": 100.0,
+    "fc": 90.1,
+    "tb": 41.5,
+    "tbs": 31.5,
+    "crit": 87.5,
+    "omni": 100.0,
+    "hallu": 89.0,
+    "hle": 100.0
+   },
+   "index": 75.0,
+   "fidName": "Inkling 2 Small",
+   "note": "AA v5.0.2 同协议官方分"
+  },
+  {
+   "name": "Qwen4-35B-A3B",
+   "color": "#e8590c",
+   "tag": "35B-A3B MoE · 24GB 可跑",
+   "scores": {
+    "brief": 49.4,
+    "auto": 57.9,
+    "gdp": 15.6,
+    "fc": 16.1,
+    "tb": 21.2,
+    "tbs": 5.2,
+    "crit": 13.5,
+    "omni": 18.9,
+    "hallu": 79.6,
+    "hle": 11.1
+   },
+   "norm": {
+    "brief": 90.5,
+    "auto": 82.5,
+    "gdp": 61.9,
+    "fc": 57.1,
+    "tb": 64.6,
+    "tbs": 28.7,
+    "crit": 33.8,
+    "omni": 55.9,
+    "hallu": 96.6,
+    "hle": 38.7
+   },
+   "index": 56.7,
+   "fidName": "Qwen4-35B-A3B",
+   "note": "AA v5.0.2 同协议官方分"
+  },
+  {
+   "name": "Qwen3.8-Flash-Next",
+   "color": "#7048e8",
+   "tag": "125B-A6B MoE",
+   "scores": {
+    "brief": 53.2,
+    "auto": 55.9,
+    "gdp": 15.6,
+    "fc": 27.1,
+    "tb": 24.2,
+    "tbs": 7.1,
+    "crit": 24.5,
+    "omni": 23.5,
+    "hallu": 53.2,
+    "hle": 16.3
+   },
+   "norm": {
+    "brief": 97.4,
+    "auto": 79.6,
+    "gdp": 61.9,
+    "fc": 96.1,
+    "tb": 73.8,
+    "tbs": 39.2,
+    "crit": 61.3,
+    "omni": 69.5,
+    "hallu": 64.6,
+    "hle": 56.8
+   },
+   "index": 67.9,
+   "fidName": "Qwen3.8-Flash-Next",
+   "note": "AA v5.0.2 同协议官方分"
+  }
+ ],
+ "normMax": {
+  "brief": 54.6,
+  "auto": 70.2,
+  "gdp": 25.2,
+  "fc": 28.2,
+  "tb": 32.8,
+  "tbs": 18.1,
+  "crit": 40.0,
+  "omni": 33.8,
+  "hallu": 82.4,
+  "hle": 28.7
+ },
+ "quants": [
+  {
+   "model": "Mistral 5 Nano",
+   "q": "MXFP4 (lossless)",
+   "gb": 58.5,
+   "fidelity": 3400.0,
+   "tests": 2,
+   "detail": {
+    "top1": 100.0,
+    "kl": 0.0
+   },
+   "tag": "",
+   "color": "#e03131",
+   "provider": "Magnitude 官方保真度表",
+   "testNote": "Top-1 + Forward KL，方向性近似",
+   "panel": "nano-mag",
+   "primary": true,
+   "panelColor": "#e03131"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "IQ3_XXS",
+   "gb": 41.0,
+   "fidelity": 3232.55,
+   "tests": 2,
+   "detail": {
+    "top1": 95.04,
+    "kl": 0.0318
+   },
+   "tag": "",
+   "color": "#e03131",
+   "provider": "Magnitude 官方保真度表",
+   "testNote": "Top-1 + Forward KL，方向性近似",
+   "panel": "nano-mag",
+   "primary": true,
+   "panelColor": "#e03131"
+  },
+  {
+   "model": "Mistral 5 Nano",
+   "q": "IQ2_XXS",
+   "gb": 29.7,
+   "fidelity": 3096.26,
+   "tests": 2,
+   "detail": {
+    "top1": 91.1,
+    "kl": 0.1061
+   },
+   "tag": "",
+   "color": "#e03131",
+   "provider": "Magnitude 官方保真度表",
+   "testNote": "Top-1 + Forward KL，方向性近似",
+   "panel": "nano-mag",
+   "primary": true,
+   "panelColor": "#e03131"
+  }
+ ],
+ "panels": [
+  {
+   "model": "Mistral 5 Nano",
+   "panel": "nano-mag",
+   "provider": "Magnitude 官方",
+   "note": "Top-1 + Forward KL，三档",
+   "primary": true,
+   "baseline": "MXFP4 lossless",
+   "tiers": 3,
+   "color": "#e03131"
+  }
+ ],
+ "gaps": [
+  {
+   "model": "Mistral 5 Nano",
+   "orgs": [
+    "ggml-org",
+    "V3sr",
+    "sh0wie"
+   ],
+   "reason": "有 GGUF 但未提供可按同协议换算的逐档保真度表；chonk.cpp 的 PPL/KLD 是单档对比，不凑逐档曲线。"
+  }
+ ],
+ "unslothView": {
+  "title": "Magnitude 保真度",
+  "yLabel": "Fidelity %",
+  "note": "三档，方向性近似",
+  "lines": [],
+  "gaps": [],
+  "sources": [
+   "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+  ]
+ }
+}
