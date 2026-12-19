@@ -16,7 +16,7 @@
   <img src="assets/decision/panorama.png" alt="选型全景：体积 × 估算质量">
 </picture>
 
-> **为什么选 Mistral 5 Nano？** 上图把四款模型放在同一把尺子上比较：红线（Nano）又靠上又靠左——官方 AA 智能指数 **35.7**，高于 Inkling 2 Small（30.7）、Qwen3.8-Flash-Next（28.2）和 Qwen4-35B-A3B（24.7）；它 95B 总参 / 6.7B 激活，单张 24GB 卡就能跑，1M 原生上下文。这是跨评测集的方向性估算，不是精确实测分。**完整数据、任意两档对决、双口径切换 → [decision.html](assets/decision.html)**。
+> **为什么选 Mistral 5 Nano？** 上图用和 Qwen4 仓相同的方法——**横轴体积（对数）、纵轴估算可比分（同侪位置 × 量化保真度）**：红线是 Nano 的三档量化保真度（Magnitude Top-1 vs 原生 MXFP4），从 29.7GB 的 **84.4** 一路升到 58.5GB 无损的 **92.7**；对比之下 Qwen4 满血基准点（20.5GB）只有 **56.7**、Flash-Next（66GB）**67.9**——**Nano 又靠上又靠左，同质量下体积更小、同体积下质量更高**。官方 AA 智能指数 **35.7** 也高于 Inkling 2 Small（30.7）、Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。这是跨评测集的方向性估算，不是精确实测分。**完整数据、任意两档对决、双口径切换 → [decision.html](assets/decision.html)**。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
