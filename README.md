@@ -1,6 +1,6 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![19 data rows](https://img.shields.io/badge/19-data%20rows-blue?style=flat-square) ![7 engines](https://img.shields.io/badge/7-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/29-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/11-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/14-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
 
@@ -22,7 +22,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 19 条、社区/一手 16 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 29 条、社区/一手 26 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -32,7 +32,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **19 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 19 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **29 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 29 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -252,6 +252,10 @@ Mistral 5 Nano 的 PLE / Engram 表与 vision projector 可独立放置：chonk.
 | 来源 | 档位 | 体积 | 可行性 | 备注 |
 | --- | --- | --- | --- | --- |
 | [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) | Q8_0 trunk + MXFP4 MTP | 51.39 GiB | Mac 128GB 统一内存可跑 | 重打包（⚠ 衍生），带 MTP 头；adaptive-mtp patch |
+| [schlambos NInfer-All 3090](https://github.com/schlambos/ninfer-nemochonk-3090) | MXFP4 + 混合 6/8-bit dense | 24GB+32GB DDR4 | 3090 24GB 可跑 | 一手 fork，无投机解码 76.87 tok/s，PPL 4.99853，NVMe 流式 |
+| [boomskats gufochonk](https://github.com/boomskats/gufochonk) | MXFP4 experts + Q8_0 dense + MTP-3 | ~53.4GB | Strix Halo 128GB 统一内存 | Gufo ROCm 10.2，41.4 tok/s @30.6k，retrieval 49.1 |
+| [sojufx NVFP4 DGX Spark](https://github.com/sojufx/Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark) | NVFP4 experts + mixed trunk + MTP1 | ~59GiB | DGX Spark GB10 128GB | 60.7 tok/s 单用户，重打包（⚠ 衍生），KL 0.0659 |
+| [synthetic0x Heretic GGUF](https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF) | IQ1_S–MXFP4_MOE 多档 | 22.3–59.9GB | 96GB 全驻留 | 去审查权重（⚠ 衍生）；PRO 6000 上 109–192 tok/s，逐档 KLD |
 | [Magnitude GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | IQ2_XXS / IQ3_XXS / MXFP4 | 29.7–58.5 GB | IQ2_XXS 可在 32GB 跑 | 官方保真度表；无损参考是 MXFP4 非 BF16 |
 | [chonk.cpp Q8_0-MXFP4](https://github.com/V3sr/chonk.cpp) | Q8_0 + MXFP4 | ~21.9 GiB 驻留（3090） | 24GB 主力 | patched 引擎，SHA256 回执；专家缓存是关键 |
 | [Mistral 官方模型卡](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | BF16 / MXFP4 原权重 | — | 服务端参考 | AA 指数 35.7；非本地吞吐 |
@@ -329,6 +333,8 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 - [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF)（Apple M4 Max 多 MTP 配置 + oMLX 参考）
 - [Magnitude 官方 GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF)（三档 Top-1 / Forward KL 保真度表）
 - 社区档案逐项照录与 caveat：`assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/`
+
+- 2026-12-19：**采集 GitHub/HF 用户实测**——新增 10 条一手仓库实测（20–29：boomskats gufochonk / synthetic0x Heretic / mw00 project-maya / Xylolabs GSQ-RCO / totally-tim chonkengine 双 Spark / dedene Spark / sojufx NVFP4 / Does It Run Local / schlambos NInfer 3090 / WaveCut NInfer PRO 6000），矩阵 19→29 条、引擎 7→11、量化族 7→14；单流与并发分列，衍生权重（Heretic / sojufx）标 ⚠️。
 
 > 数据核对时间：2026-12-19。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排。
 
