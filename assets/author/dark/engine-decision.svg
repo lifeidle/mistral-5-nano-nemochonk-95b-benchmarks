@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-label="Engine selection — what was tested on Apple Silicon / community rigs"><rect width="860" height="360" fill="#0d1117"/><text x="24" y="34" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#e6edf3">Engine selection — what was tested on Apple Silicon / community rigs</text>
+<rect x="24" y="60" width="400" height="130" rx="6" fill="#21262d" stroke="#3fb950" stroke-width="1"/>
+<rect x="24" y="60" width="400" height="26" rx="6" fill="#3fb950"/>
+<text x="36" y="79" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">chonk.cpp v1.2</text>
+<text x="36" y="106" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#3fb950" text-anchor="start">WORKS — fastest on NVIDIA</text>
+<text x="36" y="126" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">V3sr patched llama.cpp</text>
+<text x="36" y="143" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">expert cache + PCIe prefetch + MTP-2</text>
+<text x="36" y="160" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">3090 108.2 / PRO 6000 266.3 tok/s</text>
+<rect x="442" y="60" width="400" height="130" rx="6" fill="#21262d" stroke="#58a6ff" stroke-width="1"/>
+<rect x="442" y="60" width="400" height="26" rx="6" fill="#58a6ff"/>
+<text x="454" y="79" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">llama.cpp #35025</text>
+<text x="454" y="106" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#58a6ff" text-anchor="start">WORKS — Apple GGUF path</text>
+<text x="454" y="126" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">native MXFP4 experts + draft-mtp</text>
+<text x="454" y="143" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">Q8_0 51.39 GiB, mtp0→mtp3 41→57 tok/s</text>
+<text x="454" y="160" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">adaptive-mtp.patch for concurrency</text>
+<rect x="24" y="205" width="400" height="130" rx="6" fill="#21262d" stroke="#bc8cff" stroke-width="1"/>
+<rect x="24" y="205" width="400" height="26" rx="6" fill="#bc8cff"/>
+<text x="36" y="224" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">oMLX + MLX</text>
+<text x="36" y="251" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#bc8cff" text-anchor="start">WORKS — safetensors single stream</text>
+<text x="36" y="271" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">Q8-trunk 68.27 tok/s (peak 77.14)</text>
+<text x="36" y="288" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">~19% faster than llama.cpp GGUF</text>
+<text x="36" y="305" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">vision projector +3.34 GB</text>
+<rect x="442" y="205" width="400" height="130" rx="6" fill="#21262d" stroke="#d29922" stroke-width="1"/>
+<rect x="442" y="205" width="400" height="26" rx="6" fill="#d29922"/>
+<text x="454" y="224" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">Magnitude</text>
+<text x="454" y="251" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d29922" text-anchor="start">FIDELITY TABLE — no tok/s</text>
+<text x="454" y="271" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">MXFP4 lossless / IQ3_XXS 95.04% / IQ2_XXS 91.10%</text>
+<text x="454" y="288" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">Top-1 + Forward KL, 24,325 token positions</text>
+<text x="454" y="305" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">quant quality reference, not a speed race</text>
+<text x="24" y="348" font-family="system-ui,sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">All numbers are first-hand from the model-card / repo README; engines differ in weights and method — do not rank across rows.</text>
+</svg>

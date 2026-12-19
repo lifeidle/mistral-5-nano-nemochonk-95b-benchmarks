@@ -1,38 +1,292 @@
-# Mistral 5 Nano (NemoChonk-Nano-95B-A7B) Local Benchmark Matrix
+# Mistral 5 Nano (NemoChonk-Nano-95B-A7B) Benchmark Matrix: Quantization x Hardware x Engine
 
-> Tracking Mistral 5 Nano Preview engine x quant x hardware benchmarks · 数据核对：2026-12-19 · 方法同 `lifeidle/qwen4-35b-a3b-benchmarks`
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![13 data rows](https://img.shields.io/badge/13-data%20rows-blue?style=flat-square) ![8 engines](https://img.shields.io/badge/8-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![7 quant families](https://img.shields.io/badge/7-quant%20families-green?style=flat-square)
+
+简体中文 · [English](README.en.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img src="assets/hero-light.png" alt="Mistral 5 Nano benchmark matrix overview">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
-  <img src="assets/decision/panorama.png" alt="选型全景：体积 × 估算质量">
+  <source media="(prefers-color-scheme: light)" srcset="assets/decision/panorama.png">
+  <img src="assets/decision/panorama.png" alt="Selection panorama: size x estimated quality">
 </picture>
 
-## 模型简介
+> **Why Mistral 5 Nano?** The chart above puts four models on the same ruler: the red line (Nano) sits higher and left — official AA Intelligence Index **35.7**, above Inkling 2 Small (30.7), Qwen3.8-Flash-Next (28.2) and Qwen4-35B-A3B (24.7); 95.2B total / 6.7B active MoE, runnable on a single 24GB card, native 1M context. This is a directional cross-eval estimate, not an exact measurement. **Full data, any two-tier duel, dual ruler -> [decision.html](assets/decision.html)**.
 
-**Mistral 5 Nano Preview**（`mistralai/NemoChonk-Nano-95B-A7B-Preview`，Mistral × NVIDIA，2026-12-17 发布）：
-- 95.2B 总参 / 6.7B 激活，MoE（40 层：32 Gated DeltaProduct 线性 + 8 Sparse MQA），512 路由专家 top-10
-- 原生 1M 上下文，文本+图像输入，可调推理强度（low/high/max）
-- 官方 AA 智能指数 **35.7**，高于 Inkling 2 Small（30.7）、Qwen3.8-Flash-Next（28.2）、Qwen4-35B-A3B（24.7）
-- License：**Mistral 5 Ecosystem Open-Weight License**（非 Apache，年营收 >$1B 需单独授权）
+**Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only. Offline counterparts: [decision.html](assets/decision.html) (cross-model quality) and [matrix3d.html](assets/matrix3d.html) (device benchmarks).
 
-## 核心结论
+**Keywords:** Mistral 5 Nano benchmark, NemoChonk-Nano-95B-A7B benchmark, quantization matrix, speed and quality comparison, GGUF, MXFP4, Q8_0, chonk.cpp, llama.cpp, Magnitude, oMLX, MLX, M4 Max, RTX 3090, RTX 4090, RTX 5090, RTX PRO 6000, MTP, expert cache, PCIe prefetch, 95B-A7B MoE.
 
-| 场景 | 结果 |
-|---|---|
-| **最快单卡（96GB 全驻留）** | chonk.cpp RTX PRO 6000 Max-Q **266.3** tok/s（8 用户 637.4） |
-| **24GB 消费卡** | RTX 3090 chonk.cpp **108.2** / 4090 **112.2** tok/s；MTP-2 + 专家缓存 |
-| **Apple Silicon 单流** | oMLX Q8-trunk safetensors **68.27** tok/s（M4 Max 128GB） |
-| **Apple 多并发** | llama.cpp Q8_0 GGUF 8 lane 纯 decode **100.35** tok/s（adaptive-mtp） |
-| **量化保真度** | Magnitude MXFP4 无损 / IQ3_XXS Top-1 95.04% / IQ2_XXS 91.10% |
+> This repo is mainly a public-benchmark "quant x hardware x engine" lookup and detail table (below and [BENCHMARKS.md](assets/BENCHMARKS.md)); charts support light/dark. Structure and analysis mirror the sister repo `lifeidle/qwen4-35b-a3b-benchmarks`; the only difference is the subject model.
 
-## 图
+### Three-layer taxonomy: reading each run
 
-![全景](assets/decision/panorama.png) · ![硬件速查](assets/decision/hardware-map.png) · ![速度](assets/decision/speed-by-hardware.png)
+> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 13 runs, 11 community/first-hand, 2 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
 
-完整逐条数据 → [BENCHMARKS](assets/BENCHMARKS.md) · [离线交互矩阵](assets/matrix3d.html) · [硬件速查](assets/hardware-guide.html) · [选型对决器](assets/decision.html)
+### Hardware speed lookup
 
-## 口径
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/decision/hardware-map.png">
+  <img src="assets/decision/hardware-map.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
+</picture>
 
-- 聚合吞吐与单流永不混排；衍生权重（chonk.cpp Q8_0 trunk、sh0wie GGUF、Maya 系列）标 ⚠
-- 只收发布方原始文本表格 / SHA256 回执数字，不从图片反读
-- 跨协议只判方向，不引用绝对分
+> The map lays all **13 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 13 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+
+**Start here: pick a route by tier**
+
+| Tier | Preferred route | Representative decode | Key limit |
+| --- | --- | --- | --- |
+| **<=12GB** | chonk.cpp Q8_0 + MXFP4 experts + MTP-2 | 18.3 tok/s (RTX 3060) | Most experts spill to RAM |
+| **16GB** | chonk.cpp / llama.cpp Q8_0 + MTP3; oMLX safetensors | 54.4 (A4000) / 68.27 (M4 Max oMLX) | oMLX ~19% faster than GGUF single-stream |
+| **24GB** | chonk.cpp Q8_0 + MXFP4 + MTP-2 | 108.2 (3090) / 112.2 (4090) tok/s | Same weights stock llama.cpp only 37.2; cache hit matters |
+| **32GB+** | chonk.cpp MTP-2; experts resident | 122 (5090) / 132 (A6000 48GB) | Diminishing returns; PCIe prefetch eats bandwidth |
+| **Unified memory** | oMLX / llama.cpp draft-mtp; adaptive-mtp concurrency | 68.27 single / 100.35 (8-lane aggregate) | Single-stream and aggregate never mixed; PLE streamed from disk |
+| **Server / full-resident** | chonk.cpp RTX PRO 6000 96GB (100% VRAM) | **266.3** single / 637.4 (8-user aggregate) | 55.4 GiB peak; LCB v6 89.1% / GPQA-D 82.3% |
+
+**Full detail (grouped by tier, descending by representative speed)**
+
+| Tier | Hardware | Engine | Quant | Decode tok/s | Quality / conditions | Source |
+| --- | --- | --- | --- | ---: | --- | --- |
+| 96GB | RTX PRO 6000 Max-Q (full resident) | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | **266.3** hot code (260.8 cold); 8 users 637.4 | LCB v6 89.1% (156/175), GPQA-D 82.3% (163/198) | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 48GB+ | RTX A6000 48GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 132.1 diverse 4K / 127.3 hot; 8 users 145.1 | SHA256 receipt | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 32GB | RTX 5090 32GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 122.0 diverse 4K / 171.4 hot; 8 users 143.3 | SHA256 receipt | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 24GB | RTX 4090 24GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 112.2 diverse 4K / 134.3 hot; 8 users 167.6 | SHA256 receipt | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 24GB | RTX 3090 24GB + 9950X3D | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 108.2 diverse 4K / 119.3 hot / 121.2 repeat; 8 users 130.6 | stock 37.2 -> 91.3 (2.45x); PPL +0.17% / KLD 0.00211 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| Unified | Mac M4 Max 128GB | oMLX + MLX | Q8-trunk safetensors + MTP3 | 68.27 (peak 77.14); BF16 49.27 | ~19% faster than llama.cpp GGUF; mtp4 drops to 58.84 | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
+| Unified | Mac M4 Max 128GB | llama.cpp + adaptive-mtp.patch | Q8_0 + MXFP4 + MTP | 8-lane 100.35 pure decode; 4-lane 63.16 | adaptive MTP depth avoids expert fan-out saturation | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
+| Unified | Mac M4 Max 128GB | llama.cpp #35025 | Q8_0 + MXFP4; mtp0/1/3 | 41.09 / 46.39 / 57.49; agentic 69.76 | mtp3 +40% over mtp0; active weights -42.5% | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
+| 16GB | RTX A4000 16GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 54.4 diverse 4K / 64.3 hot; 8 users 75.5 | SHA256 receipt | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| 12GB | RTX 3060 12GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 18.3 diverse 4K / 19.2 hot; 8 users 23.5 | Most experts spill to RAM | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
+| Multi / quality | Magnitude 3 tiers (cross-device) | Magnitude | MXFP4 / IQ3_XXS / IQ2_XXS | -- (quality table) | MXFP4 lossless; IQ3_XXS Top-1 95.04%; IQ2_XXS 91.10% | [Magnitude official](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
+| Official | H100 / H200 | Mistral vLLM fork | BF16 (MXFP4 precision) | -- (quality) | AA index 35.7; AutomationBench 70.2; Terminal-Bench 32.8 | [Mistral official](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+
+> Ranges in the map are representative, not one benchmark; sh0wie aggregates and official quality scores are marked ⚠ and excluded. Sources differ in prompt / KV precision / concurrency / context; strict comparison in [BENCHMARKS](assets/BENCHMARKS.md).
+
+> Community data: chonk.cpp (V3sr) six-GPU ladder with SHA256 receipts, sh0wie Apple matrix, Magnitude official fidelity table. **Open an Issue / PR to share your run** — credit and raw data will be included.
+
+## TL;DR
+
+- **24GB -> chonk.cpp Q8_0 + MXFP4 + MTP-2**: RTX 3090 108.2 / 4090 112.2 tok/s, same weights stock llama.cpp only 37.2 — **expert cache + PCIe prefetch = 2.45x**.
+- **Engine gap up to 2.5x**: same 3090 stock llama.cpp 37.2 -> chonk.cpp v1.1 91.3 tok/s ([controlled comparison](assets/community/chonk.cpp/README.md)).
+- **Apple single-stream -> oMLX safetensors**: M4 Max 128GB Q8-trunk 68.27 tok/s (peak 77.14), ~19% faster than llama.cpp GGUF.
+- **MTP depth 3 is the Apple sweet spot**: mtp0 41.09 -> mtp3 57.49 tok/s (+40%); use adaptive-mtp.patch for concurrency, 8-lane 100.35.
+- **96GB full-resident is the speed ceiling**: RTX PRO 6000 Max-Q chonk.cpp 266.3 tok/s single, 637.4 8-user aggregate, LCB v6 89.1%.
+- **Official AA index 35.7 leads**: above Inkling 2 Small / Flash-Next / Qwen4-35B ([cross-model chart](assets/decision/cross-model-quality.svg)).
+
+**Aliases:**
+
+| Form | Meaning |
+| --- | --- |
+| `NemoChonk-Nano-95B-A7B-Preview` | Official HF repo name |
+| `Mistral 5 Nano Preview` | Official product name (Mistral AI x NVIDIA) |
+| `NemoChonk 95B` / `Nano 95B` | Short forms |
+| `95B-A7B` | Parameter notation: 95.2B total / 6.7B active |
+
+### Key charts: author & community benchmarks
+
+Per-tier quality cost in section 2; cross-model quality in the panorama above and [decision tool](assets/decision.html). The 8 charts below mirror the layout of sister repo `qwen4-35b-a3b-benchmarks`, with data from chonk.cpp / sh0wie / Magnitude / Mistral official first-hand sources.
+
+**1) Concurrent requests vs per-request speed**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/concurrency.svg"><img src="assets/author/concurrency.svg" alt="Concurrency"></picture>
+
+**2) Decode speed by scenario**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/decode-by-scenario.svg"><img src="assets/author/decode-by-scenario.svg" alt="Decode by scenario"></picture>
+
+**3) Engine selection**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/engine-decision.svg"><img src="assets/author/engine-decision.svg" alt="Engine selection"></picture>
+
+**4) MTP speculative decoding on/off**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/mtp-on-off.svg"><img src="assets/author/mtp-on-off.svg" alt="MTP on off"></picture>
+
+**5) Prefill by prompt length**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/prefill-by-length.svg"><img src="assets/author/prefill-by-length.svg" alt="Prefill by length"></picture>
+
+**6) Public benchmark comparison**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/public-benchmark-comparison.svg"><img src="assets/author/public-benchmark-comparison.svg" alt="Public benchmark comparison"></picture>
+
+**7) Quantization accuracy vs VRAM**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/quant-accuracy-vram.svg"><img src="assets/author/quant-accuracy-vram.svg" alt="Quant accuracy vs VRAM"></picture>
+
+**8) VRAM budget**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/author/dark/vram-budget.svg"><img src="assets/author/vram-budget.svg" alt="VRAM budget"></picture>
+
+> Model: Mistral 5 Nano Preview (open-sourced 2026-12-17, Mistral 5 Ecosystem Open-Weight License)
+> Architecture: 95.2B total / 6.7B active MoE (40 layers: 32 Gated DeltaProduct linear + 8 Sparse MQA, 512 routed experts top-10), native 1M context, text + image
+> This repo indexes public benchmarks across quant tiers, hardware and engines. Full data and sources in [BENCHMARKS.md](assets/BENCHMARKS.md).
+
+## 1. First: 24GB selection
+
+chonk.cpp's practical conclusion: **on a 24GB consumer card start with `Q8_0 trunk + MXFP4 experts + MTP-2`** — same weights, stock llama.cpp only 37.2 tok/s, chonk.cpp hits 108.2 (3090) via expert cache + PCIe prefetch.
+
+| Use case | Recommended quant | Resident weights | Measured decode | Accuracy |
+| --- | --- | ---: | ---: | --- |
+| 24GB default | **Q8_0 trunk + MXFP4 experts** | ~21.9 GB (3090) | 108.2 tok/s (MTP-2) | KLD 0.00211 vs stock; top-1 98.1% |
+| Apple single-stream | oMLX Q8-trunk safetensors | 54–59 GiB (M4 Max 128GB) | 68.27 tok/s (peak 77.14) | greedy 16 probes BF16 11/16 |
+| Unified concurrency | llama.cpp Q8_0 + adaptive-mtp | 56.4 GiB | 100.35 (8-lane agg) | adaptive MTP depth |
+| 96GB full-resident | chonk.cpp Q8_0 + MXFP4 | 55.4 GiB | 266.3 tok/s | LCB v6 89.1% / GPQA-D 82.3% |
+| Extreme compression | Magnitude IQ2_XXS | 29.7 GB | -- (quality) | Top-1 91.10%, KLD 0.1061 |
+| Lossless | Magnitude MXFP4 | 58.5 GB | -- (quality) | Top-1 100% (reference) |
+
+Key: the bottleneck is **expert residency**, **PCIe prefetch** and **MTP depth**, not download size. PLE/Engram table can stream from disk; MTP head is bundled in the GGUF.
+
+### Hardware tier lookup
+
+| VRAM / memory | Usable quant | Reference | Notes |
+| --- | --- | --- | --- |
+| 12GB + 64GB RAM | chonk.cpp Q8_0 + MXFP4 | 18.3 tok/s (RTX 3060) | Most experts spill to RAM |
+| 16GB | chonk.cpp / oMLX Q8_0 | 54.4 (A4000) / 68.27 (M4 Max) | Apple safetensors faster |
+| 24GB | **chonk.cpp Q8_0 + MXFP4 + MTP-2** | 3090 108.2 / 4090 112.2 | Main tier of this repo |
+| 32GB+ | chonk.cpp MTP-2 | 5090 122 / A6000 132 | Experts all resident |
+| 96GB full-resident | chonk.cpp Q8_0 + MXFP4 | PRO 6000 266.3 | Speed ceiling |
+| 64GB+ unified | oMLX / llama.cpp draft-mtp | M4 Max 68.27 single / 100.35 agg | PLE streamed |
+| Quality reference | Magnitude 3 tiers | Top-1 91.10–100% | Fidelity, not speed |
+
+## 2. Magnitude official GGUF fidelity table
+
+Protocol: Forward KL and Top-1 agreement vs **native MXFP4** (not BF16), 24,325 assistant-token positions across 34 held-out prompts (40 turns), MTP drafter + Pixtral vision.
+
+| Quant | Disk size | Forward KL (lower better) | Top-1 (higher better) | EAR |
+| --- | ---: | ---: | ---: | ---: |
+| MXFP4 (lossless ref) | 58.5 GB | 0 | 100% | 100% |
+| IQ3_XXS | 41.0 GB | 0.0318 | 95.04% | 95.51% |
+| IQ2_XXS | 29.7 GB | 0.1061 | 91.10% | 91.76% |
+
+Conclusion: **IQ3_XXS is the compression sweet spot** — 41 GB (30% less than MXFP4) still 95% Top-1; IQ2_XXS saves 11 GB more but KLD triples. Reference is native MXFP4 and corpus is assistant-token positions — **different ruler from Unsloth BF16 / 300Q panels, not comparable**.
+
+### More quant charts
+
+Per-tier fidelity in [Magnitude official](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF); verbatim table in [`assets/community/magnitude-gguf/README.md`](assets/community/magnitude-gguf/README.md).
+
+## 3. Speed: MTP and expert cache
+
+**MTP speculative decoding** (sh0wie, Apple M4 Max 128GB, Q8_0 + MXFP4, 1-lane decode tok/s):
+
+| Setting | decode tok/s | Notes |
+| --- | ---: | --- |
+| mtp0 (off) | 41.09 | baseline |
+| mtp1 | 46.39 | +12.9% |
+| mtp3 | **57.49** | +40%; agentic code peak 69.76 |
+
+Acceptance drops with depth but stays net positive; for concurrency use `adaptive-mtp.patch` (22 lines) to auto-lower depth: 4-lane 63.16, 8-lane 100.35 pure decode.
+
+**Expert cache + PCIe prefetch** (chonk.cpp, RTX 3090, same weights controlled, median of 3):
+
+| Scenario | stock llama.cpp | chonk v1.1 | Gain |
+| --- | ---: | ---: | ---: |
+| 4K decode | 37.2 | 91.3 | 2.45x |
+| 16K decode | 34.8 | 79.4 | 2.28x |
+| 4K prefill | 764 | 1,532.8 | 3.61x |
+| 16K prefill | 864.9 | 1,638.5 | 4.18x |
+
+Quality cost only PPL +0.17% / KLD 0.00211 / top-1 98.1% ([SHA256 receipt](assets/community/chonk.cpp/README.md)). MTP head bundled in GGUF; PLE/vision table can stream from disk.
+
+### Find a route by your hardware (first-hand runs)
+
+> Each row is one same-box same-config route. Numbers are not cross-row comparable, but you can match your hardware and reproduce; full conditions in [BENCHMARKS section 1](assets/BENCHMARKS.md).
+
+| Your hardware | Engine | Quant / precision | Key params & method | Result | Best for |
+| --- | --- | --- | --- | --- | --- |
+| 12GB + 64GB RAM | chonk.cpp | Q8_0 + MXFP4 + MTP-2 | expert cache + PCIe prefetch | 18.3 tok/s (3060) | floor check |
+| 16GB | chonk.cpp / oMLX | Q8_0 + MXFP4 | MTP-2 / safetensors | 54.4 (A4000) / 68.27 (M4 Max) | entry |
+| 24GB (3090/4090) | chonk.cpp | **Q8_0 + MXFP4 + MTP-2** | expert cache; --spec-draft-n-max 2 | 108.2 / 112.2 tok/s | daily driver |
+| 32GB+ | chonk.cpp | Q8_0 + MXFP4 | experts resident + MTP-2 | 122 (5090) / 132 (A6000) | high quality |
+| 96GB full-resident | chonk.cpp | Q8_0 + MXFP4 | 100% VRAM, 8 users | 266.3 single / 637.4 agg | max speed |
+| 64GB+ Mac | oMLX / llama.cpp | Q8-trunk / Q8_0 GGUF | MTP3; adaptive-mtp | 68.27 single / 100.35 agg | Mac first |
+| Quality check | Magnitude | IQ3_XXS / MXFP4 | Top-1 + Forward KL | 95.04% / 100% | quant selection |
+
+**Tuning rules**: 1) stream PLE/vision table to disk or RAM, don't occupy expert VRAM; 2) MTP depth 3 (Apple) or 2 (NVIDIA), lower when experts spill; 3) engine roles: **chonk.cpp for expert cache + prefetch, oMLX for Apple single-stream, llama.cpp adaptive-mtp for Mac concurrency.**
+
+## 4. Engram / PLE table swap
+
+Mistral 5 Nano's PLE/Engram table and vision projector can be placed separately: chonk.cpp keeps experts on GPU and the table in host RAM; sh0wie GGUF uses native MXFP4 experts to cut active weights from 9.61 GB to 5.53 GB (-42.5%), with the PLE table streamed from SSD and only 128 MB cached in RAM. Swapping trades precision for memory; add `--no-mmproj` if you don't need vision (~3.34 GB saved).
+
+## 5. Other formats
+
+- **Magnitude GGUF**: three tiers MXFP4 / IQ3_XXS / IQ2_XXS, built-in MTP drafter + Pixtral vision, official fidelity table (section 2).
+- **oMLX / MLX**: Apple Silicon safetensors route, Q8-trunk mixed BF16, ~19% faster than llama.cpp GGUF single-stream; mtp4 regresses, mtp3 is sweet spot.
+- **chonk.cpp**: V3sr patched llama.cpp (expert cache + PCIe prefetch + MTP-2), not upstream; six-GPU ladder with SHA256 receipts, PPL +0.17%.
+
+## 6. Other quant sources for 24GB
+
+Besides chonk.cpp, these quant sources as of 2026-12-19, by reliability:
+
+| Source | Tier | Size | Feasibility | Notes |
+| --- | --- | --- | --- | --- |
+| [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) | Q8_0 trunk + MXFP4 MTP | 51.39 GiB | Mac 128GB unified | repack (⚠ derivative), MTP head, adaptive-mtp patch |
+| [Magnitude GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | IQ2_XXS / IQ3_XXS / MXFP4 | 29.7–58.5 GB | IQ2_XXS on 32GB | fidelity table; lossless ref is MXFP4 not BF16 |
+| [chonk.cpp Q8_0-MXFP4](https://github.com/V3sr/chonk.cpp) | Q8_0 + MXFP4 | ~21.9 GiB resident (3090) | 24GB main | patched engine, SHA256 receipt, cache is key |
+| [Mistral model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | BF16 / MXFP4 weights | -- | server reference | AA index 35.7; not local tok/s |
+
+Conclusion: fastest = chonk.cpp Q8_0 + MXFP4 + MTP-2 (108+ tok/s on 24GB); Mac single = oMLX safetensors (68.27); quant quality = Magnitude IQ3_XXS (41 GB / Top-1 95.04%). License: Mistral 5 Ecosystem Open-Weight License, **NOT Apache**, separate grant above $1B annual revenue.
+
+## 7. Launch example (llama.cpp)
+
+NemoChonk support entered llama.cpp main in [#35025](https://github.com/ggml-org/llama.cpp/pull/35025); build a master with native MXFP4 + draft-mtp.
+
+```bash
+# thinking mode (coding / agent recommended)
+./llama.cpp/build/bin/llama-server \
+  -hf sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF:Q8_0 \
+  -ngl 999 -fa on --jinja -c 32768 \
+  --load-mode mmap --lazy-mode on \
+  --spec-type draft-mtp --spec-draft-n-max 3 \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+```
+
+```bash
+# non-thinking mode
+./llama.cpp/build/bin/llama-server \
+  -hf sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF:Q8_0 \
+  -ngl 999 -fa on --jinja -c 32768 \
+  --load-mode mmap --lazy-mode on \
+  --reasoning off \
+  --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0
+```
+
+One-click scripts: [`run-24gb.sh`](assets/run-24gb.sh) / [`run-24gb.ps1`](assets/run-24gb.ps1), env vars override. Log new runs in [`benchmarks/README.md`](assets/benchmarks-README.md).
+
+Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`, not `chat_template_kwargs` (HTTP 500). Lower `--spec-draft-n-max` when experts spill. PLE/vision table can stream; add `--no-mmproj` to save ~3.34 GB. chonk.cpp is patched, not upstream — check its README to reproduce.
+
+## 8. FAQ
+
+**Q: How to pair Q8_0 and MXFP4 experts?** A: chonk.cpp uses Q8_0 trunk + MXFP4 experts + Q3Kout-Q2Kexp drafter — ~21.9 GiB resident on 24GB, 108+ tok/s.
+
+**Q: Why chonk.cpp 2.45x faster than stock llama.cpp?** A: expert cache (hit = no recompute) + PCIe prefetch + MTP-2, same weights same-box controlled, SHA256 receipts — not a quant change.
+
+**Q: oMLX or llama.cpp on Apple?** A: single-stream oMLX safetensors (68.27 vs GGUF 57.49); concurrency llama.cpp + adaptive-mtp.patch (8-lane 100.35 aggregate).
+
+**Q: Which MTP depth?** A: Apple mtp3 sweet spot (+40%); NVIDIA MTP-2; lower for concurrency when experts spill.
+
+**Q: What is Magnitude MXFP4 "lossless" relative to?** A: Native MXFP4 (not BF16), 24,325 assistant-token positions — different ruler from Unsloth BF16 panel, not comparable.
+
+**Q: Commercial use?** A: Mistral 5 Ecosystem Open-Weight License, NOT Apache-2.0; separate grant above $1B annual revenue. Check the official license.
+
+## 9. Changelog
+
+- 2026-12-19: initial version. Repo rebuilt from `qwen4-35b-a3b-5090-laptop-24gb`, 13 runs / 8 engines: chonk.cpp six-GPU ladder + controlled comparison, sh0wie Apple M4 Max multi-config, Magnitude three-tier fidelity, official AA benchmark.
+- 2026-12-19: structure aligned with sister repo `qwen4-35b-a3b-benchmarks` — 10-section README, 8 author charts (light/dark), 4 community archives, launch scripts, log template, bilingual handoff/project summary; panorama/hardware-map/speed/decision complete.
+
+## 10. Sources
+
+- Project docs: [Project summary](assets/PROJECT_SUMMARY.en.md) · [AI handoff](assets/HANDOFF.en.md)
+- [Mistral official model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) (AA index, specs, license)
+- [V3sr/chonk.cpp](https://github.com/V3sr/chonk.cpp) (six-GPU ladder + 3090 controlled comparison, SHA256 receipts)
+- [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) (Apple M4 Max multi-MTP + oMLX reference)
+- [Magnitude official GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) (three-tier Top-1 / Forward KL fidelity)
+- Community archives with verbatim tables and caveats: `assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/`
+
+> Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream.
