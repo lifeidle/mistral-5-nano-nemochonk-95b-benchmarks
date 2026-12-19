@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区一手实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 13 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 20 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -63,7 +63,7 @@
 | IQ3_XXS | 41.0 GB | 0.0318 | 95.04% | 95.51% |
 | IQ2_XXS | 29.7 GB | 0.1061 | 91.10% | 91.76% |
 
-## 1. 矩阵总览（13 条）
+## 1. 矩阵总览（20 条）
 
 | # | 硬件 | 引擎 | 量化 | 上下文 | Decode tok/s | Prefill | 质量/备注 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -80,10 +80,31 @@
 | 11 | Apple M4 Max 128GB（oMLX 参考） | oMLX + MLX（上游 safetensors，1 slot） | BF16 / Q8-trunk safetensors + MTP3 | 1 slot | BF16 49.27 / Q8-trunk 68.27（peak 77.14） | — | 单流比 llama.cpp GGUF 快 ~19%；mtp4 掉到 58.84；vision projector 另配 3.34GB | 54.41–58.79 GiB | L1:统一内存·Apple / L2:其他·FP / L3:oMLX·MLX | [https://huggingface.co/sh0wie/](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
 | 12 | Magnitude 三档（跨设备） | Magnitude（内置 MTP drafter + Pixtral vision） | MXFP4 58.5GB / IQ3_XXS 41.0GB / IQ2_XXS 29.7GB | 24,325 assistant-token 位置 / 34 held-out prompts | — | — | 保真度：MXFP4 KL 0 / Top-1 100% / EAR 100%；IQ3_XXS KL 0.0318 / 95.04% / 95.51%；IQ2_XXS KL 0.1061 / 91.10% / 91.76% | 29.7–58.5 GB | L1:多卡·NVIDIA / L2:MXFP4·4-bit / L3:Magnitude | [https://huggingface.co/magnitu](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
 | 13 | 官方基准（AA Intelligence Index v5.0.2） | Mistral 官方 vLLM fork | BF16 原权重（MXFP4 精度） | Max 推理强度 | — | — | 智能指数 35.7（vs Inkling2Small 30.7 / Qwen4-35B 24.7 / Flash-Next 28.2）；AutomationBench 70.2；Terminal-Bench 4.1 32.8；Cyber 6 | 1× H100 / H200 | L1:多卡·NVIDIA / L2:MXFP4·4-bit / L3:vLLM | [Mistral 官方模型卡](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| 14 | RTX 5090 32GB（Unsloth Desktop） | Unsloth Desktop（llama.cpp） | UD-Q4_K_XL（53.38GB，保留原生 MXFP4 experts） | 32K | 172 tok/s（Unsloth Desktop 官方） | — | UD-Q4_K_XL 逐档：Top-1 98.28% / KLD 0.0016；UD-Q8_K_XL 无损参考 | 53.38GB GGUF | L1:32GB·NVIDIA / L2:UD-Q·4-bit / L3:Unsloth Desktop | [Unsloth 官方指南](https://unsloth.ai/docs/models/nemochonk) |
+| 15 | AMD Strix Halo 128GB（Ryzen AI Max+ 395，Radeon 8060S iGPU，Vulkan） | llama.cpp PR #35025 @ea376968（Vulkan，100% GPU 驻留） | ox-ox BF16-MXFP4-MTP（59.90GB，专家原生 MXFP4，trunk BF16） | 16K；上下文深度 0/2K/4K/8K 无减速 | 20.18 tok/s（tg128）；MTP2 22.15（256 greedy）；上下文深度 19.19–20.31 平稳 | 336.59 @512 / 324.88 @2048 / 370.92 @4096 | 6/6 企业测试通过（CWE 审计/TCO/并行工具/长上下文 8529tok/视觉发票/拒绝）；IQ2_XXS 仅 2/4 通过且在 CWE 上死循环 | 55.78 GiB GGUF 全驻留 iGPU；KV 5 K | L1:统一内存·AMD / L2:MXFP4·4-bit / L3:llama.cpp | [Pondhouse Data 一手实测（Andrea](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark) |
+| 16 | AMD Strix Halo 128GB（Vulkan） | llama.cpp PR #35025 @ea376968（Vulkan，100% GPU） | AtomicChat IQ2_XXS（28.95GB，2.0625bpw，text-only，无 MTP） | 2048（该 build 测试上限） | 37.03 tok/s（tg128）；CPU-only 16.59 | 572.43 @512 / 582.52 @2048 | ⚠ 2-bit 极限量化：CWE 审计/TCO 计算死循环失败；仅简单工具调用与拒绝可用；比 native MXFP4 快 24% 但质量差 | 26.96 GiB | ⚠衍生 · L1:统一内存·AMD / L2:IQ2_XXS·2-bit / L3:llama.cpp | [Pondhouse Data 一手实测（12-17/](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark) |
+| 17 | RTX 4080 16GB + Ryzen 9 5900X + 62GB DDR4（桌面负载仅 ~7.6GB VRAM/32GB RAM 空闲） | llama.cpp PR #35025 @ea376968（Vulkan，-ot exps=CPU 混合卸载） | AtomicChat IQ2_XXS（28.95GB，2.0625bpw） | 2048 | 29.87 tok/s（tg128）；CPU-only 5.85（hybrid 5.1×） | 356.43 @512 / 357.64 @2048 | ⚠ 2-bit；native MXFP4 装不下（55.78GiB > 32GB 空闲）；CWE 审计死循环；-ncmoe 28 失败因 MoE 层散布到 blk.37，-ot exps=CPU 才匹配全部 | 5,761 MiB VRAM（专家在 RAM） | ⚠衍生 · L1:16GB·NVIDIA / L2:IQ2_XXS·2-bit / L3:llama.cpp | [Pondhouse Data 一手实测（12-17/](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark) |
+| 18 | Apple M3 Max 128GB（ox-ox GGUF，未量化 MXFP4  experts） | llama.cpp master（#35028） | ox-ox BF16-MXFP4（58.0GB，专家 bit-exact 原生 MXFP4，trunk BF16） | 16K | 28 tok/s；+MTP(draft n-max 1) 34–35 tok/s | — | 社区转换（非量化，专家原样搬移）；测试到 10,846 tokens；trunk 的 qscale_weight 是 FP8 网格非反量化因子，误乘会输出乱码 | 58.0GB（2 分片）+ mmproj 3.4GB | L1:统一内存·Apple / L2:MXFP4·4-bit / L3:llama.cpp | [ox-ox HF 模型卡社区实测](https://huggingface.co/ox-ox/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
+| 19 | Apple M4 Max 128GB（546 GB/s） | MLX / oMLX（MTP 3，1 stream） | sh0wie Q4-trunk + 原生 MXFP4 experts + MTP（MLX，48.96 GiB） | 确定性 coding probes，temp 0 | 81.44 tok/s 中位（peak 96.23，mtp3） | — | 同探针：BF16 safetensors 49.27 med / Q8 MLX 68.27 / Q6 MLX 76.8–79.0；coding canary 4/5 | 48.96 GiB build，peak MLX 52.0– | L1:统一内存·Apple / L2:Q4_K·4-bit / L3:MLX·oMLX | [sh0wie HF 一手（RigBase 收录 12](https://getrigbase.com/builds/showie-m4-max-128gb-mistral-5-nano-mlx-llamacpp) |
+| 20 | RTX 3090 24GB + 32GB DDR4 | NInfer-All fork（schlambos，Apache 2.0） | NemoChonk MXFP4（~58 GiB，专家在 RAM） | — | 69.7 tok/s（另有 ~70 tok/s 报告） | — | 1–4 并发时 NInfer 63.2 > chonk.cpp 51.7 @1；8 并发 chonk.cpp 209.08 > NInfer 166.4；社区 fork | 24GB VRAM + 32GB RAM | L1:24GB·NVIDIA / L2:MXFP4·4-bit / L3:NInfer-all | [社区 HN 报告（NInfer-All fork）](https://kblip.com/social/chonk-cpp-hits-107-9-tok-s-on-mistral-5-nano-95b-with-one-6d2OsRa) |
 
 ## 2. 量化质量基线
 
 官方 AA 智能指数 v5.0.2（Max 推理强度）：Mistral 5 Nano **35.7** / Inkling 2 Small 30.7 / Qwen3.8-Flash-Next 28.2 / Qwen4-35B-A3B 24.7。AutomationBench 70.2 / Terminal-Bench 4.1 32.8 / Cyber 64.4 / Coding Agent 31.1。⚠️ 跨评测集方向性估算，不是本地吞吐。
+
+
+### Unsloth Dynamic v3.1 官方逐档保真度（另一机构，10 任务域，vs lossless UD-Q8_K_XL）
+
+| 量化 | 体积 | Avg Top-1 | Avg KLD | Code | Math | 多语言 | 32K | 128K |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| UD-IQ2_XXS | 26.76 GB | 81.84% | 0.2286 | 89.2% | 91.7% | 77.6% | 82.3% | 91.5% |
+| UD-Q2_K_XL | 38.33 GB | 91.27% | 0.0512 | 94.6% | 96.5% | 89.4% | 90.9% | 95.3% |
+| UD-IQ3_XXS | 41.40 GB | 92.19% | 0.0418 | 95.3% | 96.9% | 90.5% | 91.9% | 95.9% |
+| UD-Q3_K_XL | 49.91 GB | 96.28% | 0.0081 | 98.0% | 98.5% | 95.4% | 95.9% | 98.1% |
+| **UD-Q4_K_XL** | 53.38 GB | **98.28%** | 0.0016 | 99.0% | 99.2% | 98.0% | 98.0% | 99.0% |
+| UD-Q8_K_XL | 58.02 GB | lossless | 0 | — | — | — | — | — |
+
+⚠️ 参考是 UD-Q8_K_XL lossless（非 BF16），语料是 10 任务域；与 Magnitude 三档（vs 原生 MXFP4、24,325 assistant-token 位置）**不同尺子**，全景图里两条曲线只比形状。RTX 5090 上 UD-Q4_K_XL 实测 172 tok/s（Unsloth Desktop）。来源：[Unsloth 官方](https://unsloth.ai/docs/models/nemochonk)。
 
 ## 3. 按引擎细分
 
