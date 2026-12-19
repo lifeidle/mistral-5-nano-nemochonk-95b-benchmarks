@@ -26,12 +26,12 @@
 | 路径 | 职责 |
 | --- | --- |
 | `README.md` / `README.en.md` | 首页。hero / 全景 / 硬件速查地图；10 节结构：TL;DR、三层分类、8 张 author 图、24GB 选档、Magnitude 保真度、MTP/专家缓存、按硬件找方案、其他格式 / 量化来源、启动示例、FAQ、changelog、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 一手实测（chonk.cpp 六卡 + sh0wie Apple + Magnitude 三档）、§1 矩阵 13 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎、§4 贡献模板、§5 来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 一手实测（chonk.cpp 六卡 + sh0wie Apple + Magnitude 三档）、§1 矩阵 20 行（末列「三层标签」）、§2 量化质量基线（含 Unsloth 六档 + Qwen4/AtomicChat 对比）、§3 按引擎、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）；数据内嵌自 `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：13 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：20 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），BENCHMARKS 双语顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）：跨模型 AA 同协议分 + Magnitude 保真度 |
-| `assets/decision/data.json` | 决策器**唯一数据源**：4 模型 AA 同协议表 + Magnitude 三档；`meta.providerColors` 是机构配色唯一映射 |
+| `assets/decision/data.json` | 决策器**唯一数据源**：4 模型 AA 同协议表 + 5 面板（Nano Magnitude/Unsloth/AtomicChat + Qwen4 UD 21 档 + Flash 基准）；`meta.providerColors` 是机构配色唯一映射 |
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角图例 + 仓库地址 |
 | `assets/decision/hardware-map*.{svg,png}` | **首页现行硬件速查图**（中英 × 明暗，共 8 文件）；生成器 `gen_hardware_map.py`，读 `matrix3d/data.json` |
 | `assets/decision/speed-by-hardware*.{svg,png}` | 旧速度排行榜（归档，首页不引用） |
