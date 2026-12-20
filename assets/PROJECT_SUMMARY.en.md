@@ -24,7 +24,7 @@ This repo only does **data curation, indexing and selection tooling**; no benchm
 | Engines | chonk.cpp, llama.cpp (ggml #35025 + adaptive-mtp.patch), oMLX, MLX, Magnitude, Mistral vLLM fork |
 | Decision tool | `assets/decision.html`: 4-model AA same-protocol scores + 5 panels (Nano Magnitude/Unsloth + Qwen4 UD 21-tier + AtomicChat short-prompt + Flash ref), dual ruler, 24GB line, raw table |
 | Top charts | hero, panorama (size x estimated quality), hardware map; 8 author charts (light/dark), 2x PNG + SVG, repo address watermark |
-| Docs | Root only `README.md` / `README.en.md`; everything else in `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, log template |
+| Docs | Root only `README.md` / `README.md`; everything else in `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, log template |
 
 ## Key conclusions
 
@@ -39,7 +39,7 @@ This repo only does **data curation, indexing and selection tooling**; no benchm
 
 ## File map
 
-- `README.md` / `README.en.md`: homepage, 10 sections, hero + panorama + hardware map, 8 author charts, TL;DR, 24GB selection, FAQ, changelog, sources.
+- `README.md` / `README.md`: homepage, 10 sections, hero + panorama + hardware map, 8 author charts, TL;DR, 24GB selection, FAQ, changelog, sources.
 - `assets/BENCHMARKS.md` / `.en.md`: full data, §0 first-hand, §1 13-run matrix (three-layer tags), §2 quality baseline, §3 by engine, §4 template, §5 sources.
 - `assets/matrix3d.html` + `data.json`: three-layer filter + source of truth (13 runs).
 - `assets/hardware-guide.html`: offline interactive hardware guide (13 runs).
