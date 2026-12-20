@@ -2,7 +2,7 @@
 <rect width="1200" height="960" fill="#ffffff"/>
 <text x="24" y="36" font-size="21" font-weight="700" fill="#1f2328">Hardware map: VRAM tier × engine × measured speed (Mistral 5 Nano)</text>
 <text x="24" y="60" font-size="11.5" fill="#656d76">Each cell = record count / representative decode range (tok/s); colour = engine family, ⚠ = special methodology — do not subtract across cells</text>
-<text x="24" y="82" font-size="11" fill="#656d76">29 records / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-19)</text>
+<text x="24" y="82" font-size="11" fill="#656d76">38 records / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-20)</text>
 <rect x="24" y="99" width="12" height="10" rx="2" fill="#0969da"/>
 <text x="42" y="108" font-size="10.5" fill="#1f2328">chonk.cpp / chonkengine</text>
 <rect x="221.70000000000002" y="99" width="12" height="10" rx="2" fill="#1a7f37"/>
@@ -51,7 +51,7 @@
 <text x="897" y="216" font-size="10.5" fill="#1f2328">RTX 3060 12GB chonk.cpp Q8_0+MXFP4: 18-21 tok/s.</text>
 <rect x="24" y="254" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="280" font-size="12.5" font-weight="700" fill="#1f2328">16GB</text>
-<text x="34" y="297" font-size="10" fill="#656d76">n = 2</text>
+<text x="34" y="297" font-size="10" fill="#656d76">n = 3</text>
 <rect x="179" y="254" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="280" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">54.4</text>
 <text x="235.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
@@ -67,8 +67,11 @@
 <text x="471.0" y="286" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="533" y="254" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="589.0" y="286" font-size="13" fill="#656d76" text-anchor="middle">—</text>
-<rect x="651" y="254" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
-<text x="707.0" y="286" font-size="13" fill="#656d76" text-anchor="middle">—</text>
+<rect x="651" y="254" width="112" height="69" rx="6" fill="#57606a" fill-opacity="0.11" stroke="#57606a" stroke-opacity="0.5"/>
+<text x="707.0" y="280" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">44.2</text>
+<text x="707.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
+<text x="707.0" y="310" font-size="9" fill="#656d76" text-anchor="middle">IQ3_XXS 3b</text>
+<rect x="659" y="316" width="6.1" height="3" rx="1.5" fill="#57606a" fill-opacity="0.8"/>
 <rect x="769" y="254" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="825.0" y="286" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="887" y="254" width="286" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.7"/>
@@ -76,7 +79,7 @@
 <text x="897" y="292" font-size="10.5" fill="#1f2328">RTX 4080 IQ2_XXS 29.9 (derivative).</text>
 <rect x="24" y="330" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="356" font-size="12.5" font-weight="700" fill="#1f2328">24GB</text>
-<text x="34" y="373" font-size="10" fill="#656d76">n = 4</text>
+<text x="34" y="373" font-size="10" fill="#656d76">n = 6</text>
 <rect x="179" y="330" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="356" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">37.2–112</text>
 <text x="235.0" y="373" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
@@ -89,19 +92,19 @@
 <rect x="533" y="330" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="589.0" y="362" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="651" y="330" width="112" height="69" rx="6" fill="#57606a" fill-opacity="0.11" stroke="#57606a" stroke-opacity="0.5"/>
-<text x="707.0" y="356" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">76.9</text>
-<text x="707.0" y="373" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
+<text x="707.0" y="356" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">45–170</text>
+<text x="707.0" y="373" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
 <text x="707.0" y="386" font-size="9" fill="#656d76" text-anchor="middle">MXFP4 4b</text>
-<rect x="659" y="392" width="10.5" height="3" rx="1.5" fill="#57606a" fill-opacity="0.8"/>
+<rect x="659" y="392" width="23.3" height="3" rx="1.5" fill="#57606a" fill-opacity="0.8"/>
 <rect x="769" y="330" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="825.0" y="362" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="887" y="330" width="286" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.7"/>
 <text x="897" y="351" font-size="10.5" fill="#1f2328"></text>
-<text x="897" y="368" font-size="10.5" fill="#1f2328">RTX 3090 108-121 / 4090 112-151 (chonk.cpp)</text>
-<text x="897" y="385" font-size="10.5" fill="#1f2328">same-machine 37-&gt;91; NInfer 76.9.</text>
+<text x="897" y="368" font-size="10.5" fill="#1f2328">RTX 3090 108-121 / 4090 112-151 (chonk)</text>
+<text x="897" y="385" font-size="10.5" fill="#1f2328">5090M Basalt 170-264</text>
 <rect x="24" y="406" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="432" font-size="12.5" font-weight="700" fill="#1f2328">32GB+</text>
-<text x="34" y="449" font-size="10" fill="#656d76">n = 7</text>
+<text x="34" y="449" font-size="10" fill="#656d76">n = 11</text>
 <rect x="179" y="406" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="432" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">122–266</text>
 <text x="235.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
@@ -113,24 +116,28 @@
 <text x="353.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">IQ3_XXS 3b</text>
 <rect x="305" y="468" width="0.0" height="3" rx="1.5" fill="#1a7f37" fill-opacity="0.8"/>
 <text x="401" y="420" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
-<rect x="415" y="406" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
-<text x="471.0" y="438" font-size="13" fill="#656d76" text-anchor="middle">—</text>
+<rect x="415" y="406" width="112" height="69" rx="6" fill="#cf222e" fill-opacity="0.11" stroke="#cf222e" stroke-opacity="0.5"/>
+<text x="471.0" y="432" font-size="14" font-weight="700" fill="#cf222e" text-anchor="middle">344</text>
+<text x="471.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
+<text x="471.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">MXFP4 4b</text>
+<rect x="423" y="468" width="47.1" height="3" rx="1.5" fill="#cf222e" fill-opacity="0.8"/>
 <rect x="533" y="406" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="589.0" y="438" font-size="13" fill="#656d76" text-anchor="middle">—</text>
-<rect x="651" y="406" width="112" height="69" rx="6" fill="#57606a" fill-opacity="0.11" stroke="#57606a" stroke-opacity="0.5"/>
-<text x="707.0" y="432" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">172–191</text>
-<text x="707.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=2</text>
+<rect x="651" y="406" width="112" height="69" rx="6" fill="#57606a" fill-opacity="0.11" stroke="#57606a" stroke-opacity="0.5" stroke-dasharray="4 3"/>
+<text x="707.0" y="432" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">88.7–191</text>
+<text x="707.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=5</text>
 <text x="707.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">UD-Q 4b / MXFP4 4b</text>
 <rect x="659" y="468" width="26.2" height="3" rx="1.5" fill="#57606a" fill-opacity="0.8"/>
+<text x="755" y="420" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
 <rect x="769" y="406" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="825.0" y="438" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="887" y="406" width="286" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.7"/>
-<text x="897" y="427" font-size="10.5" fill="#1f2328">5090 122-171 / Unsloth Desktop 172</text>
-<text x="897" y="444" font-size="10.5" fill="#1f2328">A6000 127-136</text>
-<text x="897" y="461" font-size="10.5" fill="#1f2328">PRO 6000 96GB chonk 266 / llama.cpp up to 173.</text>
+<text x="897" y="427" font-size="10.5" fill="#1f2328"></text>
+<text x="897" y="444" font-size="10.5" fill="#1f2328">PRO 6000 96GB vLLM 344 / EXL3 305 / chonk 266</text>
+<text x="897" y="461" font-size="10.5" fill="#1f2328">5090 122-171; A6000 127-136.</text>
 <rect x="24" y="482" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="508" font-size="12.5" font-weight="700" fill="#1f2328">Unified RAM</text>
-<text x="34" y="525" font-size="10" fill="#656d76">n = 13</text>
+<text x="34" y="525" font-size="10" fill="#656d76">n = 15</text>
 <rect x="179" y="482" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="508" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">89.4</text>
 <text x="235.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
@@ -153,11 +160,12 @@
 <text x="589.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=2</text>
 <text x="589.0" y="538" font-size="9" fill="#656d76" text-anchor="middle">其他 FP / Q4_K 4b</text>
 <rect x="541" y="544" width="11.2" height="3" rx="1.5" fill="#8250df" fill-opacity="0.8"/>
-<rect x="651" y="482" width="112" height="69" rx="6" fill="#57606a" fill-opacity="0.11" stroke="#57606a" stroke-opacity="0.5"/>
-<text x="707.0" y="508" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">41.4–78.3</text>
-<text x="707.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=2</text>
-<text x="707.0" y="538" font-size="9" fill="#656d76" text-anchor="middle">Q8_0 8b / IQ3_S 3b</text>
-<rect x="659" y="544" width="10.7" height="3" rx="1.5" fill="#57606a" fill-opacity="0.8"/>
+<rect x="651" y="482" width="112" height="69" rx="6" fill="#57606a" fill-opacity="0.11" stroke="#57606a" stroke-opacity="0.5" stroke-dasharray="4 3"/>
+<text x="707.0" y="508" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">41.4–149</text>
+<text x="707.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=4</text>
+<text x="707.0" y="538" font-size="9" fill="#656d76" text-anchor="middle">Q8_0 8b / IQ3_S 3b…</text>
+<rect x="659" y="544" width="20.5" height="3" rx="1.5" fill="#57606a" fill-opacity="0.8"/>
+<text x="755" y="496" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
 <rect x="769" y="482" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="825.0" y="514" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="887" y="482" width="286" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.7"/>
@@ -215,6 +223,6 @@
 <text x="1176" y="836" font-size="11" font-weight="700" fill="#57606a" text-anchor="end">+33% · NInfer-all</text>
 <text x="24" y="879" font-size="10.5" fill="#656d76">Note: cell ranges exclude special rows; derivative weights are flagged ⚠ and excluded from ranges and cross-engine comparison; Magnitude fidelity and AA v5.0.2 rows carry no speed and are</text>
 <text x="24" y="894" font-size="10.5" fill="#656d76">quality references only.</text>
-<text x="24" y="913" font-size="10.5" fill="#656d76">Cross-source numbers differ in quant/context (see same-card pairs above); data through 2026-12-19.</text>
+<text x="24" y="913" font-size="10.5" fill="#656d76">Cross-source numbers differ in quant/context (see same-card pairs above); data through 2026-12-20.</text>
 <text x="1176" y="944" font-size="10.5" fill="#656d76" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
