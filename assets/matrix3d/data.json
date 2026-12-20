@@ -2,7 +2,7 @@
   "meta": {
     "title": "Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 本地实测矩阵",
     "repo": "lifeidle/mistral-5-nano-nemochonk-95b-benchmarks",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "layers": {
       "L1": "硬件/显存档位",
       "L2": "量化版本",
@@ -38,7 +38,8 @@
       "IQ3_S",
       "Q3_K_M",
       "MXFP8",
-      "Q4_K"
+      "Q4_K",
+      "EXL3"
     ],
     "bitWidths": [
       "2-bit",
@@ -46,7 +47,8 @@
       "4-bit",
       "8-bit",
       "FP",
-      "1-bit"
+      "1-bit",
+      "混合"
     ],
     "engines": [
       "chonk.cpp",
@@ -59,7 +61,12 @@
       "Gufo",
       "NInfer-all",
       "chonkengine",
-      "Maya"
+      "Maya",
+      "Basalt",
+      "nemochonk-volta",
+      "Strata",
+      "nemochonk-metal",
+      "Pyroclast"
     ],
     "techniques": [
       "MTP",
@@ -861,6 +868,241 @@
       "memory": "GPU 全驻留 ~52.4GiB；RAM 模式 GPU 6.25GiB + pinned 44.6GiB",
       "source": "WaveCut NemoChonk MXFP4 NInfer-all HF 卡一手实测",
       "sourceUrl": "https://huggingface.co/WaveCut/NemoChonk-Nano-95B-A7B-Preview-MXFP4-NInfer-all",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "30",
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Workstation 96GB（SM120）",
+      "hwTier": "96GB",
+      "platform": "NVIDIA",
+      "quantText": "原生 MXFP4/MXFP8 权重 + FP8 DSA KV",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "vLLM"
+      ],
+      "engineText": "vLLM（vllm-nemochonk fork + Wave J SM120 补丁 + DeepGEMM h=8）",
+      "techniques": [
+        "自适应MTP",
+        "KV量化"
+      ],
+      "context": "589,824（512K + 64K headroom；10.09×512K KV）",
+      "decode": "c=1 low 343.7 / high 298.6 / max 324.7 tok/s",
+      "prefill": "14,493 @16K / 19,371 @47K / 21,701 @96K / 19,021 @179K / 15,839 @424K；14,432 @544K",
+      "quality": "Wave J 96-seq 动态 MTP 2→1；c=1 为有效吞吐；gpu_memory_utilization=0.99",
+      "memory": "96GB（KV 池 5,288,971 tokens）",
+      "source": "SSHdotCodes GitHub 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/SSHdotCodes/mistral-5-nano-sm120",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "31",
+      "hardware": "NVIDIA RTX 5090 Laptop 24GB @175W + 96GB DDR5（Olares One）",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "原生 MXFP4 无损 + INT8 KV + mx_vhead",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt v0.10.0+ 定制（v3 + mx_vhead + 9 PR）",
+      "techniques": [
+        "MTP",
+        "KV量化"
+      ],
+      "context": "1M（Elastic 1M）",
+      "decode": "chat 170.2 / structured 263.9 / prose 159.9 tok/s（同二进制 A/B）",
+      "prefill": "6,799 @16K / 7,041 @64K",
+      "quality": "100% lossless 原生 MXFP4；structured MTP 接受率 86.2%；v3 较 v2 +5–7%",
+      "memory": "24GB VRAM",
+      "source": "batschu GitHub 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/batschu/Mistral-5-Nano-95B-A7B-RTX5090M-Basalt",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "32",
+      "hardware": "2× NVIDIA Tesla V100 32GB（PG500-216，sm_70，TP=2）",
+      "hwTier": "48GB+",
+      "platform": "NVIDIA",
+      "quantText": "原生 MXFP4 权重 + depth-3 MTP",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "nemochonk-volta"
+      ],
+      "engineText": "nemochonk-volta（Volta sm_70 专用引擎，TP=2）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "最多 352K 实测；1M 需第 3 张 V100 放 KV/indexer",
+      "decode": "greedy MTP：~124 @512 / 89 @4K / 89 @16K；8K 118.7；server T=1.0 88.7–95.2",
+      "prefill": "2,502 @pp512 / 2,988 @pp4096 / 2,498 @pp16384",
+      "quality": "greedy parity 通过；截断不匹配；depth-3 MTP 验证结果一致",
+      "memory": "29.2 GiB/卡 @128K；30.7 GiB @256K",
+      "source": "theMadCatter GitHub 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/theMadCatter/NemoChonk-Volta",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "33",
+      "hardware": "AMD Radeon RX 9070 XT 16GB（gfx1201）+ Ryzen 7 9800X3D DDR5",
+      "hwTier": "16GB",
+      "platform": "AMD",
+      "quantText": "IQ3_XXS 专家（GPU 常驻缓存）+ MTP",
+      "quantFamily": "IQ3_XXS",
+      "bits": "3-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "strata-nano（Strata HIP 定制分支，Batched ds4_iq dp4a）",
+      "techniques": [
+        "MTP",
+        "专家缓存"
+      ],
+      "context": "262K",
+      "decode": "44.2 coding / 50.3 warm @9.7k（llama.cpp HIP 基线 37.3）",
+      "prefill": "2,377.3 @9.7k / 1,938.6 @11.8k live HTTP",
+      "quality": "较 llama.cpp HIP 预填 ~2.8×，decode +18–35%；C++ HIP 分支实测",
+      "memory": "16GB VRAM",
+      "source": "jordan01236/strata-nano 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/jordan01236/strata-nano",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "34",
+      "hardware": "IBM Power AC922（2× POWER9 + 6× Tesla V100-SXM2 16GB，TP=6）",
+      "hwTier": "48GB+",
+      "platform": "NVIDIA",
+      "quantText": "Unsloth UD-Q4_K_XL（MXFP4 专家 + Q8_0 dense）+ Q8_0 MTP",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Maya"
+      ],
+      "engineText": "Project Maya v1.2.32（maya-nemochonk，TP=6）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "262,144",
+      "decode": "无 spec 115.1；MTP auto 120.8–126.9 tok/s（one-shot 256/512）；HTTP prose 151.5",
+      "prefill": "—",
+      "quality": "UD-Q4_K_XL 官方 KLD 0.0016 / top-1 98.28%；1M context 支持",
+      "memory": "53.4GB UD 权重 + 3.53GB MTP + 3.34GB mmproj",
+      "source": "penink-WH/ac922-mistral5-nano-maya 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/penink-WH/ac922-mistral5-nano-maya",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "35",
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7（600W）",
+      "hwTier": "96GB",
+      "platform": "NVIDIA",
+      "quantText": "Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + MXFP8/6.0/4.0 bpw head）",
+      "quantFamily": "EXL3",
+      "bits": "混合",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt（aktor-lab 分支，校准 EXL3 trunk/head overlay，MTP-3）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "8K；89K needle / 128K",
+      "decode": "4.0 trunk+MXFP8 head：MTP-3 c=1 287.3 / plain 219.5 / c=4 597.7；4.0+4.0 head：304.9 / 231.5 / 597.7",
+      "prefill": "20,170 pp/s（0.41 s 首 token）",
+      "quality": "⚠ 自定义 EXL3 overlay（非官方权重）；top-1 98.05%（MXFP8 head）/95.70%（4.0 head）；89K needle PASS；pass rate 36.6–39.8/s",
+      "memory": "100% 驻留 96GB",
+      "source": "aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/aktor-lab/NemoChonk-95B-Basalt",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh"
+    },
+    {
+      "id": "36",
+      "hardware": "NVIDIA DGX Spark GB10 128GB（sm_121a，100% UMA）",
+      "hwTier": "统一内存",
+      "platform": "NVIDIA",
+      "quantText": "Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + 6.0 bpw head 推荐）",
+      "quantFamily": "EXL3",
+      "bits": "混合",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt（aktor-lab 分支，校准 EXL3 overlay，MTP-3）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "8K；89K needle / 128K",
+      "decode": "MTP-3 c=1 81.6（4.0+4.0 最强 81.9）/ plain 56.4 / c=4 149.6",
+      "prefill": "4,325 pp/s（1.89 s 首 token）",
+      "quality": "⚠ 自定义 EXL3 overlay；top-1 98.05%（6.0 head）；89K needle PASS；pass rate 38.0/s",
+      "memory": "~61.9GB pack + 2.3GB overlay",
+      "source": "aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/aktor-lab/NemoChonk-95B-Basalt",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh"
+    },
+    {
+      "id": "37",
+      "hardware": "Apple M5 Ultra 512GB（≥96GB 可用统一内存）",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "原生 BF16 + MXFP4（官方 checkpoint 自带 MTP，零 Xcode Metal 4.1）",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "nemochonk-metal"
+      ],
+      "engineText": "nemochonk-http（Move 37 R8，Metal 4.1 NAX，64 elastic slots）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "4K–16K prefill；1M 支持注释",
+      "decode": "均值 149.41（c1 T=0.6 HTTP；中位 136.93 / 峰值 188.07）；c1 T=0.0 Q4 136.9；reasoning low/high/max 153.54",
+      "prefill": "7,195.2 @4K / 7,180.8 @8K / 7,254.8 @16K HTTP",
+      "quality": "greedy parity 16/16、8/8 MTP、256/256 tree、c1 6/6、c4 4/4 全通过；100% bit-exact",
+      "memory": "~56.5–57.9 GiB RSS（0 swap）",
+      "source": "dleonard00/nemochonk-metal 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/dleonard00/nemochonk-metal",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "38",
+      "hardware": "AMD Radeon RX 7900 XTX 24GB + AVX-512 CPU + 96GB RAM（Windows 11）",
+      "hwTier": "24GB",
+      "platform": "AMD",
+      "quantText": "MXFP4 experts + Q8_0 其余",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "Pyroclast"
+      ],
+      "engineText": "Pyroclast（Rust 从零实现，无外部 crate）",
+      "techniques": [],
+      "context": "4K–16K",
+      "decode": "45 tok 153.8 / 4,097 tok 146.0 / 16,361 tok 133.8 tok/s",
+      "prefill": "231 @45 / 3,442 @4,097 / 3,734 @16,361 tok/s",
+      "quality": "同机对比 Avalon-TP（llama.cpp 系）：解码约 1.5×、预填 2.1–3.4×",
+      "memory": "24GB VRAM + 96GB RAM 分片",
+      "source": "AlienTekOrigin/Pyroclast 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/AlienTekOrigin/Pyroclast",
       "sourceKind": "community",
       "derivative": false,
       "lang": "zh"
