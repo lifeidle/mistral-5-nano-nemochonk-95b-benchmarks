@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 990" width="100%" role="img" aria-label="Decode speed by device and engine">
 <rect width="1120" height="990" fill="#ffffff"/>
-<text x="24" y="34" font-size="19" font-weight="700" fill="#1f2328">代表设备解码速度：硬件 × 引擎（Qwen4-35B-A3B，越长越快）</text>
+<text x="24" y="34" font-size="19" font-weight="700" fill="#1f2328">代表设备解码速度：硬件 × 引擎（Mistral 5 Nano，越长越快）</text>
 <text x="24" y="58" font-size="12" fill="#656d76">同一张卡换引擎可差约 2 倍；各来源提示词 / KV 精度 / 批处理不同，仅看量级，严格对比见 BENCHMARKS</text>
 <rect x="24" y="82" width="14" height="11" rx="2" fill="#0969da"/>
 <text x="44" y="92" font-size="11.5" fill="#1f2328">llama.cpp / Gufo</text>
@@ -120,5 +120,5 @@
 <rect x="411" y="881.6" width="26.0" height="16.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
 <text x="445.0" y="892.8" font-size="12" font-weight="700" fill="#0969da">28</text>
 <text x="24" y="948" font-size="11" fill="#656d76">注：seppia 598/854 为 HumanEval 短提示峰值（非对话速度），未纳入；PRO 495（192GB）无 Qwen4 公开单流数字，未列入。RTX 4060 Ti Ada 数据来自 issue #2。数据截至 2026-12-07。</text>
-<text x="1096" y="976" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<text x="1096" y="976" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
