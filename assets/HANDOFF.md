@@ -2,7 +2,7 @@
 
 [English](HANDOFF.en.md) · 简体中文 · [项目总结](PROJECT_SUMMARY.md)
 
-这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-19。
+这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-20。
 
 ## 1. 目标与边界
 
@@ -25,16 +25,16 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.md` | 首页。hero / 全景 / 硬件速查地图；10 节结构：TL;DR、三层分类、8 张 author 图、24GB 选档、Magnitude 保真度、MTP/专家缓存、按硬件找方案、其他格式 / 量化来源、启动示例、FAQ、changelog、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 一手实测（chonk.cpp 六卡 + sh0wie Apple + Magnitude 三档）、§1 矩阵 20 行（末列「三层标签」）、§2 量化质量基线（含 Unsloth 六档 + Qwen4/AtomicChat 对比）、§3 按引擎、§4 贡献模板、§5 来源 |
+| `README.md` / `README.zh.md` | 首页：三图速览（统一首图 / 硬件地图 / 全量速度图）、档位路线表、43 条单表明细、TL;DR、8 张 author 图、10 节正文、来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 一手实测（chonk.cpp 六卡 + sh0wie Apple + Magnitude 三档）、§1 矩阵 43 行（末列「三层标签」）、§2 量化质量基线（含 Unsloth 六档 + Qwen4/AtomicChat 对比）、§3 按引擎、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）；数据内嵌自 `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：20 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：43 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），BENCHMARKS 双语顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）：跨模型 AA 同协议分 + Magnitude 保真度 |
 | `assets/decision/data.json` | 决策器**唯一数据源**：4 模型 AA 同协议表 + 5 面板（Nano Magnitude/Unsloth/AtomicChat + Qwen4 UD 21 档 + Flash 基准）；`meta.providerColors` 是机构配色唯一映射 |
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角图例 + 仓库地址 |
-| `assets/decision/hardware-map*.{svg,png}` | **首页现行硬件速查图**（中英 × 明暗，共 8 文件）；生成器 `gen_hardware_map.py`，读 `matrix3d/data.json` |
-| `assets/decision/speed-by-hardware*.{svg,png}` | 旧速度排行榜（归档，首页不引用） |
+| `assets/decision/hardware-map*.{svg,png}` | **首页第 2 张图**：6 列 × 6 行网格放大版（1240×1084/1100，无右侧路线栏、无底部同卡对决条；中英 × 明暗共 8 文件）；生成器 `gen_hardware_map.py`，读 `matrix3d/data.json` |
+| `assets/decision/speed-by-hardware*.{svg,png}` | **首页第 3 张图**：全量 40 条单流「设备 × 量化 × 引擎」按档位分组条形图（1220×1384，按量化族着色；中英 × 明暗）；生成器 `gen_speed_chart.py`，读 `matrix3d/data.json` |
 | `assets/decision/cross-model-quality*.svg` | 跨模型质量对比（AA v5.0.2 同协议，5 项几何平均），README 区块引用 |
 | `assets/hardware-guide.html` | 离线交互硬件速查页：内嵌 13 条，档位 / 引擎族 / 量化族 / 口径筛选 |
 | `assets/author/` | 8 张 author 图（明暗 SVG）：concurrency / decode-by-scenario / engine-decision / mtp-on-off / prefill-by-length / public-benchmark-comparison / quant-accuracy-vram / vram-budget；生成器 `gen_author_charts.py` |
@@ -68,7 +68,9 @@
 ```bash
 python .workbuddy/tools/gen_matrix3d_overview.py    # data.json → overview{,-dark}.svg
 python .workbuddy/tools/gen_matrix3d_html.py        # data.json → matrix3d.html
-python .workbuddy/tools/gen_hardware_map.py         # data.json → hardware-map{,-dark}.svg（中英 × 明暗）
+python .workbuddy/tools/gen_hardware_map.py         # data.json → hardware-map{,-dark}.svg（6×6 网格放大，中英 × 明暗）
+python .workbuddy/tools/gen_speed_chart.py         # data.json → speed-by-hardware{,-dark}.svg（40 条单流，中英 × 明暗）
+python .workbuddy/tools/gen_readme_detail.py       # data.json → README 单表明细（<sub> 小字 + 零宽断点）
 python .workbuddy/tools/gen_hardware_guide_html.py  # data.json → hardware-guide.html
 python .workbuddy/tools/gen_decision_html.py        # decision/data.json → decision.html
 python .workbuddy/tools/gen_panorama_svg.py         # decision/data.json → panorama{,-dark}.svg
@@ -81,6 +83,8 @@ python .workbuddy/tools/svg_to_png.py               # SVG → 2 倍 PNG（Edge h
 - 新引擎要补三处：`gen_hardware_map.py` 的 `FAMILIES` / `family_of()`、以及 `gen_hardware_guide_html.py` 的 JS 引擎列表。
 - `svg_to_png.py` 用 Edge：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，`--force-device-scale-factor=2`。
 - 全景图 / 跨模型对比图只判方向，不引用绝对分；跨口径拼接需标注。
+- 速度图 PNG 体积大，渲染后转 256 色索引 PNG（约 220–230KB）；硬件地图/统一首图同样可压到 80–150KB。
+- README 明细表必须保持单表 + `<sub>` + 零宽断点（`gen_readme_detail.py` 自动生成），否则 7 列会在 GitHub 出现横向滚动条。
 
 ## 7. GitHub 操作方式
 
@@ -105,7 +109,7 @@ python .workbuddy/tools/svg_to_png.py               # SVG → 2 倍 PNG（Edge h
 ## 10. 别做的事
 
 - 不要再次改仓库名；不要把内容移出 `assets/` 回到根目录；不要把 `.workbuddy/` 上传。
-- 不要把 README 速查表和 BENCHMARKS 矩阵混成一张大表；首页只放速查，完整数据在 BENCHMARKS。
+- README 保留档位速查表 + 43 条单表精简明细（`<sub>` 小字）；完整上下文 / Prefill / 显存配置在 BENCHMARKS，不要把单表改回按档位拆成多张表。
 - 不要把 sh0wie GGUF 重打包当官方原版权重；标 ⚠️ 衍生单列。
 - 不要为凑数编造没有公开链接的速度数字；不要把峰值（短提示 + 投机）当常规 decode。
 - 不要在暗色主题下留白底图片；首页顶部图必须用 PNG 不用 SVG。
