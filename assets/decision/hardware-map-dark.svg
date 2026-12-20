@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1150" width="100%" role="img" aria-label="Hardware quick reference map">
 <rect width="1200" height="1150" fill="#0d1117"/>
-<text x="24" y="36" font-size="21" font-weight="700" fill="#e6edf3">硬件速查地图：显存档位 × 引擎 × 实测速度（Qwen4-35B-A3B）</text>
+<text x="24" y="36" font-size="21" font-weight="700" fill="#e6edf3">硬件速查地图：显存档位 × 引擎 × 实测速度（Mistral 5 Nano）</text>
 <text x="24" y="60" font-size="11.5" fill="#8b949e">每格 = 该档位 × 引擎族的实测条数 / 代表解码速度区间（tok/s）；颜色按引擎族，⚠ 为特殊口径，跨格不可直接相减</text>
 <text x="24" y="82" font-size="11" fill="#8b949e">29 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-19）</text>
 <rect x="24" y="99" width="12" height="10" rx="2" fill="#58a6ff"/>
@@ -224,5 +224,5 @@
 <text x="1176" y="1056" font-size="11" font-weight="700" fill="#58a6ff" text-anchor="end">+92% · MoE缓存+KV+MTP</text>
 <text x="24" y="1099" font-size="10.5" fill="#8b949e">注：格子区间只统计常规口径；seppia 854/598 为 HumanEval 短提示峰值、Magnitude 为开发者自测 SSD 流式 + 64K 投机解码，均标 ⚠、不计入区间也不参与横比。</text>
 <text x="24" y="1118" font-size="10.5" fill="#8b949e">长 prefill / RAG 场景 llama.cpp 反而更快（5090 上 prefill 1.8× 于 Strata）；PRO 495（192GB）AMD Day-0 实测 62.6 @16K（HIP EP INT4）。数据截至 2026-12-19。</text>
-<text x="1176" y="1134" font-size="10.5" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<text x="1176" y="1134" font-size="10.5" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
