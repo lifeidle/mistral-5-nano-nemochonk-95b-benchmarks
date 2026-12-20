@@ -6,7 +6,7 @@
 
 ### 本地量化选型统一基线（三仓共用）
 
-> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=**量化后推测跑分**（满血跑分 × 该档保真度）。这才回答"量化后大概能跑到原来多少分"，能直接看出各模型量化后的性能差异；实心圆是量化档、空心圈是满血基准，24GB 竖线是消费级单卡上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
+> 横轴 GGUF 体积（对数），纵轴**量化后推测跑分**＝满血分 × 逐档保真度；实心圆是量化档、空心圈是满血基准，竖线=24GB 单卡上限。**先看这张定模型**：谁能装进卡、量化后还剩多少分，一眼看清。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -14,9 +14,9 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
 </picture>
 
-> 算法（三仓统一）：满血跑分取 AA v5.0.2 六项共同分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond），逐项以全体最强=100 归一化后几何平均——几何平均惩罚短板，比单一综合分更全面；逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16）；推测分=前者×后者/100。Qwen3.8-27B 因 TB-Science=0.5 被拉低（index 23.4）、且无逐档表，仅示满血基准点。数据每项有出处、可复算；est 是方向性估算非实测。六款模型体积与来源见 [data.json](assets/unified/local-quant/data.json)。
+> 算法一句话：满血分取 AA v5.0.2 六项共同分项归一化几何平均（最强=100），保真度取 Unsloth 官方逐档 Top-1（vs 各自 lossless/BF16），推测分＝两者相乘÷100。est 是方向性估算、非实测；口径与来源见 [data.json](assets/unified/local-quant/data.json)。
 
-> **为什么选 Mistral 5 Nano？** 首图把六款模型放在统一尺子上（6 项 AA 分项几何平均 × 逐档保真度）：**Nano 满血位置 78.2**，在 26–58GB 区间的量化曲线一路爬到满血；Muse 满血 78.8 但最低档约 10.7GB，DeepSeek 满血 97.5 但要 233GB 起。Nano 的定位是**大显存/统一内存机器上的高性价比选择**——官方 AA 智能指数 **35.7** 高于 Flash-Next（28.2）和 Qwen4-35B（24.7）；95B 总参 / 6.7B 激活，单卡可跑，1M 原生上下文。下面的硬件地图与引擎矩阵展开 Nano 自身实测。估算是方向性参考，不是实测绝对分。想看 Nano 按量化机构细分的两条曲线（Magnitude + Unsloth UD）与完整数据 → [decision.html](assets/decision.html)。
+> **为什么选 Mistral 5 Nano？** 满血 78.2，26–58GB 区间量化曲线一路爬到满血；AA 指数 35.7 高于 Flash-Next / Qwen4，是大显存/统一内存机器上的高性价比选择。机构细分曲线（Magnitude + Unsloth UD）→ [decision.html](assets/decision.html)。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
@@ -345,3 +345,4 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 - 2026-12-19：修正 AtomicChat 口径错误——短提示通过率当保真度会把 28.95GB IQ2_XXS 顶到 92.7 分（等同无损），已撤掉图中质量点；补入 Flash-Next Unsloth UD 10 档保真度曲线（72–188GB）；移除首页 hero 图。
 - 2026-12-19：**数据核查**——删除无一手来源的 NInfer-All 3090 69.7（聚合站转述）、删除 chonk.cpp 六卡表无来源的「8 用户」数字（GitHub README 六卡表只有 4 列）、删除全景图编造的 Flash-Next「66GB 基准点」；记录 19 来源改 sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
 - 2026-12-20：首页精简——撤下与首图口径重叠的「选型全景」静态图（Nano 专属 Magnitude + Unsloth UD 曲线，图像文件保留），首图「量化后能跑多少分」成为唯一跨模型对比图；原图旁的「为什么选 Nano」论证并入首图下方，`decision.html` 改为文字入口。与姐妹仓精简对齐。
+- 2026-12-20：首页首图说明精简——通用模板说明/超长算法段/冗长「为什么选」三段压为「读图指南 + 算法一句话 + 一句为什么选」，保留结论与 decision.html 入口，风格对齐 muse 仓。
