@@ -11,9 +11,9 @@ English · [简体中文](README.zh.md)
 > X = GGUF size (log), Y = **estimated score after quantization** = full score x tier fidelity. Filled = quant tier, hollow = full-precision baseline, dashed = 24GB single-GPU ceiling. **Start here**: see what fits your card and how much score survives quantization.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
-  <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: GGUF size x full score x fidelity">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark-en.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light-en.png">
+  <img src="assets/unified/local-quant/unified-quant-light-en.png" alt="Estimated score after quantization: GGUF size x full score x fidelity">
 </picture>
 
 > One-line method: full score = geometric mean of 6 AA v5.0.2 sub-scores normalized per-item (best=100); fidelity = Unsloth official per-tier Top-1 (vs each lossless/BF16); estimate = product / 100. Directional, not measured. Sources in [data.json](assets/unified/local-quant/data.json). Offline per-tier duel: [decision.html](assets/decision.html).
@@ -45,9 +45,9 @@ English · [简体中文](README.zh.md)
 ### Hardware speed lookup
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/decision/hardware-map.png">
-  <img src="assets/decision/hardware-map.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/decision/hardware-map-en.png">
+  <img src="assets/decision/hardware-map-en.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
 </picture>
 
 > The map lays all **29 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 29 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
@@ -91,7 +91,7 @@ English · [简体中文](README.zh.md)
 - **Apple single-stream -> oMLX safetensors**: M4 Max 128GB Q8-trunk 68.27 tok/s (peak 77.14), ~19% faster than llama.cpp GGUF.
 - **MTP depth 3 is the Apple sweet spot**: mtp0 41.09 -> mtp3 57.49 tok/s (+40%); use adaptive-mtp.patch for concurrency, 8-lane 100.35.
 - **96GB full-resident is the speed ceiling**: RTX PRO 6000 Max-Q chonk.cpp 266.3 tok/s single, LCB v6 89.1%.
-- **Official AA index 35.7 leads**: above Inkling 2 Small / Flash-Next / Qwen4-35B ([cross-model chart](assets/decision/cross-model-quality.svg)).
+- **Official AA index 35.7 leads**: above Inkling 2 Small / Flash-Next / Qwen4-35B ([cross-model chart](assets/decision/cross-model-quality-en.svg)).
 - **Multi-provider quant fidelity**: Magnitude 3 tiers (vs native MXFP4) + **Unsloth UD 6 tiers** (vs lossless, UD-Q4_K_XL 98.28% Top-1 / KLD 0.0016) — two curves / 9 quant points on the panorama.
 - **Unsloth Desktop RTX 5090 172 tok/s**: UD-Q4_K_XL 53.38GB, native MXFP4 experts kept.
 - **Strix Halo 128GB full-resident**: ox-ox MXFP4 20.18 tok/s (MTP2 22.15), IQ2_XXS 37.03; flat 0–8K context, 6/6 enterprise tests passed ([Pondhouse Data](https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark)).
@@ -317,7 +317,7 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 > Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream.
 
 - 2026-12-19: corrected AtomicChat methodology — mapping short-prompt pass rate to fidelity wrongly put the 28.95GB IQ2_XXS at 92.7 (equal to lossless); retracted its chart points; added Flash-Next Unsloth UD 10-tier fidelity curve (72–188GB); removed homepage hero image.
-- 2026-12-19：**数据核查**——删除无一手来源的 NInfer-All 3090 69.7（聚合站转述）、删除 chonk.cpp 六卡表无来源的「8 用户」数字（GitHub README 六卡表只有 4 列）、删除全景图编造的 Flash-Next「66GB 基准点」；记录 19 来源改 sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
+- 2026-12-19: **data audit** - removed the unsourced NInfer-All 3090 69.7 (aggregator relay), removed the unsourced "8 users" figure from the chonk.cpp six-card table (the GitHub README six-card table has only 4 columns), removed the fabricated Flash-Next "66GB baseline point" from the panorama; logged 19 sources and switched to sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
 - 2026-12-20: Streamlined homepage - removed the selection panorama image (Nano-specific Magnitude + Unsloth UD curves, file kept) that overlapped with the unified first chart; the "estimated score after quantization" chart is now the sole cross-model comparison. The "Why Nano" rationale moved under the first chart, with `decision.html` kept as a text link.
 - 2026-12-20: Streamlined first-chart prose - compressed the generic template blurb, long method paragraph, and verbose "why pick" into a read-guide + one-line method + one-line rationale; rationale and decision.html entry kept, aligned with the muse repo.
 - 2026-12-20: Added interactive first chart `assets/unified/local-quant/interactive.html` (one shared engine, per-repo embedded data) - view 1 six-model comparison, click this repo's model to reach view 2 per-tier per-provider fidelity with provider/bit/size/fidelity filters and a sortable pick table; cross-provider compares relative-to-full retention only. Homepage first-chart prose trimmed again; static image kept as offline fallback.
