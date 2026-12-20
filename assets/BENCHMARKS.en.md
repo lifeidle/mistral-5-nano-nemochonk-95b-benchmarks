@@ -1,6 +1,6 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) Benchmark Matrix: Quantization x Hardware x Engine
 
-[简体中文](BENCHMARKS.md) · English · Back to [README](../README.en.md)
+[简体中文](BENCHMARKS.md) · English · Back to [README](../README.md)
 
 > Methodology: all numbers come from public GitHub / Hugging Face repos, official model cards or community first-hand runs, recorded verbatim — **no cross-source mixing**. Higher tok/s is better; quality columns keep the original accuracy / KLD / Top-1 / agreement ruler.
 > Prompt length, KV precision, thinking effort and batch size differ across sources — check the conditions column.
