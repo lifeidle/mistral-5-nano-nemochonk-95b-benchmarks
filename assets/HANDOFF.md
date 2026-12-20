@@ -18,14 +18,14 @@
 - 名称：`lifeidle/mistral-5-nano-nemochonk-95b-benchmarks`（**全小写**，不要再改名）；默认分支 `main`；公开仓库。
 - 改名历史：`qwen4-35b-a3b-5090-laptop-24gb`（作者自测仓）→ `nemochonk-nano-95b-benchmarks` → 现名。repo id 1483090993 不变。
 - ⚠️ 原 5090-laptop 仓的 Qwen4 自测内容已全量并入 `lifeidle/qwen4-35b-a3b-benchmarks/assets/community/author-5090-laptop/`，**不要**在本仓找 Qwen4 数据。
-- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下。`.workbuddy/` 是本地目录，**不上传**。
+- **根目录极简：只有 `README.md` 和 `README.md`**，其余全部在单一 `assets/` 下。`.workbuddy/` 是本地目录，**不上传**。
 - 本地工作区：`C:\Users\chenhua\Desktop\lifeidle\mistral5-nano-bench-work`。
 
 ## 3. 文件职责
 
 | 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.en.md` | 首页。hero / 全景 / 硬件速查地图；10 节结构：TL;DR、三层分类、8 张 author 图、24GB 选档、Magnitude 保真度、MTP/专家缓存、按硬件找方案、其他格式 / 量化来源、启动示例、FAQ、changelog、来源 |
+| `README.md` / `README.md` | 首页。hero / 全景 / 硬件速查地图；10 节结构：TL;DR、三层分类、8 张 author 图、24GB 选档、Magnitude 保真度、MTP/专家缓存、按硬件找方案、其他格式 / 量化来源、启动示例、FAQ、changelog、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 一手实测（chonk.cpp 六卡 + sh0wie Apple + Magnitude 三档）、§1 矩阵 20 行（末列「三层标签」）、§2 量化质量基线（含 Unsloth 六档 + Qwen4/AtomicChat 对比）、§3 按引擎、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）；数据内嵌自 `matrix3d/data.json` |
 | `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：20 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
