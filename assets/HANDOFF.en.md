@@ -18,13 +18,13 @@ This doc is for the next AI: goals, state, file roles, operations, known pitfall
 - Name: `lifeidle/mistral-5-nano-nemochonk-95b-benchmarks` (lowercase, do NOT rename); default branch `main`; public.
 - Rename history: `qwen4-35b-a3b-5090-laptop-24gb` (author self-test repo) -> `nemochonk-nano-95b-benchmarks` -> current. repo id 1483090993 unchanged.
 - ⚠️ Original 5090-laptop Qwen4 self-test content was fully merged into `lifeidle/qwen4-35b-a3b-benchmarks/assets/community/author-5090-laptop/` — do NOT look for Qwen4 data here.
-- **Root minimal: only `README.md` and `README.en.md`**, everything else under a single `assets/`. `.workbuddy/` is local, **never upload**.
+- **Root minimal: only `README.md` and `README.md`**, everything else under a single `assets/`. `.workbuddy/` is local, **never upload**.
 
 ## 3. File roles
 
 | Path | Role |
 | --- | --- |
-| `README.md` / `README.en.md` | Homepage: hero / panorama / hardware map; 10-section structure |
+| `README.md` / `README.md` | Homepage: hero / panorama / hardware map; 10-section structure |
 | `assets/BENCHMARKS.md` / `.en.md` | Main data: §0 first-hand, §1 13-run matrix, §2 quality baseline, §3 by engine, §4 template, §5 sources |
 | `assets/matrix3d.html` + `matrix3d/data.json` | Three-layer interactive filter + its single source of truth (20 runs) |
 | `assets/matrix3d/overview*.{svg,png}` | Static taxonomy overview (light/dark) |
