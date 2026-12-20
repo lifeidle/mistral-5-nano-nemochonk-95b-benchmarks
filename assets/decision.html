@@ -97,20 +97,20 @@ ol.why li::marker{color:var(--ok-text);font-weight:800}
 <body>
 <div class="wrap">
   <h1>选型对决器</h1>
-  <p class="sub">把"24GB 选 Qwen4 Q4 还是 27B Q5"变成可拍板的一句话 · 数据核对 2026-12-06</p>
+  <p class="sub">Pick the right Nano quant tier for large-VRAM / unified-memory machines · data checked 2026-12-19</p>
 
   <div class="note"><b>三层逻辑：</b>① 用 Qwen 官方<b>同一套 12 项基准</b>定模型强弱（唯一同时量过四款模型的尺子）→ ② 用各家量化<b>保真度实测</b>定档位损失（同模型内可比）→ ③ <b>估算可比分 = 同侪位置 × 保真度</b>，看原模型差距能否被量化损失翻盘。</div>
   <div class="warn"><b>⚠️ 诚实边界：</b>原权重分与量化保真度来自<b>不同评测集</b>（官方 agentic/通用基准 vs 各家自测保持率），相乘是两层拼接的<b>方向性估算</b>，不是实测绝对分，只用来判断"谁明显更好 / 是否接近"。每项以四模型中最高分=100 归一化，是相对这四款的位置，不是理论满分。Elo 项已排除。</div>
 
   <div class="card why">
-    <p class="ctitle">① 先看结论：为什么推荐 Qwen4-35B-A3B，而不是另外三款模型的量化</p>
-    <p class="csub">同样的钱（24GB 单卡显存），先按"同侪位置"选模型，再按"保真度"挑档位。三层理由，全部可在本页复核：</p>
+    <p class="ctitle">1. Conclusion: which Nano quant tier to pick</p>
+    <p class="csub">Peer position sets model strength, tier fidelity sets the loss. Three checks, all verifiable on this page:</p>
     <ol class="why">
-      <li><b>模型底子差一个档次。</b>同一套 Qwen 官方 <b>12 项基准</b>（唯一同时量过四款模型的尺子）下，Qwen4-35B-A3B 同侪位置 <b id="whyQ4">93.3</b>，Qwen3.8-27B 只有 <b id="why27">71.1</b>、Inkling2 Mini <b id="whyInk">70.3</b>。<b>差约 22 分</b>——这是原模型之间的差距，跟量化无关。</li>
-      <li><b>量化损失远小于模型差距，翻不了盘。</b>Qwen4 的量化档保真度普遍 99% 上下，Q4 档（UD-IQ4_XS，20.5GB）保真度 <b id="whyFid">99.9%</b>，估算可比分仍达 <b id="whyEst">93.2</b>；而 27B 有实测数据的最高档（GSQ IQ3_S）估算仅 <b id="why27Est">70.4</b>。<b>就算 27B 无损量化，也只有 71.1 分</b>，仍低于 Qwen4 Q4——量化档再怎么换也补不回这 22 分的底子差。</li>
-      <li id="whyLi3"><b>Qwen4 内部，Q4 就是甜点。</b>IQ4_XS 用 20.5GB 拿到 93.2 分；再往上到 Q5_K_S（25.9GB）保真度 100%、估算 93.3 分，<b>多花 5.4GB 只多 0.1 分</b>；往下 IQ2_S（14.0GB）掉到 92.7 分，省 6.5GB 但已开始掉质量。<b>24GB 预算下 Q4 是质量/体积的最佳平衡点</b>——不是因为它保真度最高，而是因为再高的档位边际收益几乎为零。</li>
+      <li><b>Strong base model.</b>On Mistral official AA v5.0.2 six common sub-scores (geometric mean, best=100), Mistral 5 Nano peer position <b id="whyNano">78.2</b>, vs Inkling 2 Small <b id="whyInk">52.9</b>, Qwen3.8-Flash-Next <b id="whyFlash">53.0</b>, Qwen4-35B-A3B <b id="whyQ4">42.6</b> - about 25 points ahead.</li>
+      <li><b>Quant loss is smaller than the model gap.</b>Nano Magnitude MXFP4 tiers 91.1-100% fidelity, Unsloth UD six tiers 81.8-100%; even the smallest tier stays above the peers' full-precision baseline - quantization cannot close a 25-point gap.</li>
+      <li><b>Sweet spot inside Nano: UD-Q4_K_XL.</b>53.38GB for 98.28% Top-1 (vs UD-Q8_K_XL lossless); UD-Q3_K_XL 49.9GB still 96.3%. The two curves use different references, so compare shapes only, not absolute values.</li>
     </ol>
-    <div class="whyclose">一句话：<b>24GB 单卡选 Qwen4-35B-A3B 的 UD-IQ4_XS（约 20.5GB）</b>。想更省显存可退到 IQ4_NL / Q4_K_S；只有当你有 26GB+ 且追求那 0.1 分时才值得上 Q5。注意这是跨评测集的方向性估算，用于判断"明显更好 / 是否接近"，不是精确实测分。</div>
+    <div class="whyclose">Bottom line: <b>on large-VRAM / unified-memory machines pick Nano UD-Q4_K_XL (~53GB) or Magnitude MXFP4 (58.5GB lossless reference)</b>; for smaller, UD-Q3_K_XL (49.9GB / 96.3%). Cross-evaluation-set estimates - directional, not measured.</div>
   </div>
 
   <div class="card">
@@ -196,7 +196,7 @@ const mByName = Object.fromEntries(models.map(m=>[m.name,m]));
 const keys = D.meta.testKeys;
 const byModelQ = q => quants.filter(x=>x.model===mByName[q]?.name);
 const est = q => +(mByName[q.model].index * q.fidelity/100).toFixed(1);
-let sel = {A:{m:'Qwen4-35B-A3B', q:'UD-IQ4_XS'}, B:{m:'Qwen3.8-27B', q:'GSQ IQ3_S'}};
+let sel = {A:{m:'Mistral 5 Nano', q:'UD-Q4_K_XL'}, B:{m:'Mistral 5 Nano', q:'UD-Q3_K_XL'}};
 
 function fillSelect(side){
   const el = $('sel'+side); el.innerHTML='';
@@ -432,23 +432,10 @@ function renderLegend(){
 // ---------- 结论卡数字（数据驱动，不写死） ----------
 function renderWhy(){
   const f=(id,v)=>{ const e=$(id); if(e) e.textContent=v; };
-  const q4 = quants.find(q=>q.model==='Qwen4-35B-A3B' && q.q==='UD-IQ4_XS');
-  const q5 = quants.find(q=>q.model==='Qwen4-35B-A3B' && q.q==='UD-Q5_K_S');
-  const iq2 = quants.find(q=>q.model==='Qwen4-35B-A3B' && q.q==='UD-IQ2_S');
-  // 结论卡用主机构(ISTA)面板的最高档，避免补充面板单项噪声(如 superalesha FP8 101%)干扰拍板
-  const b27 = quants.filter(q=>q.model==='Qwen3.8-27B' && q.panel==='q27-gsq').sort((a,b)=>est(b)-est(a))[0];
-  if(!q4||!q5||!iq2||!b27) return;
-  f('whyQ4', mByName['Qwen4-35B-A3B'].index.toFixed(1));
-  f('why27', mByName['Qwen3.8-27B'].index.toFixed(1));
-  f('whyInk', mByName['Inkling2 Mini'].index.toFixed(1));
-  f('whyFid', q4.fidelity.toFixed(1)+'%');
-  f('whyEst', est(q4).toFixed(1));
-  f('why27Est', est(b27).toFixed(1));
-  // 用真实档位回填正文里引用的体积/分数，数据变化时文案不失真
-  const li=$('whyLi3');
-  if(li){
-    li.innerHTML='<b>Qwen4 内部，Q4 就是甜点。</b>IQ4_XS 用 '+q4.gb.toFixed(1)+'GB 拿到 '+est(q4).toFixed(1)+' 分；再往上到 Q5_K_S（'+q5.gb.toFixed(1)+'GB）保真度 '+q5.fidelity.toFixed(0)+'%、估算 '+est(q5).toFixed(1)+' 分，<b>多花 '+(q5.gb-q4.gb).toFixed(1)+'GB 只多 '+(est(q5)-est(q4)).toFixed(1)+' 分</b>；往下 IQ2_S（'+iq2.gb.toFixed(1)+'GB）掉到 '+est(iq2).toFixed(1)+' 分，省 '+(q4.gb-iq2.gb).toFixed(1)+'GB 但已开始掉质量。<b>24GB 预算下 Q4 是质量/体积的最佳平衡点</b>——不是因为它保真度最高，而是因为再高的档位边际收益几乎为零。';
-  }
+  f('whyNano',(mByName['Mistral 5 Nano']||{}).index?.toFixed(1)||'78.2');
+  f('whyInk',(mByName['Inkling 2 Small']||{}).index?.toFixed(1)||'52.9');
+  f('whyFlash',(mByName['Qwen3.8-Flash-Next']||{}).index?.toFixed(1)||'53.0');
+  f('whyQ4',(mByName['Qwen4-35B-A3B']||{}).index?.toFixed(1)||'42.6');
 }
 
 // ---------- 口径切换 ----------
@@ -459,10 +446,10 @@ function setMode(m){
   const note=$('modeNote'), ax=$('ctrlAxis');
   if(m==='top1'){
     ax.style.display='none';
-    note.innerHTML='<b>口径 B · Unsloth 同源：</b>'+(UV?.note||'')+' 共 '+((UV?.lines||[]).reduce((s,l)=>s+l.points.length,0))+' 个逐档点；27B 官方逐档表为图片，只有零散锚点，故无完整曲线。Top-1 是 token 级一致率，<b>不是能力保留率</b>，不能与口径 A 的分数相减，也不参与下方对决台。';
+    note.innerHTML='<b>口径 B · Unsloth 同源：</b>'+(UV?.note||'')+' 共 '+((UV?.lines||[]).reduce((s,l)=>s+l.points.length,0))+' 个逐档点；Nano 两条曲线参考不同原版权重，见页脚说明。Top-1 是 token 级一致率，<b>不是能力保留率</b>，不能与口径 A 的分数相减，也不参与下方对决台。';
   } else {
     ax.style.display='flex';
-    note.innerHTML='<b>口径 A · 任务分保持率：</b>估算可比分 = 官方同侪位置 × 该档保真度（任务分实测）。含 '+quants.length+' 档、'+D.panels.length+' 个机构面板；四个模型均有 Unsloth 的线（27B 为 ISTA 同协议复测的 UD 档）。线色=模型，点色=机构（GSQ-RCO 紫 / Unsloth 橙），点描边=模型色。用于拍板与对决台。';
+    note.innerHTML='<b>口径 A · 任务分保持率：</b>估算可比分 = 官方同侪位置 × 该档保真度（任务分实测）。含 '+quants.length+' 档、'+D.panels.length+' 个机构面板；Nano 有 Magnitude + Unsloth 两条线，对比模型为满血基准点。线色=模型，点色=机构（GSQ-RCO 紫 / Unsloth 橙），点描边=模型色。用于拍板与对决台。';
   }
   $('selHint').textContent = m==='top1' ? '悬停看 Top-1 / KLD / 任务准确率' : (quants.length+' 个量化档 · 点击散点可将该档设为候选 B');
   drawChart(); renderLegend();
