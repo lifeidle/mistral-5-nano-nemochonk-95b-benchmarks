@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 990" width="100%" role="img" aria-label="Decode speed by device and engine">
 <rect width="1120" height="990" fill="#ffffff"/>
-<text x="24" y="34" font-size="19" font-weight="700" fill="#1f2328">Decode speed by device × engine (Qwen4-35B-A3B, longer = faster)</text>
+<text x="24" y="34" font-size="19" font-weight="700" fill="#1f2328">Decode speed by device × engine (Mistral 5 Nano, longer = faster)</text>
 <text x="24" y="58" font-size="12" fill="#656d76">Same card, different engine can differ ~2×; prompts / KV precision / batches differ — magnitude only, see BENCHMARKS</text>
 <rect x="24" y="82" width="14" height="11" rx="2" fill="#0969da"/>
 <text x="44" y="92" font-size="11.5" fill="#1f2328">llama.cpp / Gufo</text>
@@ -120,5 +120,5 @@
 <rect x="411" y="881.6" width="26.0" height="16.4" rx="4" fill="#0969da" fill-opacity="0.9"/>
 <text x="445.0" y="892.8" font-size="12" font-weight="700" fill="#0969da">28</text>
 <text x="24" y="948" font-size="11" fill="#656d76">Note: seppia 598/854 are HumanEval short-prompt peaks (not chat speed), excluded; no public Qwen4 single-stream figure for PRO 495 (192GB). RTX 4060 Ti Ada numbers from issue #2. Data through 2026-12-07.</text>
-<text x="1096" y="976" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<text x="1096" y="976" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
