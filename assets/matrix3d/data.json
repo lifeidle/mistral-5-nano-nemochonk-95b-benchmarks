@@ -66,7 +66,11 @@
       "nemochonk-volta",
       "Strata",
       "nemochonk-metal",
-      "Pyroclast"
+      "Pyroclast",
+      "Crucible",
+      "TensorFold",
+      "Metal 4.1",
+      "Atlas"
     ],
     "techniques": [
       "MTP",
@@ -1103,6 +1107,136 @@
       "memory": "24GB VRAM + 96GB RAM 分片",
       "source": "AlienTekOrigin/Pyroclast 一手 README（2026-12-20）",
       "sourceUrl": "https://github.com/AlienTekOrigin/Pyroclast",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "39",
+      "hardware": "AMD Strix Halo gfx1151 128GB（Crucible v0.50.0）",
+      "hwTier": "统一内存",
+      "platform": "AMD",
+      "quantText": "MXFP4 + Q4/Q5/Q6 混合 4.41 bpw（含视觉）",
+      "quantFamily": "MXFP4",
+      "bits": "混合",
+      "engines": [
+        "Crucible"
+      ],
+      "engineText": "Crucible C++/HIP + Rust（MTP-5/3）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "1M",
+      "decode": "1 流 78.2（T=0）/ 76.5（Normal T）；copy --lookup 7 155.9；8 流聚合 194.3 / 187.2（非单流）",
+      "prefill": "2,515 @16K cold",
+      "quality": "learned pack MXFP4+Q4/Q5/Q6 4.41bpw；多流为聚合",
+      "memory": "96–128GB 统一内存",
+      "source": "jaedync/crucible-strix-halo 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/jaedync/crucible-strix-halo",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "40",
+      "hardware": "Apple M5 Max（TensorFold）",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "NemoChonk Nano MXFP4 + drafter",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "TensorFold"
+      ],
+      "engineText": "TensorFold（M5 Max）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "1M",
+      "decode": "29→67 tok/s（带 drafter 2.3×）；prose 72.9→73.6 / Python 采样中位 82.8→92.2 / tool call 102.0→75.6",
+      "prefill": "88→2,245 @ 读取提示（25×，58s）",
+      "quality": "四并发总 74.0→78.4；关复用采样 Python 82.8→92.2；短测",
+      "memory": "—",
+      "source": "ajensenwaud/nemochonk-nano-m5 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/ajensenwaud/nemochonk-nano-m5",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "41",
+      "hardware": "Apple M5 Ultra（Metal 4.1 NAX，MXFP4 + MTP-3 + Pixtral 视觉）",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "MXFP4 + MTP-3 + Pixtral 视觉",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "Metal 4.1"
+      ],
+      "engineText": "Metal 4.1 NAX 引擎（commit 778434d913，coupled MTP）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "1M（1,024,336 tokens）",
+      "decode": "spec 墙钟均值 230.3（plain 140.9，1.63×）；结构化峰值 308.3；代码 235.3 wall；1M 176.5；131K/524K 230.2/208.9",
+      "prefill": "—",
+      "quality": "采样 T=1.0 234.0 code / 229.2 reason；MTP 2.28 tok/rnd；4/4 exact；1M 4/5 accept",
+      "memory": "—",
+      "source": "cantkow/nemochonk-nano-95b-mxfp4-m5-ultra 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/cantkow/nemochonk-nano-95b-mxfp4-m5-ultra",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "42",
+      "hardware": "2× AMD Radeon AI PRO R9700 32GB（gfx1201，TensorFold HIP）",
+      "hwTier": "48GB+",
+      "platform": "AMD",
+      "quantText": "MXFP4 + MTP（BetterBench 0.6.1）",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "TensorFold"
+      ],
+      "engineText": "TensorFold HIP（TP2）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "2K–16K prefill 基准",
+      "decode": "BB 0.6.1 综合 decode 152.3（plain 102.7）；code 155.1 / chat 139.6；math 169.5 / JSON 174.9；ITL 1%-low 58.9 ms",
+      "prefill": "5,930.8 @2K / 6,227.4 @8K / 6,147.2 @16K",
+      "quality": "BetterBench 0.6.1：8 类×20 passes=160 runs，T=0.7；非投机对照 30–37%；TTFT 75.0 ms",
+      "memory": "2×32GB VRAM",
+      "source": "jayleaton/mistral5-nano-r9700-tensorfold 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/jayleaton/mistral5-nano-r9700-tensorfold",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "43",
+      "hardware": "NVIDIA DGX Spark GB10 128GB（Atlas 引擎，16 decode lanes）",
+      "hwTier": "统一内存",
+      "platform": "NVIDIA",
+      "quantText": "NemoChonk Nano（Atlas pack）",
+      "quantFamily": "MXFP4",
+      "bits": "4-bit",
+      "engines": [
+        "Atlas"
+      ],
+      "engineText": "Atlas（DGX Spark）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "1,048,576",
+      "decode": "code 71.0 / prose 66.6 / structured 104.1 tok/s（基线 59.1/55.0/68.4）",
+      "prefill": "6,056 @8K / 6,181 @32K / 5,890 @64K；5,333 @131K / 4,208 @262K",
+      "quality": "15/15 gates；RigMark C=4/C=8 166.3/240.6 聚合（非单流）",
+      "memory": "128GB 统一内存",
+      "source": "Enntity/sparkchonk 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/Enntity/sparkchonk",
       "sourceKind": "community",
       "derivative": false,
       "lang": "zh"
