@@ -24,7 +24,7 @@ Mistral 5 Nano Preview（NemoChonk-Nano-95B-A7B-Preview）于 2026-12-17 由 Mis
 | 引擎 | chonk.cpp、llama.cpp（ggml #35025 + adaptive-mtp.patch）、oMLX、MLX、Magnitude、Mistral vLLM fork |
 | 选型对决器 | `assets/decision.html`：4 模型 AA 同协议分 + 5 面板量化曲线（Nano Magnitude/Unsloth + Qwen4 UD 21 档 + AtomicChat 短提示 + Flash 基准），双口径、24GB 竖线、原始数据表 |
 | 顶部静态图 | hero、全景图（体积 × 估算质量）、硬件速查地图；8 张 author 图（明暗），2 倍 PNG + SVG，右下角带仓库地址 |
-| 文档 | 根目录只有 `README.md` / `README.en.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
+| 文档 | 根目录只有 `README.md` / `README.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
 
 ## 关键结论
 
@@ -39,7 +39,7 @@ Mistral 5 Nano Preview（NemoChonk-Nano-95B-A7B-Preview）于 2026-12-17 由 Mis
 
 ## 文件地图
 
-- `README.md` / `README.en.md`：首页入口，10 节结构，顶部 hero + 全景 + 硬件速查地图，8 张 author 图，TL;DR、24GB 选档、FAQ、changelog、来源。
+- `README.md` / `README.md`：首页入口，10 节结构，顶部 hero + 全景 + 硬件速查地图，8 张 author 图，TL;DR、24GB 选档、FAQ、changelog、来源。
 - `assets/BENCHMARKS.md` / `.en.md`：完整数据，§0 一手实测、§1 13 行矩阵（三层标签列）、§2 质量基线、§3 按引擎、§4 模板、§5 来源。
 - `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及唯一数据源（13 条 × L1/L2/L3）。
 - `assets/hardware-guide.html`：离线交互式硬件速查页，内嵌 13 条数据。
