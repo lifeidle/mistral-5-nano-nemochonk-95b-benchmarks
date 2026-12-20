@@ -6,7 +6,7 @@
 
 ### Unified local-quant baseline (shared across repos)
 
-> Every Benchmark repo leads with the same chart: X = GGUF size (log scale), Y = **estimated score after quantization** (full model score x tier fidelity). This answers "how much of the original score survives quantization" and shows the performance gap between models after quantizing; filled dots are quant tiers, hollow rings are the full-precision baseline, and the 24GB line marks a common single-GPU ceiling. Each repo's hardware map / engine matrix / quality ledger builds on this baseline with its own focus.
+> X = GGUF size (log scale), Y = **estimated score after quantization** = full score x tier fidelity. Filled dots = quant tiers, hollow rings = full-precision baseline, vertical line = 24GB single-GPU ceiling. **Start here to pick a model** - what fits your card and how much score survives quantization, at a glance.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -14,9 +14,9 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> Method (shared by all three repos): full score = geometric mean of 6 common AA v5.0.2 subtests (AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond), each normalized to best=100 - geometric mean penalizes weak spots, more comprehensive than a single composite; tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. Qwen3.8-27B is dragged down by TB-Science=0.5 (index 23.4) and has no per-tier table, shown as full baseline only. Every input has a citable source; est is directional, not measured. All six models' sizes and sources in [data.json](assets/unified/local-quant/data.json).
+> Method in one line: full score = geometric mean of 6 AA v5.0.2 common sub-scores normalized per item (best=100); fidelity = Unsloth official per-tier Top-1 (vs each model's lossless/BF16); estimate = product / 100. est is directional, not measured; sources in [data.json](assets/unified/local-quant/data.json).
 
-> **Why Mistral 5 Nano?** The first chart puts six models on one ruler (6-subtest geometric mean × tier fidelity): **Nano sits at 78.2 full**, its quant curve climbing to full precision across 26-58GB; Muse reaches 78.8 but starts at ~10.7GB, DeepSeek reaches 97.5 but starts at 233GB. Nano is the **high-value pick for large-VRAM / unified-memory machines** — official AA index **35.7** beats Flash-Next (28.2) and Qwen4-35B (24.7); 95.2B/6.7B MoE, single-GPU, 1M context. The hardware map and engine matrix below expand Nano's own measurements. Estimates are directional, not measured. For Nano's two per-publisher curves (Magnitude + Unsloth UD) and full data -> [decision.html](assets/decision.html).
+> **Why Mistral 5 Nano?** Full score 78.2, quant curve climbing to full precision across 26-58GB; AA index 35.7 beats Flash-Next / Qwen4 - the high-value pick for large-VRAM / unified-memory machines. Per-publisher curves (Magnitude + Unsloth UD) -> [decision.html](assets/decision.html).
 
 **Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only. Offline counterparts: [decision.html](assets/decision.html) (cross-model quality) and [matrix3d.html](assets/matrix3d.html) (device benchmarks).
 
@@ -305,3 +305,4 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 - 2026-12-19: corrected AtomicChat methodology — mapping short-prompt pass rate to fidelity wrongly put the 28.95GB IQ2_XXS at 92.7 (equal to lossless); retracted its chart points; added Flash-Next Unsloth UD 10-tier fidelity curve (72–188GB); removed homepage hero image.
 - 2026-12-19：**数据核查**——删除无一手来源的 NInfer-All 3090 69.7（聚合站转述）、删除 chonk.cpp 六卡表无来源的「8 用户」数字（GitHub README 六卡表只有 4 列）、删除全景图编造的 Flash-Next「66GB 基准点」；记录 19 来源改 sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
 - 2026-12-20: Streamlined homepage - removed the selection panorama image (Nano-specific Magnitude + Unsloth UD curves, file kept) that overlapped with the unified first chart; the "estimated score after quantization" chart is now the sole cross-model comparison. The "Why Nano" rationale moved under the first chart, with `decision.html` kept as a text link.
+- 2026-12-20: Streamlined first-chart prose - compressed the generic template blurb, long method paragraph, and verbose "why pick" into a read-guide + one-line method + one-line rationale; rationale and decision.html entry kept, aligned with the muse repo.
