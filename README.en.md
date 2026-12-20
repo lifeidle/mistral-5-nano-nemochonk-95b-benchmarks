@@ -6,7 +6,9 @@
 
 ### Unified local-quant baseline (shared across repos)
 
-> X = GGUF size (log scale), Y = **estimated score after quantization** = full score x tier fidelity. Filled dots = quant tiers, hollow rings = full-precision baseline, vertical line = 24GB single-GPU ceiling. **Start here to pick a model** - what fits your card and how much score survives quantization, at a glance.
+> X = GGUF size, Y = estimated score after quantization (full score x tier fidelity). Filled = quant tier, hollow = full-precision baseline, dashed = 24GB single-GPU line.
+
+**[▶ Interactive selector](assets/unified/local-quant/interactive.html)**: six-model comparison -> click through to this model's per-tier, per-provider fidelity; filter by provider / bit width / size / fidelity. Static image below is the offline fallback:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -14,9 +16,9 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> Method in one line: full score = geometric mean of 6 AA v5.0.2 common sub-scores normalized per item (best=100); fidelity = Unsloth official per-tier Top-1 (vs each model's lossless/BF16); estimate = product / 100. est is directional, not measured; sources in [data.json](assets/unified/local-quant/data.json).
+> Estimate = full score x tier fidelity; est is directional, not measured. Method in [data.json](assets/unified/local-quant/data.json).
 
-> **Why Mistral 5 Nano?** Full score 78.2, quant curve climbing to full precision across 26-58GB; AA index 35.7 beats Flash-Next / Qwen4 - the high-value pick for large-VRAM / unified-memory machines. Per-publisher curves (Magnitude + Unsloth UD) -> [decision.html](assets/decision.html).
+> **Why Mistral 5 Nano?** Full 78.2, quant curve climbs to full precision across 26-58GB; AA index 35.7 beats Flash-Next / Qwen4 - the high-value pick for large-VRAM / unified-memory machines. Per-provider curves -> [decision.html](assets/decision.html).
 
 **Online 4D selection -> [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / provider ruler. Cross-ruler splicing is direction-only. Offline counterparts: [decision.html](assets/decision.html) (cross-model quality) and [matrix3d.html](assets/matrix3d.html) (device benchmarks).
 
@@ -306,3 +308,4 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 - 2026-12-19：**数据核查**——删除无一手来源的 NInfer-All 3090 69.7（聚合站转述）、删除 chonk.cpp 六卡表无来源的「8 用户」数字（GitHub README 六卡表只有 4 列）、删除全景图编造的 Flash-Next「66GB 基准点」；记录 19 来源改 sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
 - 2026-12-20: Streamlined homepage - removed the selection panorama image (Nano-specific Magnitude + Unsloth UD curves, file kept) that overlapped with the unified first chart; the "estimated score after quantization" chart is now the sole cross-model comparison. The "Why Nano" rationale moved under the first chart, with `decision.html` kept as a text link.
 - 2026-12-20: Streamlined first-chart prose - compressed the generic template blurb, long method paragraph, and verbose "why pick" into a read-guide + one-line method + one-line rationale; rationale and decision.html entry kept, aligned with the muse repo.
+- 2026-12-20: Added interactive first chart `assets/unified/local-quant/interactive.html` (one shared engine, per-repo embedded data) - view 1 six-model comparison, click this repo's model to reach view 2 per-tier per-provider fidelity with provider/bit/size/fidelity filters and a sortable pick table; cross-provider compares relative-to-full retention only. Homepage first-chart prose trimmed again; static image kept as offline fallback.
