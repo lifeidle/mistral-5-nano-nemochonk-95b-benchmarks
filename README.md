@@ -1,6 +1,6 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) Benchmark Matrix: Quantization x Hardware x Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/29-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/11-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/14-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/38-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/16-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.zh.md)
 
@@ -20,7 +20,7 @@ English · [简体中文](README.zh.md)
 
 ### 2. Choose the engine & quant tier: match your VRAM
 
-> All **29 runs** laid out by **VRAM tier x engine family**: each cell = record count + representative decode range, colour = engine family, ⚠ special methodology excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> All **38 runs** laid out by **VRAM tier x engine family**: each cell = record count + representative decode range, colour = engine family, ⚠ special methodology excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-en-dark.png">
@@ -40,7 +40,7 @@ English · [简体中文](README.zh.md)
 
 ### Three-layer taxonomy: reading each run
 
-> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 29 runs, 26 community/first-hand, 3 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
+> Each run carries three tags: **L1 hardware/VRAM** (what fits, bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / expert cache / PCIe prefetch). 38 runs, 35 community/first-hand, 3 official/institutional; derivative weights (sh0wie GGUF repack) marked ⚠️ and kept separate. Filter by any combination -> [offline matrix](assets/matrix3d.html); static overview and per-run configs -> [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware speed lookup
 
@@ -50,7 +50,7 @@ English · [简体中文](README.zh.md)
   <img src="assets/decision/hardware-map-en.png" alt="Hardware lookup map: VRAM tier x engine family x speed range">
 </picture>
 
-> The map lays all **29 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 29 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> The map lays all **38 runs** out by VRAM tier x engine family: each cell shows count and representative speed range, colour is engine family, ⚠ special methodology excluded. The table below uses the same tiers; for all 29 runs filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 **Start here: pick a route by tier**
 
@@ -79,6 +79,15 @@ English · [简体中文](README.zh.md)
 | 12GB | RTX 3060 12GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 18.3 diverse 4K / 19.2 hot / 21.0 repeat | Most experts spill to RAM | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
 | Multi / quality | Magnitude 3 tiers (cross-device) | Magnitude | MXFP4 / IQ3_XXS / IQ2_XXS | -- (quality table) | MXFP4 lossless; IQ3_XXS Top-1 95.04%; IQ2_XXS 91.10% | [Magnitude official](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
 | Official | H100 / H200 | Mistral vLLM fork | BF16 (MXFP4 precision) | -- (quality) | AA index 35.7; AutomationBench 70.2; Terminal-Bench 32.8 | [Mistral official](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| 96GB | NVIDIA RTX PRO 6000 Blackwell Workstation 96GB（SM120） | vLLM（vllm-nemochonk fork + Wave J SM120 补丁 + DeepGEMM h=8） | 原生 MXFP4/MXFP8 权重 + FP8 DSA KV | c=1 low 343.7 / high 298.6 / max 324.7 tok/s | Wave J 96-seq 动态 MTP 2→1；c=1 为有效吞吐；gpu_memory_utilization=0.99 | [SSHdotCodes GitHub 一手 README（2026-12-20）](https://github.com/SSHdotCodes/mistral-5-nano-sm120) |
+| 24GB | NVIDIA RTX 5090 Laptop 24GB @175W + 96GB DDR5（Olares One） | Basalt v0.10.0+ 定制（v3 + mx_vhead + 9 PR） | 原生 MXFP4 无损 + INT8 KV + mx_vhead | chat 170.2 / structured 263.9 / prose 159.9 tok/s（同二进制 A/B） | 100% lossless 原生 MXFP4；structured MTP 接受率 86.2%；v3 较 v2 +5–7% | [batschu GitHub 一手 README（2026-12-20）](https://github.com/batschu/Mistral-5-Nano-95B-A7B-RTX5090M-Basalt) |
+| 48GB+ | 2× NVIDIA Tesla V100 32GB（PG500-216，sm_70，TP=2） | nemochonk-volta（Volta sm_70 专用引擎，TP=2） | 原生 MXFP4 权重 + depth-3 MTP | greedy MTP：~124 @512 / 89 @4K / 89 @16K；8K 118.7；server T=1.0 88.7–95.2 | greedy parity 通过；截断不匹配；depth-3 MTP 验证结果一致 | [theMadCatter GitHub 一手 README（2026-12-20）](https://github.com/theMadCatter/NemoChonk-Volta) |
+| 16GB | AMD Radeon RX 9070 XT 16GB（gfx1201）+ Ryzen 7 9800X3D DDR5 | strata-nano（Strata HIP 定制分支，Batched ds4_iq dp4a） | IQ3_XXS 专家（GPU 常驻缓存）+ MTP | 44.2 coding / 50.3 warm @9.7k（llama.cpp HIP 基线 37.3） | 较 llama.cpp HIP 预填 ~2.8×，decode +18–35%；C++ HIP 分支实测 | [jordan01236/strata-nano 一手 README（2026-12-20）](https://github.com/jordan01236/strata-nano) |
+| 48GB+ | IBM Power AC922（2× POWER9 + 6× Tesla V100-SXM2 16GB，TP=6） | Project Maya v1.2.32（maya-nemochonk，TP=6） | Unsloth UD-Q4_K_XL（MXFP4 专家 + Q8_0 dense）+ Q8_0 MTP | 无 spec 115.1；MTP auto 120.8–126.9 tok/s（one-shot 256/512）；HTTP prose 151.5 | UD-Q4_K_XL 官方 KLD 0.0016 / top-1 98.28%；1M context 支持 | [penink-WH/ac922-mistral5-nano-maya 一手 README（2026-12-20）](https://github.com/penink-WH/ac922-mistral5-nano-maya) |
+| 96GB | NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7（600W） | Basalt（aktor-lab 分支，校准 EXL3 trunk/head overlay，MTP-3） | Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + MXFP8/6.0/4.0 bpw head） | 4.0 trunk+MXFP8 head：MTP-3 c=1 287.3 / plain 219.5 / c=4 597.7；4.0+4.0 head：304.9 / 231.5 / 597.7 | ⚠ 自定义 EXL3 overlay（非官方权重）；top-1 98.05%（MXFP8 head）/95.70%（4.0 head）；89K needle PASS；pass rate 36.6–39.8/s | [aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）](https://github.com/aktor-lab/NemoChonk-95B-Basalt) |
+| 统一内存 | NVIDIA DGX Spark GB10 128GB（sm_121a，100% UMA） | Basalt（aktor-lab 分支，校准 EXL3 overlay，MTP-3） | Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + 6.0 bpw head 推荐） | MTP-3 c=1 81.6（4.0+4.0 最强 81.9）/ plain 56.4 / c=4 149.6 | ⚠ 自定义 EXL3 overlay；top-1 98.05%（6.0 head）；89K needle PASS；pass rate 38.0/s | [aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）](https://github.com/aktor-lab/NemoChonk-95B-Basalt) |
+| 统一内存 | Apple M5 Ultra 512GB（≥96GB 可用统一内存） | nemochonk-http（Move 37 R8，Metal 4.1 NAX，64 elastic slots） | 原生 BF16 + MXFP4（官方 checkpoint 自带 MTP，零 Xcode Metal 4.1） | c1 T=0.6 HTTP 均值 149.41（中位 136.93 / 峰值 188.07）；c1 T=0.0 Q4 136.9；reasoning low/high/max 153.54 | greedy parity 16/16、8/8 MTP、256/256 tree、c1 6/6、c4 4/4 全通过；100% bit-exact | [dleonard00/nemochonk-metal 一手 README（2026-12-20）](https://github.com/dleonard00/nemochonk-metal) |
+| 24GB | AMD Radeon RX 7900 XTX 24GB + AVX-512 CPU + 96GB RAM（Windows 11） | Pyroclast（Rust 从零实现，无外部 crate） | MXFP4 experts + Q8_0 其余 | 45 tok 153.8 / 4,097 tok 146.0 / 16,361 tok 133.8 tok/s | 同机对比 Avalon-TP（llama.cpp 系）：解码约 1.5×、预填 2.1–3.4× | [AlienTekOrigin/Pyroclast 一手 README（2026-12-20）](https://github.com/AlienTekOrigin/Pyroclast) |
 
 > Ranges in the map are representative, not one benchmark; sh0wie aggregates and official quality scores are marked ⚠ and excluded. Sources differ in prompt / KV precision / concurrency / context; strict comparison in [BENCHMARKS](assets/BENCHMARKS.md).
 
@@ -305,16 +314,20 @@ Pitfalls: disable thinking via top-level `reasoning_effort` / `--reasoning off`,
 
 ## 10. Sources
 
+- Sister benchmark repos: [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
+
 - Project docs: [Project summary](assets/PROJECT_SUMMARY.en.md) · [AI handoff](assets/HANDOFF.en.md)
 - [Mistral official model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) (AA index, specs, license)
 - [V3sr/chonk.cpp](https://github.com/V3sr/chonk.cpp) (six-GPU ladder + 3090 controlled comparison, SHA256 receipts)
 - [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) (Apple M4 Max multi-MTP + oMLX reference)
 - [Magnitude official GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) (three-tier Top-1 / Forward KL fidelity)
-- Community archives with verbatim tables and caveats: `assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/`
+- Community archives with verbatim tables and caveats: `assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/` · `assets/community/github-2026-12-20/`
 
 - 2026-12-19: **Collected GitHub/HF user benchmarks** - 10 new first-hand repo runs (20-29: boomskats gufochonk / synthetic0x Heretic / mw00 project-maya / Xylolabs GSQ-RCO / totally-tim chonkengine dual-Spark / dedene Spark / sojufx NVFP4 / Does It Run Local / schlambos NInfer 3090 / WaveCut NInfer PRO 6000), matrix 19->29 runs, engines 7->11, quant families 7->14; single-stream and aggregate separated, derivative weights (Heretic / sojufx) marked.
 
-> Data checked 2026-12-19. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream.
+- 2026-12-20: added 9 first-hand community runs (30–38) — RTX PRO 6000 96GB vLLM Wave J (343.7 low), 5090M 24GB Basalt v3 (170.2 chat / 263.9 structured), 2×V100 32GB nemochonk-volta (124 MTP), RX 9070 XT strata-nano (44.2 / 50.3), AC922 6×V100 Maya (126.9 MTP), PRO 6000 & DGX Spark Basalt calibrated EXL3 overlays (⚠ derivative; 287–305 / 81.6–81.9), M5 Ultra Metal (149.41), RX 7900 XTX Pyroclast (153.8). Matrix 29→38 runs; engines 11→16; quant families 14→15.
+
+> Data checked 2026-12-20. Engines and quants move fast; refer to linked sources. ⚠️ Peaks (short prompt + speculative decoding) are not sustained decode; aggregate throughput (multi-concurrency) is never mixed with single-stream.
 
 - 2026-12-19: corrected AtomicChat methodology — mapping short-prompt pass rate to fidelity wrongly put the 28.95GB IQ2_XXS at 92.7 (equal to lossless); retracted its chart points; added Flash-Next Unsloth UD 10-tier fidelity curve (72–188GB); removed homepage hero image.
 - 2026-12-19: **data audit** - removed the unsourced NInfer-All 3090 69.7 (aggregator relay), removed the unsourced "8 users" figure from the chonk.cpp six-card table (the GitHub README six-card table has only 4 columns), removed the fabricated Flash-Next "66GB baseline point" from the panorama; logged 19 sources and switched to sh0wie HF 原始页。所有量化点已程序化比对官方源；index 已复算一致。矩阵 20→19 条、引擎 10→7。
