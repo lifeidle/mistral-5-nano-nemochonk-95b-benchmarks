@@ -2,7 +2,7 @@
 
 [简体中文](HANDOFF.md) · English · [Project summary](PROJECT_SUMMARY.en.md)
 
-This doc is for the next AI: goals, state, file roles, operations, known pitfalls. Last updated 2026-12-19.
+This doc is for the next AI: goals, state, file roles, operations, known pitfalls. Last updated 2026-12-20.
 
 ## 1. Goals & boundaries
 
@@ -25,12 +25,13 @@ This doc is for the next AI: goals, state, file roles, operations, known pitfall
 | Path | Role |
 | --- | --- |
 | `README.md` / `README.md` | Homepage: hero / panorama / hardware map; 10-section structure |
-| `assets/BENCHMARKS.md` / `.en.md` | Main data: §0 first-hand, §1 13-run matrix, §2 quality baseline, §3 by engine, §4 template, §5 sources |
-| `assets/matrix3d.html` + `matrix3d/data.json` | Three-layer interactive filter + its single source of truth (20 runs) |
+| `assets/BENCHMARKS.md` / `.en.md` | Main data: §0 first-hand, §1 43-run matrix, §2 quality baseline, §3 by engine, §4 template, §5 sources |
+| `assets/matrix3d.html` + `matrix3d/data.json` | Three-layer interactive filter + its single source of truth (43 runs) |
 | `assets/matrix3d/overview*.{svg,png}` | Static taxonomy overview (light/dark) |
 | `assets/decision.html` + `decision/data.json` | Decision tool + its source of truth (4-model AA table + 5 panels (Nano Magnitude/Unsloth/AtomicChat + Qwen4 UD 21-tier + Flash ref)) |
 | `assets/decision/panorama*.{svg,png}` | Top panorama (light/dark) |
-| `assets/decision/hardware-map*.{svg,png}` | Homepage hardware lookup map (zh/en x light/dark, 8 files) |
+| `assets/decision/hardware-map*.{svg,png}` | Homepage image #2: enlarged 6 x 6 grid only (1240x1084/1100, no side route panel, no bottom bars; zh/en x light/dark, 8 files); generator `gen_hardware_map.py` reads `matrix3d/data.json` |
+| `assets/decision/speed-by-hardware*.{svg,png}` | Homepage image #3: full 40 single-stream runs "device x quant x engine" grouped by tier (1220x1384, coloured by quant family; zh/en x light/dark); generator `gen_speed_chart.py` reads `matrix3d/data.json` |
 | `assets/decision/cross-model-quality*.svg` | Cross-model quality (AA v5.0.2, 5-test geometric mean) |
 | `assets/hardware-guide.html` | Offline interactive hardware guide (20 runs embedded) |
 | `assets/author/` | 8 author charts (light/dark SVG), generator `gen_author_charts.py` |
@@ -60,6 +61,8 @@ This doc is for the next AI: goals, state, file roles, operations, known pitfall
 ```bash
 python .workbuddy/tools/gen_matrix3d_overview.py
 python .workbuddy/tools/gen_matrix3d_html.py
+python .workbuddy/tools/gen_speed_chart.py
+python .workbuddy/tools/gen_readme_detail.py
 python .workbuddy/tools/gen_hardware_map.py
 python .workbuddy/tools/gen_hardware_guide_html.py
 python .workbuddy/tools/gen_decision_html.py
@@ -95,7 +98,7 @@ python .workbuddy/tools/svg_to_png.py
 ## 10. Don'ts
 
 - Don't rename the repo again; don't move content out of `assets/`; don't upload `.workbuddy/`.
-- Don't merge README quickref and BENCHMARKS matrix into one table.
+- Keep README's route table + single 43-row compact detail table (`<sub>` + zero-width breaks); full context/prefill/memory configs live in BENCHMARKS — do not split the detail table back into per-tier tables.
 - Don't treat sh0wie GGUF repack as official weights; mark ⚠ derivative.
 - Don't fabricate numbers without public links; don't treat peaks as sustained decode.
 - Don't leave white-background images in dark theme; homepage top images must be PNG.
