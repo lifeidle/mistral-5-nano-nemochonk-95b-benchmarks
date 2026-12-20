@@ -1,14 +1,12 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/43-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/20-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![43 data rows](https://img.shields.io/badge/43-data%20rows-blue?style=flat-square) ![20 engines](https://img.shields.io/badge/20-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![15 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
-## 三步选型：先选模型 → 再定引擎和量化 → 看实测
+## 三图速览：选模型 → 定引擎和量化 → 看实测速度
 
 ### ① 选模型：量化后还能跑多少分（三仓统一首图）
-
-> 横轴 GGUF 体积（对数），纵轴**量化后推测跑分**＝满血分 × 该档保真度。实心圆是量化档、空心圈是满血基准，竖线是 24GB 单卡上限。**先看这张定模型**：谁能装进你的卡、量化后还剩多少分，一眼看清。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -16,11 +14,7 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：GGUF 体积 × 满血分 × 逐档保真度">
 </picture>
 
-> 算法一句话：满血分取 AA v5.0.2 六项共同分项归一化后几何平均（最强=100），保真度取 Unsloth 官方逐档 Top-1（vs 各自 lossless/BF16），推测分＝两者相乘÷100。est 是方向性估算、不是实测跑分；逐项来源见 [data.json](assets/unified/local-quant/data.json)。离线两档对决 → [decision.html](assets/decision.html)。
-
 ### ② 定引擎和量化档：按你的显存对号入座
-
-> 全部 **43 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -28,29 +22,19 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-### ③ 看懂每条实测（三层标签）
+### ③ 看实测速度：设备 × 量化模型 × 引擎
 
-> 每条实测打三个标签：**L1 硬件/显存** × **L2 量化版本** × **L3 引擎驱动**。组合筛选 → [离线交互矩阵](assets/matrix3d.html)；逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/speed-by-hardware-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/decision/speed-by-hardware.png">
+  <img src="assets/decision/speed-by-hardware.png" alt="全量实测解码速度：设备 × 量化模型 × 引擎（40 条单流）">
+</picture>
 
-**在线四维选型 → [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**（跨口径拼接只判方向）。
+> 43 条实测（社区/一手 40、官方/机构 3），每条带三层标签 L1 硬件/显存 × L2 量化 × L3 引擎；⚠ = 衍生权重 / 自定义重打包，聚合吞吐不进单流；图① 为方向性估算，口径见 [data.json](assets/unified/local-quant/data.json)。交互：[量化选型](assets/unified/local-quant/interactive.html) · [硬件速查](assets/hardware-guide.html) · [离线矩阵](assets/matrix3d.html) · [在线 4D 矩阵](https://models.specul.com/benchmark/matrix4d.html) · 逐条数据：[BENCHMARKS](assets/BENCHMARKS.md)
 
 **关键词 / Keywords:** Mistral 5 Nano benchmark, NemoChonk-Nano-95B-A7B benchmark, quantization matrix, speed and quality comparison, GGUF, MXFP4, Q8_0, chonk.cpp, llama.cpp, Magnitude, oMLX, MLX, M4 Max, RTX 3090, RTX 4090, RTX 5090, RTX PRO 6000, MTP, expert cache, PCIe prefetch, 95B-A7B MoE 量化 速度 对比.
 
 > 本仓记录 Mistral 5 Nano 的「量化 × 硬件 × 引擎」公开实测，方法与姊妹仓 `lifeidle/qwen4-35b-a3b-benchmarks` 一致，仅主模型不同。完整逐条数据见 [BENCHMARKS.md](assets/BENCHMARKS.md)。
-
-### 三层分类：看懂每条实测
-
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 43 条、社区/一手 40 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
-
-### 硬件速度速查
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/decision/hardware-map.png">
-  <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
-</picture>
-
-> 上图把全部 **43 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 43 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -63,40 +47,55 @@
 | **统一内存** | oMLX / llama.cpp draft-mtp；adaptive-mtp 并发 | 68.27 单流 / 100.35（8 lane 聚合） | 单流与并发聚合不可混排；PLE 表流式读盘 |
 | **服务器 / 全驻留** | chonk.cpp RTX PRO 6000 96GB（100% VRAM） | **266.3** 单流 | 55.4 GiB 峰值；质量 LiveCodeBench v6 89.1% / GPQA-D 82.3% |
 
-**完整明细（按档位分组，档位内按代表速度降序）**
+**完整明细（全部 43 条 · 一张表按档位归类 · 档内按代表速度降序）**
 
-| 档位 | 硬件 | 引擎 | 量化 | 解码 tok/s | 质量 / 条件 | 来源 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 96GB | RTX PRO 6000 Max-Q（全驻留） | chonk.cpp v1.2 | Q8_0 trunk + MXFP4 experts + MTP-2 | **266.3** 热代码（260.8 cold） | LiveCodeBench v6 89.1%（156/175）、GPQA-D 82.3%（163/198） | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 48GB+ | RTX A6000 48GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 132.1 多样4K / 127.3 热代码 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 32GB | RTX 5090 32GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 122.0 多样4K / 171.4 热代码 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 24GB | RTX 4090 24GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 112.2 多样4K / 134.3 热代码 | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 24GB | RTX 3090 24GB + 9950X3D | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 108.2 多样4K / 119.3 热代码 / 121.2 重复4K | stock 37.2 → 91.3（2.45×）；PPL +0.17% / KLD 0.00211 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 统一内存 | Mac M4 Max 128GB | oMLX + MLX | Q8-trunk safetensors + MTP3 | 68.27（peak 77.14）；BF16 49.27 | 单流比 llama.cpp GGUF 快 ~19%；mtp4 掉到 58.84 | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
-| 统一内存 | Mac M4 Max 128GB | llama.cpp + adaptive-mtp.patch | Q8_0 + MXFP4 + MTP | 8 lane 纯 decode 100.35；4 lane 63.16 | 并发自适应深度，避免专家扇出饱和 | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
-| 统一内存 | Mac M4 Max 128GB | llama.cpp #35025 | Q8_0 + MXFP4；mtp0/1/3 | 41.09 / 46.39 / 57.49；agentic 69.76 | mtp3 比 mtp0 +40%；活动权重 −42.5% | [sh0wie](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF) |
-| 16GB | RTX A4000 16GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 54.4 多样4K / 64.3 热代码 / 67.1 重复4K | SHA256 回执 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 12GB | RTX 3060 12GB | chonk.cpp v1.2 | Q8_0 + MXFP4 + MTP-2 | 18.3 多样4K / 19.2 热代码 / 21.0 重复4K | 专家多数落内存 | [chonk.cpp](https://github.com/V3sr/chonk.cpp) |
-| 多卡 / 质量 | Magnitude 三档（跨设备） | Magnitude | MXFP4 / IQ3_XXS / IQ2_XXS | —（质量表） | MXFP4 无损；IQ3_XXS Top-1 95.04%；IQ2_XXS 91.10% | [Magnitude 官方](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) |
-| 官方基准 | H100 / H200 | Mistral vLLM fork | BF16（MXFP4 精度） | —（质量分） | AA 智能指数 35.7；AutomationBench 70.2；Terminal-Bench 32.8 | [Mistral 官方](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
-| 96GB | NVIDIA RTX PRO 6000 Blackwell Workstation 96GB（SM120） | vLLM（vllm-nemochonk fork + Wave J SM120 补丁 + DeepGEMM h=8） | 原生 MXFP4/MXFP8 权重 + FP8 DSA KV | c=1 low 343.7 / high 298.6 / max 324.7 tok/s | Wave J 96-seq 动态 MTP 2→1；c=1 为有效吞吐；gpu_memory_utilization=0.99 | [SSHdotCodes GitHub 一手 README（2026-12-20）](https://github.com/SSHdotCodes/mistral-5-nano-sm120) |
-| 24GB | NVIDIA RTX 5090 Laptop 24GB @175W + 96GB DDR5（Olares One） | Basalt v0.10.0+ 定制（v3 + mx_vhead + 9 PR） | 原生 MXFP4 无损 + INT8 KV + mx_vhead | chat 170.2 / structured 263.9 / prose 159.9 tok/s（同二进制 A/B） | 100% lossless 原生 MXFP4；structured MTP 接受率 86.2%；v3 较 v2 +5–7% | [batschu GitHub 一手 README（2026-12-20）](https://github.com/batschu/Mistral-5-Nano-95B-A7B-RTX5090M-Basalt) |
-| 48GB+ | 2× NVIDIA Tesla V100 32GB（PG500-216，sm_70，TP=2） | nemochonk-volta（Volta sm_70 专用引擎，TP=2） | 原生 MXFP4 权重 + depth-3 MTP | greedy MTP：~124 @512 / 89 @4K / 89 @16K；8K 118.7；server T=1.0 88.7–95.2 | greedy parity 通过；截断不匹配；depth-3 MTP 验证结果一致 | [theMadCatter GitHub 一手 README（2026-12-20）](https://github.com/theMadCatter/NemoChonk-Volta) |
-| 16GB | AMD Radeon RX 9070 XT 16GB（gfx1201）+ Ryzen 7 9800X3D DDR5 | strata-nano（Strata HIP 定制分支，Batched ds4_iq dp4a） | IQ3_XXS 专家（GPU 常驻缓存）+ MTP | 44.2 coding / 50.3 warm @9.7k（llama.cpp HIP 基线 37.3） | 较 llama.cpp HIP 预填 ~2.8×，decode +18–35%；C++ HIP 分支实测 | [jordan01236/strata-nano 一手 README（2026-12-20）](https://github.com/jordan01236/strata-nano) |
-| 48GB+ | IBM Power AC922（2× POWER9 + 6× Tesla V100-SXM2 16GB，TP=6） | Project Maya v1.2.32（maya-nemochonk，TP=6） | Unsloth UD-Q4_K_XL（MXFP4 专家 + Q8_0 dense）+ Q8_0 MTP | 无 spec 115.1；MTP auto 120.8–126.9 tok/s（one-shot 256/512）；HTTP prose 151.5 | UD-Q4_K_XL 官方 KLD 0.0016 / top-1 98.28%；1M context 支持 | [penink-WH/ac922-mistral5-nano-maya 一手 README（2026-12-20）](https://github.com/penink-WH/ac922-mistral5-nano-maya) |
-| 96GB | NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7（600W） | Basalt（aktor-lab 分支，校准 EXL3 trunk/head overlay，MTP-3） | Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + MXFP8/6.0/4.0 bpw head） | 4.0 trunk+MXFP8 head：MTP-3 c=1 287.3 / plain 219.5 / c=4 597.7；4.0+4.0 head：304.9 / 231.5 / 597.7 | ⚠ 自定义 EXL3 overlay（非官方权重）；top-1 98.05%（MXFP8 head）/95.70%（4.0 head）；89K needle PASS；pass rate 36.6–39.8/s | [aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）](https://github.com/aktor-lab/NemoChonk-95B-Basalt) |
-| 统一内存 | NVIDIA DGX Spark GB10 128GB（sm_121a，100% UMA） | Basalt（aktor-lab 分支，校准 EXL3 overlay，MTP-3） | Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + 6.0 bpw head 推荐） | MTP-3 c=1 81.6（4.0+4.0 最强 81.9）/ plain 56.4 / c=4 149.6 | ⚠ 自定义 EXL3 overlay；top-1 98.05%（6.0 head）；89K needle PASS；pass rate 38.0/s | [aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）](https://github.com/aktor-lab/NemoChonk-95B-Basalt) |
-| 统一内存 | Apple M5 Ultra 512GB（≥96GB 可用统一内存） | nemochonk-http（Move 37 R8，Metal 4.1 NAX，64 elastic slots） | 原生 BF16 + MXFP4（官方 checkpoint 自带 MTP，零 Xcode Metal 4.1） | c1 T=0.6 HTTP 均值 149.41（中位 136.93 / 峰值 188.07）；c1 T=0.0 Q4 136.9；reasoning low/high/max 153.54 | greedy parity 16/16、8/8 MTP、256/256 tree、c1 6/6、c4 4/4 全通过；100% bit-exact | [dleonard00/nemochonk-metal 一手 README（2026-12-20）](https://github.com/dleonard00/nemochonk-metal) |
-| 24GB | AMD Radeon RX 7900 XTX 24GB + AVX-512 CPU + 96GB RAM（Windows 11） | Pyroclast（Rust 从零实现，无外部 crate） | MXFP4 experts + Q8_0 其余 | 45 tok 153.8 / 4,097 tok 146.0 / 16,361 tok 133.8 tok/s | 同机对比 Avalon-TP（llama.cpp 系）：解码约 1.5×、预填 2.1–3.4× | [AlienTekOrigin/Pyroclast 一手 README（2026-12-20）](https://github.com/AlienTekOrigin/Pyroclast) |
-| 统一内存 | AMD Strix Halo gfx1151 128GB（Crucible v0.50.0） | Crucible C++/HIP + Rust（MTP-5/3） | MXFP4 + Q4/Q5/Q6 混合 4.41 bpw（含视觉） | 1 流 78.2（T=0）/ 76.5（Normal T）；copy --lookup 7 155.9；8 流聚合 194.3 / 187.2（非单流） | learned pack MXFP4+Q4/Q5/Q6 4.41bpw；多流为聚合 | [jaedync/crucible-strix-halo 一手 README（2026-12-20）](https://github.com/jaedync/crucible-strix-halo) |
-| 统一内存 | Apple M5 Max（TensorFold） | TensorFold（M5 Max） | NemoChonk Nano MXFP4 + drafter | 29→67 tok/s（带 drafter 2.3×）；prose 72.9→73.6 / Python 采样中位 82.8→92.2 / tool call 102.0→75.6 | 四并发总 74.0→78.4；关复用采样 Python 82.8→92.2；短测 | [ajensenwaud/nemochonk-nano-m5 一手 README（2026-12-19）](https://github.com/ajensenwaud/nemochonk-nano-m5) |
-| 统一内存 | Apple M5 Ultra（Metal 4.1 NAX，MXFP4 + MTP-3 + Pixtral 视觉） | Metal 4.1 NAX 引擎（commit 778434d913，coupled MTP） | MXFP4 + MTP-3 + Pixtral 视觉 | spec 墙钟均值 230.3（plain 140.9，1.63×）；结构化峰值 308.3；代码 235.3 wall；1M 176.5；131K/524K 230.2/208.9 | 采样 T=1.0 234.0 code / 229.2 reason；MTP 2.28 tok/rnd；4/4 exact；1M 4/5 accept | [cantkow/nemochonk-nano-95b-mxfp4-m5-ultra 一手 README（2026-12-19）](https://github.com/cantkow/nemochonk-nano-95b-mxfp4-m5-ultra) |
-| 48GB+ | 2× AMD Radeon AI PRO R9700 32GB（gfx1201，TensorFold HIP） | TensorFold HIP（TP2） | MXFP4 + MTP（BetterBench 0.6.1） | BB 0.6.1 综合 decode 152.3（plain 102.7）；code 155.1 / chat 139.6；math 169.5 / JSON 174.9；ITL 1%-low 58.9 ms | BetterBench 0.6.1：8 类×20 passes=160 runs，T=0.7；非投机对照 30–37%；TTFT 75.0 ms | [jayleaton/mistral5-nano-r9700-tensorfold 一手 README（2026-12-19）](https://github.com/jayleaton/mistral5-nano-r9700-tensorfold) |
-| 统一内存 | NVIDIA DGX Spark GB10 128GB（Atlas 引擎，16 decode lanes） | Atlas（DGX Spark） | NemoChonk Nano（Atlas pack） | code 71.0 / prose 66.6 / structured 104.1 tok/s（基线 59.1/55.0/68.4） | 15/15 gates；RigMark C=4/C=8 166.3/240.6 聚合（非单流） | [Enntity/sparkchonk 一手 README（2026-12-19）](https://github.com/Enntity/sparkchonk) |
+> 档位顺序：12GB → 16GB → 24GB → 32GB → 48GB+ → 96GB → 统一内存 → 多卡；⚠ = 衍生权重 / 自定义重打包，聚合吞吐已注明、不进单流；来源列 #编号 对应 [BENCHMARKS](assets/BENCHMARKS.md) 的完整配置（含上下文 / Prefill / 显存）。
 
-> 地图里的区间是代表值，不是同一基准；sh0wie 的并发聚合与官方质量分均标 ⚠ 且不进区间。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
-
-> 🤝 **社区实测**：chonk.cpp（V3sr）的六卡梯队带 SHA256 回执、sh0wie 的 Apple 矩阵、Magnitude 官方保真度表均已收录。**欢迎提 Issue / Pull 分享你的实测**，署名与原始数据会一起收录进这张表。
+| <sub>档位</sub> | <sub>硬件</sub> | <sub>引擎</sub> | <sub>量化</sub> | <sub>解码 tok/s</sub> | <sub>质量 / 条件</sub> | <sub>来源</sub> |
+|---|---|---|---|---|---|---|
+| <sub>12GB</sub> | <sub>RTX 3060 12GB +​ 64GB RAM</sub> | <sub>chonk.cpp v1.2（​专家缓存+​PCIe预取+​MTP-​2）</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>18.3 多样4K /​ 19.2 热代码 /​ 21.0 重复4K</sub> | <sub>SHA256 回执；​12GB 卡 8K 上下文</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#1 chonk.cpp</a></sub> |
+| <sub>16GB</sub> | <sub>RTX A4000 16GB +​ 64GB RAM</sub> | <sub>chonk.cpp v1.2</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>54.4 多样4K /​ 64.3 热代码 /​ 67.1 重复4K</sub> | <sub>SHA256 回执</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#2 chonk.cpp</a></sub> |
+| <sub>16GB</sub> | <sub>AMD Radeon RX 9070 XT 16GB…</sub> | <sub>strata-​nano（​Strata HIP 定制分支…</sub> | <sub>IQ3_​XXS 专家（​GPU 常驻缓存）​+​ MTP</sub> | <sub>44.2 coding /​ 50.3 warm @9.7k（​llama.cpp HIP 基线 37.3）</sub> | <sub>较 llama.cpp HIP 预填 ~2.8×，​decode +​18–​35%；​C+​+​ HIP 分支实测</sub> | <sub><a href="https://github.com/jordan01236/strata-nano">#33 strata-​nano</a></sub> |
+| <sub>16GB</sub> | <sub>RTX 4080 16GB +​ Ryzen 9 5900X +​ 62GB DDR4…</sub> | <sub>llama.cpp PR #35025 @ea376968…</sub> | <sub>AtomicChat IQ2_​XXS…</sub> | <sub>29.87 tok/​s（​tg128）​；​CPU-​only 5.85（​hybrid 5.1×）</sub> | <sub>⚠ ⚠ 2-​bit；​native MXFP4 装不下（​55.78GiB &​gt; 32GB 空闲）​；​CWE 审计死循环…</sub> | <sub><a href="https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark">#17 Pondhouse</a></sub> |
+| <sub>24GB</sub> | <sub>NVIDIA RTX 5090 Laptop 24GB @175W +​ 96GB DDR…</sub> | <sub>Basalt v0.10.0+​ 定制（​v3 +​ mx_​vhead +​ 9 P…</sub> | <sub>原生 MXFP4 无损 +​ INT8 KV +​ mx_​vhead</sub> | <sub>chat 170.2 /​ structured 263.9 /​ prose 159.9 tok/​s（​同二进制 A/​B）</sub> | <sub>100% lossless 原生 MXFP4；​structured MTP 接受率 86.2%；​v3 较 v2 +​5–​7%</sub> | <sub><a href="https://github.com/batschu/Mistral-5-Nano-95B-A7B-RTX5090M-Basalt">#31 batschu</a></sub> |
+| <sub>24GB</sub> | <sub>RTX 4090 24GB +​ 64GB RAM</sub> | <sub>chonk.cpp v1.2</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>112.2 多样4K /​ 134.3 热代码 /​ 150.7 重复4K</sub> | <sub>SHA256 回执</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#4 chonk.cpp</a></sub> |
+| <sub>24GB</sub> | <sub>AMD Radeon RX 7900 XTX 24GB +​ AVX-​512 CPU +​…</sub> | <sub>Pyroclast（​Rust 从零实现，​无外部 crate）</sub> | <sub>MXFP4 experts +​ Q8_​0 其余</sub> | <sub>45 tok 153.8 /​ 4,097 tok 146.0 /​ 16,361 tok 133.8</sub> | <sub>同机对比 Avalon-​TP（​llama.cpp 系）​：​解码约 1.5×、​预填 2.1–​3.4×</sub> | <sub><a href="https://github.com/AlienTekOrigin/Pyroclast">#38 Pyroclast</a></sub> |
+| <sub>24GB</sub> | <sub>RTX 3090 24GB +​ Ryzen 9 9950X3D +​ 64GB DDR5</sub> | <sub>chonk.cpp v1.2（​Q8_​0-​MXFP4 +​ Q3Kout-​Q2K…</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>108.2 多样4K /​ 119.3 热代码 /​ 121.2 重复4K</sub> | <sub>对照：​stock 37.2 → chonk v1.1 91.3（​2.45× decode /​ 3.61× prefill）​…</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#3 chonk.cpp</a></sub> |
+| <sub>24GB</sub> | <sub>RTX 3090 24GB（​Windows 11，​同机受控）</sub> | <sub>stock llama.cpp 80ca635e vs chonk v1…</sub> | <sub>Q8_​0-​MXFP4 +​ MTP-​2</sub> | <sub>4K：​37.2 → 90.2 → 91.3（​2.45×）​；​16K：​34.8 → 72.4 → 79.4（​2.28×）​…</sub> | <sub>SHA256 回执 rtx3090_​v2_​release_​matrix_​receipt.json</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#8 chonk.cpp</a></sub> |
+| <sub>24GB</sub> | <sub>RTX 3090 24GB +​ 32GB DDR4 +​ NVMe SSD</sub> | <sub>NInfer-​all fork（​schlambos…</sub> | <sub>MXFP4 官方 artifact +​ 混合 6/​8-​bit dense…</sub> | <sub>76.87 tok/​s avg（​前版 69.70）​；​held-​out 72.83；​215K context 73.3</sub> | <sub>PPL 4.99853（​strict gate ≤5.015）​；​NVMe reads 9.69GiB（​前版 18.04）​…</sub> | <sub><a href="https://github.com/schlambos/ninfer-nemochonk-3090">#28 ninfer-​nemochonk</a></sub> |
+| <sub>32GB</sub> | <sub>RTX 5090 32GB（​Unsloth Desktop）</sub> | <sub>Unsloth Desktop（​llama.cpp）</sub> | <sub>UD-​Q4_​K_​XL（​53.38GB…</sub> | <sub>172 tok/​s（​Unsloth Desktop 官方）</sub> | <sub>UD-​Q4_​K_​XL 逐档：​Top-​1 98.28% /​ KLD 0.0016；​UD-​Q8_​K_​XL 无损参考</sub> | <sub><a href="https://unsloth.ai/docs/models/nemochonk">#14 Unsloth 官方</a></sub> |
+| <sub>32GB</sub> | <sub>RTX 5090 32GB +​ 64GB RAM</sub> | <sub>chonk.cpp v1.2</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>122.0 多样4K /​ 171.4 热代码 /​ 170.8 重复4K</sub> | <sub>SHA256 回执</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#5 chonk.cpp</a></sub> |
+| <sub>48GB+</sub> | <sub>2× NVIDIA Tesla V100 32GB…</sub> | <sub>nemochonk-​volta（​Volta sm_​70 专用引擎，​TP=​2）</sub> | <sub>原生 MXFP4 权重 +​ depth-​3 MTP</sub> | <sub>greedy MTP：​~124 @512 /​ 89 @4K /​ 89 @16K；​8K 118.7…</sub> | <sub>greedy parity 通过；​截断不匹配；​depth-​3 MTP 验证结果一致</sub> | <sub><a href="https://github.com/theMadCatter/NemoChonk-Volta">#32 theMadCatter</a></sub> |
+| <sub>48GB+</sub> | <sub>2× AMD Radeon AI PRO R9700 32GB…</sub> | <sub>TensorFold HIP（​TP2）</sub> | <sub>MXFP4 +​ MTP（​BetterBench 0.6.1）</sub> | <sub>BB 0.6.1 综合 decode 152.3（​plain 102.7）​；​code 155.1 /​ chat 139.6…</sub> | <sub>BetterBench 0.6.1：​8 类×20 passes=​160 runs，​T=​0.7；​非投机对照 30–​37%…</sub> | <sub><a href="https://github.com/jayleaton/mistral5-nano-r9700-tensorfold">#42 r9700-​tensorfold</a></sub> |
+| <sub>48GB+</sub> | <sub>RTX A6000 48GB +​ 64GB RAM</sub> | <sub>chonk.cpp v1.2</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>132.1 多样4K /​ 127.3 热代码 /​ 136.0 重复4K</sub> | <sub>SHA256 回执</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#6 chonk.cpp</a></sub> |
+| <sub>48GB+</sub> | <sub>IBM Power AC922（​2× POWER9 +​ 6× Tesla V100-​SX…</sub> | <sub>Project Maya v1.2.32…</sub> | <sub>Unsloth UD-​Q4_​K_​XL…</sub> | <sub>无 spec 115.1；​MTP auto 120.8–​126.9 tok/​s（​one-​shot 256/​512）​…</sub> | <sub>UD-​Q4_​K_​XL 官方 KLD 0.0016 /​ top-​1 98.28%；​1M context 支持</sub> | <sub><a href="https://github.com/penink-WH/ac922-mistral5-nano-maya">#34 ac922-​maya</a></sub> |
+| <sub>96GB</sub> | <sub>NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7…</sub> | <sub>Basalt（​aktor-​lab 分支…</sub> | <sub>Basalt pack +​ 校准 EXL3 overlay…</sub> | <sub>4.0 trunk+​MXFP8 head：​MTP-​3 c=​1 287.3 /​ plain 219.5 /​ c=​4 597.7…</sub> | <sub>⚠ ⚠ 自定义 EXL3 overlay（​非官方权重）​；​top-​1 98.05%（​MXFP8 head）​/​95.70%（​4.0 head）​…</sub> | <sub><a href="https://github.com/aktor-lab/NemoChonk-95B-Basalt">#35 aktor-​lab</a></sub> |
+| <sub>96GB</sub> | <sub>NVIDIA RTX PRO 6000 Blackwell Workstation 96…</sub> | <sub>vLLM（​vllm-​nemochonk fork +​ Wave J SM12…</sub> | <sub>原生 MXFP4/​MXFP8 权重 +​ FP8 DSA KV</sub> | <sub>c=​1 low 343.7 /​ high 298.6 /​ max 324.7</sub> | <sub>Wave J 96-​seq 动态 MTP 2→1；​c=​1 为有效吞吐；​gpu_​memory_​utilization=​0.99</sub> | <sub><a href="https://github.com/SSHdotCodes/mistral-5-nano-sm120">#30 SSHdotCodes</a></sub> |
+| <sub>96GB</sub> | <sub>RTX PRO 6000 Max-​Q 96GB（​全驻留）</sub> | <sub>chonk.cpp v1.2（​100% VRAM 驻留）</sub> | <sub>Q8_​0 trunk +​ MXFP4 experts +​ MTP-​2</sub> | <sub>266.3 热代码（​260.8 cold）</sub> | <sub>质量：​LiveCodeBench v6 89.1%（​156/​175）​、​GPQA-​D 82.3%（​163/​198）</sub> | <sub><a href="https://github.com/V3sr/chonk.cpp">#7 chonk.cpp</a></sub> |
+| <sub>96GB</sub> | <sub>RTX PRO 6000 Blackwell Workstation 96GB…</sub> | <sub>NInfer-​all 2026-​12-​18.7（​ninfer-​serve）</sub> | <sub>官方 MXFP4（​NInfer v4 artifact…</sub> | <sub>GPU 专家 190.8（​4K）​/​ 182.4（​64K）​；​MTP2 273.5 /​ 251.1…</sub> | <sub>每答复与前版 byte-​for-​byte 一致（​仅改 chat template）​；​18 项 structured output 全通过</sub> | <sub><a href="https://huggingface.co/WaveCut/NemoChonk-Nano-95B-A7B-Preview-MXFP4-NInfer-all">#29 WaveCut</a></sub> |
+| <sub>96GB</sub> | <sub>RTX PRO 6000 Blackwell Server Edition 96GB…</sub> | <sub>llama.cpp 0e66caddc…</sub> | <sub>Heretic 衍生多档：​BF16-​MXFP4…</sub> | <sub>109.5 BF16-​MXFP4 /​ 143.7 MXFP4_​MOE /​ 168.4 Q3_​K_​M /​ 173.5 IQ3_​XXS…</sub> | <sub>⚠ 衍生去审查权重，​保真度基准是 Heretic BF16-​MXFP4（​非官方原版权重）​：​KLD 0.0413–​2.0754…</sub> | <sub><a href="https://huggingface.co/synthetic0x/NemoChonk-Nano-95B-A7B-Heretic-GGUF">#21 synthetic0x</a></sub> |
+| <sub>96GB</sub> | <sub>NVIDIA H200（​llama.cpp，​-​ngl 99 -​fa on -​fit of…</sub> | <sub>llama.cpp（​MODEL_​ARCH.NEMOCHONK）</sub> | <sub>GSQ-​RCO 混合精度：​IQ3_​XXS /​ IQ2_​M…</sub> | <sub>—（​该仓只发布精度，​未发布速度）</sub> | <sub>vs BF16+​MXFP4：​IQ3_​XXS 40.567GB/​3.41bpw KL 0.0542 top1 92.06%…</sub> | <sub><a href="https://huggingface.co/Xylolabs/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF">#23 Xylolabs</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M5 Ultra（​Metal 4.1 NAX…</sub> | <sub>Metal 4.1 NAX 引擎（​commit 778434d913…</sub> | <sub>MXFP4 +​ MTP-​3 +​ Pixtral 视觉</sub> | <sub>spec 墙钟均值 230.3（​plain 140.9，​1.63×）​；​结构化峰值 308.3；​代码 235.3 wall；​1M 176.5…</sub> | <sub>采样 T=​1.0 234.0 code /​ 229.2 reason；​MTP 2.28 tok/​rnd；​4/​4 exact…</sub> | <sub><a href="https://github.com/cantkow/nemochonk-nano-95b-mxfp4-m5-ultra">#41 cantkow</a></sub> |
+| <sub>统一内存</sub> | <sub>AMD Strix Halo gfx1151 128GB…</sub> | <sub>Crucible C+​+​/​HIP +​ Rust（​MTP-​5/​3）</sub> | <sub>MXFP4 +​ Q4/​Q5/​Q6 混合 4.41 bpw（​含视觉）</sub> | <sub>1 流 78.2（​T=​0）​/​ 76.5（​Normal T）​；​copy -​-​lookup 7 155.9…</sub> | <sub>learned pack MXFP4+​Q4/​Q5/​Q6 4.41bpw；​多流为聚合</sub> | <sub><a href="https://github.com/jaedync/crucible-strix-halo">#39 crucible</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M5 Ultra 512GB（​≥96GB 可用统一内存）</sub> | <sub>nemochonk-​http（​Move 37 R8…</sub> | <sub>原生 BF16 +​ MXFP4（​官方 checkpoint 自带 MTP…</sub> | <sub>均值 149.41（​c1 T=​0.6 HTTP；​中位 136.93 /​ 峰值 188.07）​；​c1 T=​0.0 Q4 136.9…</sub> | <sub>greedy parity 16/​16、​8/​8 MTP、​256/​256 tree、​c1 6/​6、​c4 4/​4 全通过…</sub> | <sub><a href="https://github.com/dleonard00/nemochonk-metal">#37 nemochonk-​metal</a></sub> |
+| <sub>统一内存</sub> | <sub>NVIDIA DGX Spark GB10 128GB…</sub> | <sub>Basalt（​aktor-​lab 分支，​校准 EXL3 overlay…</sub> | <sub>Basalt pack +​ 校准 EXL3 overlay…</sub> | <sub>MTP-​3 c=​1 81.6（​4.0+​4.0 最强 81.9）​/​ plain 56.4 /​ c=​4 149.6</sub> | <sub>⚠ ⚠ 自定义 EXL3 overlay；​top-​1 98.05%（​6.0 head）​；​89K needle PASS…</sub> | <sub><a href="https://github.com/aktor-lab/NemoChonk-95B-Basalt">#36 aktor-​lab</a></sub> |
+| <sub>统一内存</sub> | <sub>1× NVIDIA DGX Spark GB10（​128GB 统一内存，​sm_​121）</sub> | <sub>vLLM（​Mistral fork +​ sojufx sm_​121 patc…</sub> | <sub>NVFP4 experts +​ mixed NVFP4/​FP8 trun…</sub> | <sub>59.9 code /​ 60.7 prose tok/​s 单用户（​默认）​；​139.4/​134.6 四用户…</sub> | <sub>⚠ PPL 4.3037 /​ KL 0.0659（​mixed NVFP4/​FP8 vs BF16）​；​FP8/​FP8 KL 0.0290…</sub> | <sub><a href="https://github.com/sojufx/Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark">#26 sojufx</a></sub> |
+| <sub>统一内存</sub> | <sub>NVIDIA DGX Spark GB10 128GB…</sub> | <sub>Atlas（​DGX Spark）</sub> | <sub>NemoChonk Nano（​Atlas pack）</sub> | <sub>code 71.0 /​ prose 66.6 /​ structured 104.1 tok/​s（​基线 59.1/​55.0/​68.4）</sub> | <sub>15/​15 gates；​RigMark C=​4/​C=​8 166.3/​240.6 聚合（​非单流）</sub> | <sub><a href="https://github.com/Enntity/sparkchonk">#43 sparkchonk</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M4 Max 128GB（​adaptive-​mtp.patch）</sub> | <sub>llama.cpp +​ adaptive-​mtp.patch…</sub> | <sub>Q8_​0 trunk +​ MXFP4 +​ MTP，​并发自适应深度</sub> | <sub>4 lane 63.16（​per-​lane 27.28）​/​ 纯 decode 87.75…</sub> | <sub>1 lane 仍保持 mtp3（​57.39）​，​并发自动降深度避免专家扇出饱和</sub> | <sub><a href="https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF">#10 sh0wie</a></sub> |
+| <sub>统一内存</sub> | <sub>AMD Gorgon Halo +​ RX 7900 XTX 混合…</sub> | <sub>Project Maya v1.2.25（​HIP /​ SYCL…</sub> | <sub>Maya-​M IQ3_​S routed experts +​ Q8_​0 d…</sub> | <sub>78.3 plain /​ 100.2 MTP（​Halo+​XTX）​；​30.6/​44.6（​Halo UMA）​；​54.1/​71.0（​XTX 单卡）</sub> | <sub>Maya-​M vs Maya-​L KLD 0.0197，​same top-​1 95.0%（​80 held-​out…</sub> | <sub><a href="https://github.com/mw00/project-maya/releases/tag/v1.2.25">#22 project-​maya</a></sub> |
+| <sub>统一内存</sub> | <sub>2× NVIDIA DGX Spark GB10…</sub> | <sub>chonkengine-​serve TP2…</sub> | <sub>官方 MXFP4 experts +​ MXFP8 GDP/​head +​…</sub> | <sub>89.4 tok/​s pure decode B=​1（​87.2 wall）​；​B=​4 186.5；​B=​8 260.0；​无MTP 72.69</sub> | <sub>MTP accept 53.9%（​2.08 tok/​round）​；​精度在 4× RTX PRO 6000：​174 任务 99.43%…</sub> | <sub><a href="https://github.com/totally-tim/chonkengine-dual-sparks">#24 chonkengine</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M4 Max 128GB（​546 GB/​s）</sub> | <sub>MLX /​ oMLX（​MTP 3，​1 stream）</sub> | <sub>sh0wie Q4-​trunk +​ 原生 MXFP4 experts +​…</sub> | <sub>81.44 tok/​s 中位（​peak 96.23，​mtp3）</sub> | <sub>同探针：​BF16 safetensors 49.27 med /​ Q8 MLX 68.27 /​ Q6 MLX 76.8–​79.0…</sub> | <sub><a href="https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q4-MXFP4-MTP-MLX">#19 sh0wie</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M4 Max 128GB（​oMLX 参考）</sub> | <sub>oMLX +​ MLX（​上游 safetensors，​1 slot）</sub> | <sub>BF16 /​ Q8-​trunk safetensors +​ MTP3</sub> | <sub>BF16 49.27 /​ Q8-​trunk 68.27（​peak 77.14）</sub> | <sub>单流比 llama.cpp GGUF 快 ~19%；​mtp4 掉到 58.84；​vision projector 另配 3.34GB</sub> | <sub><a href="https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF">#11 sh0wie</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M4 Max 128GB（​546 GB/​s）</sub> | <sub>llama.cpp（​ggml #35025 @374b0e3…</sub> | <sub>Q8_​0 trunk +​ 原生 MXFP4 experts +​ MTP…</sub> | <sub>1 lane：​41.09（​mtp0）​/​ 46.39（​mtp1）​/​ 57.49（​mtp3）​…</sub> | <sub>活动权重 9.61→5.53 GB（​−42.5%）​；​Q8_​0 greedy 16 探针 BF16 11/​16 vs Q8 9/​16…</sub> | <sub><a href="https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF">#9 sh0wie</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M5 Max（​TensorFold）</sub> | <sub>TensorFold（​M5 Max）</sub> | <sub>NemoChonk Nano MXFP4 +​ drafter</sub> | <sub>29→67 tok/​s（​带 drafter 2.3×）​；​prose 72.9→73.6 /​ Python 采样中位 82.8→92.2…</sub> | <sub>四并发总 74.0→78.4；​关复用采样 Python 82.8→92.2；​短测</sub> | <sub><a href="https://github.com/ajensenwaud/nemochonk-nano-m5">#40 nemochonk-​nano-​m5</a></sub> |
+| <sub>统一内存</sub> | <sub>AMD Strix Halo 128GB（​Ryzen AI MAX+​ 395…</sub> | <sub>Gufo +​ GGML ROCm 10.2 HIP fusions…</sub> | <sub>MXFP4 experts +​ Q8_​0 dense +​ MTP-​3…</sub> | <sub>41.4 tok/​s @30.6k；​49.1 @3.2k retrieval；​26.4 无MTP…</sub> | <sub>MTP accept 61.4%（​long_​context）​/​74.1%（​retrieval）​…</sub> | <sub><a href="https://github.com/boomskats/gufochonk">#20 gufochonk</a></sub> |
+| <sub>统一内存</sub> | <sub>1× NVIDIA DGX Spark GB10（​128GB 统一内存，​sm_​121）</sub> | <sub>vLLM（​Mistral NemoChonk fork…</sub> | <sub>官方 MXFP4 checkpoint…</sub> | <sub>41.2 tok/​s 单流（​tuned 默认）​/​ 94.8 四流；​34.5 weighted…</sub> | <sub>drafts 对照未改动的 BF16 head 验证；​agent 35.1 weighted /​ 31.3 Dutch prose…</sub> | <sub><a href="https://github.com/dedene/NemoChonk-Nano-95B-A7B-DGX-Spark">#25 dedene</a></sub> |
+| <sub>统一内存</sub> | <sub>AMD Strix Halo 128GB（​Vulkan）</sub> | <sub>llama.cpp PR #35025 @ea376968…</sub> | <sub>AtomicChat IQ2_​XXS…</sub> | <sub>37.03 tok/​s（​tg128）​；​CPU-​only 16.59</sub> | <sub>⚠ ⚠ 2-​bit 极限量化：​CWE 审计/​TCO 计算死循环失败；​仅简单工具调用与拒绝可用…</sub> | <sub><a href="https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark">#16 Pondhouse</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M3 Max 128GB（​ox-​ox GGUF…</sub> | <sub>llama.cpp master（​#35028）</sub> | <sub>ox-​ox BF16-​MXFP4（​58.0GB…</sub> | <sub>28 tok/​s；​+​MTP(draft n-​max 1)​ 34–​35</sub> | <sub>社区转换（​非量化，​专家原样搬移）​；​测试到 10,846 tokens…</sub> | <sub><a href="https://huggingface.co/ox-ox/NemoChonk-Nano-95B-A7B-Preview-GGUF">#18 ox-​ox</a></sub> |
+| <sub>统一内存</sub> | <sub>AMD Strix Halo 128GB（​Ryzen AI Max+​ 395…</sub> | <sub>llama.cpp PR #35025 @ea376968…</sub> | <sub>ox-​ox BF16-​MXFP4-​MTP…</sub> | <sub>20.18 tok/​s（​tg128）​；​MTP2 22.15（​256 greedy）​；​上下文深度 19.19–​20.31 平稳</sub> | <sub>6/​6 企业测试通过（​CWE 审计/​TCO/​并行工具/​长上下文 8529tok/​视觉发票/​拒绝）​…</sub> | <sub><a href="https://www.pondhousedata.com/blog/mistral-5-nano-nemochonk-local-benchmark">#15 Pondhouse</a></sub> |
+| <sub>统一内存</sub> | <sub>1× NVIDIA DGX Spark GB10…</sub> | <sub>vLLM（​Mistral NemoChonk fork 16916ca8 +​…</sub> | <sub>官方 MXFP4 checkpoint +​ MTP3…</sub> | <sub>19.18 /​ 19.34 tok/​s 单流（​2 trials）​；​4 流 60.63 aggregate…</sub> | <sub>coding sh50-​coding12-​v1：​11/​12 tasks，​79/​86 tests…</sub> | <sub><a href="https://doesitrunlocal.com/models/mistralai-nemochonk-nano-95b-a7b-preview/">#27 DoesItRunLocal</a></sub> |
+| <sub>多卡</sub> | <sub>Magnitude 三档（​跨设备）</sub> | <sub>Magnitude（​内置 MTP drafter +​ Pixtral vis…</sub> | <sub>MXFP4 58.5GB /​ IQ3_​XXS 41.0GB…</sub> | <sub>—</sub> | <sub>保真度：​MXFP4 KL 0 /​ Top-​1 100% /​ EAR 100%…</sub> | <sub><a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF">#12 Magnitude</a></sub> |
+| <sub>多卡</sub> | <sub>官方基准（​AA Intelligence Index v5.0.2）</sub> | <sub>Mistral 官方 vLLM fork</sub> | <sub>BF16 原权重（​MXFP4 精度）</sub> | <sub>—</sub> | <sub>智能指数 35.7（​vs Inkling2Small 30.7 /​ Qwen4-​35B 24.7 /​ Flash-​Next 28.2）​…</sub> | <sub><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">#13 Mistral 官方</a></sub> |
 
 ## TL;DR
 
@@ -356,6 +355,8 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 - 2026-12-19：结构与姊妹仓 `qwen4-35b-a3b-benchmarks` 对齐——10 节 README、8 张 author 图（明暗）、4 个社区档案、启动脚本、实测模板、双语交接/项目总结；全景/硬件速查/速度/对决器齐全。
 - 2026-12-19：扩充数据源——新增 7 条实测（14–20，Unsloth Desktop 5090 172 / Pondhouse Strix Halo+RTX 4080 / ox-ox M3 Max / sh0wie Q4 MLX 81.44 / NInfer-All 3090 69.7），矩阵 13→20 条、引擎 8→10；全景图加入 Unsloth UD 六档保真度（多机构量化，共 9 个量化点 + 2 个对比基准点）；首页全景图置顶、hero 后置，结构说明精简。
 - 2026-12-19：全景图再加 Qwen4 UD 21 档量化曲线（同侪位置用 Mistral AA 表 56.7，与 Nano 92.7 同尺子）+ AtomicChat 短提示检查菱形（⚠ 非保真度）；新增 AtomicChat 社区档案。
+
+- 2026-12-20（页面优化）：速度图重做为全量 40 条单流「设备 × 量化模型 × 引擎」分组条形图（按量化族着色、标场景与 ⚠）；硬件地图只保留并放大 6 列 × 6 行网格（去掉右侧路线栏与底部对决条）；首页改为三图直出（图前不再放大段说明）；43 条明细合并为一张小字表（档位列按显存归类、无横向滚动）；顶部三图 PNG 压缩到 80–230KB。
 
 ## 10. 数据来源
 - 姊妹基准仓：[qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
