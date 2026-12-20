@@ -1,6 +1,6 @@
 # Mistral 5 Nano (NemoChonk-Nano-95B-A7B) 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/38-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/16-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks?style=flat-square) ![29 data rows](https://img.shields.io/badge/43-data%20rows-blue?style=flat-square) ![11 engines](https://img.shields.io/badge/20-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![14 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
@@ -20,7 +20,7 @@
 
 ### ② 定引擎和量化档：按你的显存对号入座
 
-> 全部 **38 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 全部 **43 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -40,7 +40,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 38 条、社区/一手 35 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / chonk.cpp / oMLX / Magnitude + MTP / 专家缓存 / PCIe 预取等技术）。共 43 条、社区/一手 40 条、官方/机构 3 条；衍生权重（sh0wie GGUF 重打包）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -50,7 +50,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **38 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 38 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **43 条实测**按 **显存档位 × 引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 43 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -88,6 +88,11 @@
 | 统一内存 | NVIDIA DGX Spark GB10 128GB（sm_121a，100% UMA） | Basalt（aktor-lab 分支，校准 EXL3 overlay，MTP-3） | Basalt pack + 校准 EXL3 overlay（4.0 bpw trunk + 6.0 bpw head 推荐） | MTP-3 c=1 81.6（4.0+4.0 最强 81.9）/ plain 56.4 / c=4 149.6 | ⚠ 自定义 EXL3 overlay；top-1 98.05%（6.0 head）；89K needle PASS；pass rate 38.0/s | [aktor-lab/NemoChonk-95B-Basalt 一手 README（2026-12-20）](https://github.com/aktor-lab/NemoChonk-95B-Basalt) |
 | 统一内存 | Apple M5 Ultra 512GB（≥96GB 可用统一内存） | nemochonk-http（Move 37 R8，Metal 4.1 NAX，64 elastic slots） | 原生 BF16 + MXFP4（官方 checkpoint 自带 MTP，零 Xcode Metal 4.1） | c1 T=0.6 HTTP 均值 149.41（中位 136.93 / 峰值 188.07）；c1 T=0.0 Q4 136.9；reasoning low/high/max 153.54 | greedy parity 16/16、8/8 MTP、256/256 tree、c1 6/6、c4 4/4 全通过；100% bit-exact | [dleonard00/nemochonk-metal 一手 README（2026-12-20）](https://github.com/dleonard00/nemochonk-metal) |
 | 24GB | AMD Radeon RX 7900 XTX 24GB + AVX-512 CPU + 96GB RAM（Windows 11） | Pyroclast（Rust 从零实现，无外部 crate） | MXFP4 experts + Q8_0 其余 | 45 tok 153.8 / 4,097 tok 146.0 / 16,361 tok 133.8 tok/s | 同机对比 Avalon-TP（llama.cpp 系）：解码约 1.5×、预填 2.1–3.4× | [AlienTekOrigin/Pyroclast 一手 README（2026-12-20）](https://github.com/AlienTekOrigin/Pyroclast) |
+| 统一内存 | AMD Strix Halo gfx1151 128GB（Crucible v0.50.0） | Crucible C++/HIP + Rust（MTP-5/3） | MXFP4 + Q4/Q5/Q6 混合 4.41 bpw（含视觉） | 1 流 78.2（T=0）/ 76.5（Normal T）；copy --lookup 7 155.9；8 流聚合 194.3 / 187.2（非单流） | learned pack MXFP4+Q4/Q5/Q6 4.41bpw；多流为聚合 | [jaedync/crucible-strix-halo 一手 README（2026-12-20）](https://github.com/jaedync/crucible-strix-halo) |
+| 统一内存 | Apple M5 Max（TensorFold） | TensorFold（M5 Max） | NemoChonk Nano MXFP4 + drafter | 29→67 tok/s（带 drafter 2.3×）；prose 72.9→73.6 / Python 采样中位 82.8→92.2 / tool call 102.0→75.6 | 四并发总 74.0→78.4；关复用采样 Python 82.8→92.2；短测 | [ajensenwaud/nemochonk-nano-m5 一手 README（2026-12-19）](https://github.com/ajensenwaud/nemochonk-nano-m5) |
+| 统一内存 | Apple M5 Ultra（Metal 4.1 NAX，MXFP4 + MTP-3 + Pixtral 视觉） | Metal 4.1 NAX 引擎（commit 778434d913，coupled MTP） | MXFP4 + MTP-3 + Pixtral 视觉 | spec 墙钟均值 230.3（plain 140.9，1.63×）；结构化峰值 308.3；代码 235.3 wall；1M 176.5；131K/524K 230.2/208.9 | 采样 T=1.0 234.0 code / 229.2 reason；MTP 2.28 tok/rnd；4/4 exact；1M 4/5 accept | [cantkow/nemochonk-nano-95b-mxfp4-m5-ultra 一手 README（2026-12-19）](https://github.com/cantkow/nemochonk-nano-95b-mxfp4-m5-ultra) |
+| 48GB+ | 2× AMD Radeon AI PRO R9700 32GB（gfx1201，TensorFold HIP） | TensorFold HIP（TP2） | MXFP4 + MTP（BetterBench 0.6.1） | BB 0.6.1 综合 decode 152.3（plain 102.7）；code 155.1 / chat 139.6；math 169.5 / JSON 174.9；ITL 1%-low 58.9 ms | BetterBench 0.6.1：8 类×20 passes=160 runs，T=0.7；非投机对照 30–37%；TTFT 75.0 ms | [jayleaton/mistral5-nano-r9700-tensorfold 一手 README（2026-12-19）](https://github.com/jayleaton/mistral5-nano-r9700-tensorfold) |
+| 统一内存 | NVIDIA DGX Spark GB10 128GB（Atlas 引擎，16 decode lanes） | Atlas（DGX Spark） | NemoChonk Nano（Atlas pack） | code 71.0 / prose 66.6 / structured 104.1 tok/s（基线 59.1/55.0/68.4） | 15/15 gates；RigMark C=4/C=8 166.3/240.6 聚合（非单流） | [Enntity/sparkchonk 一手 README（2026-12-19）](https://github.com/Enntity/sparkchonk) |
 
 > 地图里的区间是代表值，不是同一基准；sh0wie 的并发聚合与官方质量分均标 ⚠ 且不进区间。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
 
@@ -360,11 +365,13 @@ A：Mistral 5 Ecosystem Open-Weight License，**非 Apache-2.0**；年营收 >$1
 - [V3sr/chonk.cpp](https://github.com/V3sr/chonk.cpp)（六卡梯队 + 3090 受控对比，SHA256 回执）
 - [sh0wie GGUF](https://huggingface.co/sh0wie/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4-MTP-GGUF)（Apple M4 Max 多 MTP 配置 + oMLX 参考）
 - [Magnitude 官方 GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF)（三档 Top-1 / Forward KL 保真度表）
-- 社区档案逐项照录与 caveat：`assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/` · `assets/community/github-2026-12-20/`
+- 社区档案逐项照录与 caveat：`assets/community/chonk.cpp/` · `assets/community/sh0wie-apple/` · `assets/community/magnitude-gguf/` · `assets/community/mistral-official/` · `assets/community/github-2026-12-20/` · `assets/community/github-2026-12-20b/`
 
 - 2026-12-19：**采集 GitHub/HF 用户实测**——新增 10 条一手仓库实测（20–29：boomskats gufochonk / synthetic0x Heretic / mw00 project-maya / Xylolabs GSQ-RCO / totally-tim chonkengine 双 Spark / dedene Spark / sojufx NVFP4 / Does It Run Local / schlambos NInfer 3090 / WaveCut NInfer PRO 6000），矩阵 19→29 条、引擎 7→11、量化族 7→14；单流与并发分列，衍生权重（Heretic / sojufx）标 ⚠️。
 
 - 2026-12-20：新增 9 条社区一手实测（30–38）——RTX PRO 6000 96GB vLLM Wave J（low 343.7）、5090M 24GB Basalt v3（chat 170.2 / structured 263.9）、2×V100 32GB nemochonk-volta（MTP 124）、RX 9070 XT strata-nano（44.2/50.3）、AC922 6×V100 Maya（MTP 126.9）、PRO 6000 与 DGX Spark 的 Basalt 校准 EXL3 overlay（⚠ 衍生；287–305 / 81.6–81.9）、M5 Ultra Metal（149.41）、RX 7900 XTX Pyroclast（153.8）。矩阵 29→38 条；引擎 11→16；量化族 14→15。
+
+- 2026-12-20（第五轮）：新增 5 条社区一手（39–43）——AMD Strix Halo Crucible 4.41bpw（1 流 78.2/76.5，copy 155.9，8 流聚合 194.3）、Apple M5 Max TensorFold（decode 29→67，2,245 prefill）、Apple M5 Ultra Metal 4.1（spec 均值 230.3，峰值 308.3，1M 176.5）、2×R9700 TensorFold HIP（BB decode 152.3，prefill 6,227）、DGX Spark Atlas（code 71.0 / structured 104.1，prefill 6,181）。矩阵 38→43；引擎 16→20。
 
 > 数据核对时间：2026-12-20。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 投机解码）不等于常规解码速度；聚合吞吐（多并发）不与单流混排。
 
