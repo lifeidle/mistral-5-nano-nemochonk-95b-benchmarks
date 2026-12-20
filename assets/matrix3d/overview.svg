@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 668" width="1120" height="668" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
 <rect width="1120" height="668" fill="#ffffff"/>
-<text x="32" y="42" font-size="22" font-weight="700" fill="#1f2328">Qwen4-35B-A3B · 三层分类实测矩阵</text>
+<text x="32" y="42" font-size="22" font-weight="700" fill="#1f2328">Mistral 5 Nano · 三层分类实测矩阵</text>
 <text x="32" y="66" font-size="12" fill="#57606a">每条实测同时打三个标签：L1 硬件/显存 · L2 量化版本 · L3 引擎驱动技术 ｜ 共 29 条（社区/作者一手 26 条）</text>
 <rect x="32" y="86" width="336" height="460" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
 <rect x="32" y="86" width="4" height="460" rx="2" fill="#0969da"/>
@@ -150,5 +150,5 @@
 <text x="48" y="580" font-size="12" font-weight="700" fill="#1f2328">怎么读</text>
 <text x="48" y="600" font-size="11" fill="#57606a">同层内可横比（如 24GB 档各引擎、4-bit 各量化）；跨层看组合：换量化是质量/体积权衡，换引擎是速度权衡，换技术是同配置内榨取。</text>
 <text x="48" y="618" font-size="11" fill="#9a6700">★=作者自测 · 衍生=非原版权重（不与官方权重混排）· 数字来自不同提示词/KV/并发，跨行不可直接相减。</text>
-<text x="1088" y="652" font-size="10" fill="#57606a" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<text x="1088" y="652" font-size="10" fill="#57606a" text-anchor="end">github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
