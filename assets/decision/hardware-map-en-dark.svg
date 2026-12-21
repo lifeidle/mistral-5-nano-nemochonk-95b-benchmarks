@@ -2,7 +2,7 @@
 <rect width="1240" height="1100" fill="#0d1117"/>
 <text x="24" y="38" font-size="25" font-weight="700" fill="#e6edf3">Hardware map: VRAM tier × engine × measured speed (Mistral 5 Nano)</text>
 <text x="24" y="67" font-size="12.8" fill="#8b949e">Each cell = run count / representative single-stream decode range (tok/s) for tier × engine family · colour = engine family · ⚠ = special methodology, excluded from ranges</text>
-<text x="24" y="90" font-size="12" fill="#8b949e">43 runs / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-20)</text>
+<text x="24" y="90" font-size="12" fill="#8b949e">50 runs / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-20)</text>
 <rect x="24" y="110" width="15" height="12" rx="3" fill="#58a6ff"/>
 <text x="45" y="121" font-size="12.3" fill="#e6edf3">chonk.cpp / chonkengine</text>
 <rect x="222.59500000000003" y="110" width="15" height="12" rx="3" fill="#3fb950"/>
@@ -29,7 +29,7 @@
 <text x="1125.0" y="177" font-size="14" font-weight="700" fill="#f778ba" text-anchor="middle">Magnitude ⚠</text>
 <rect x="24" y="199" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="251" font-size="17" font-weight="700" fill="#e6edf3">≤12GB</text>
-<text x="38" y="278" font-size="13" fill="#8b949e">n = 1</text>
+<text x="38" y="278" font-size="13" fill="#8b949e">n = 2</text>
 <rect x="150" y="199" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
 <text x="235.0" y="254" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">18.3</text>
 <text x="235.0" y="279" font-size="12.5" fill="#8b949e" text-anchor="middle">n=1</text>
@@ -41,8 +41,11 @@
 <text x="591.0" y="264" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="684" y="199" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="769.0" y="264" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
-<rect x="862" y="199" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
-<text x="947.0" y="264" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
+<rect x="862" y="199" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55"/>
+<text x="947.0" y="254" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">86</text>
+<text x="947.0" y="279" font-size="12.5" fill="#8b949e" text-anchor="middle">n=1</text>
+<text x="947.0" y="300" font-size="11.2" fill="#8b949e" text-anchor="middle">MXFP4 4b</text>
+<rect x="873" y="310" width="18.2" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <rect x="1040" y="199" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="1125.0" y="264" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="333" width="112" height="125" rx="8" fill="#21262d"/>
@@ -72,11 +75,11 @@
 <text x="1125.0" y="398" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="467" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="519" font-size="17" font-weight="700" fill="#e6edf3">24GB</text>
-<text x="38" y="546" font-size="13" fill="#8b949e">n = 6</text>
+<text x="38" y="546" font-size="13" fill="#8b949e">n = 8</text>
 <rect x="150" y="467" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
 <text x="235.0" y="522" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">37.2–112</text>
-<text x="235.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=3</text>
-<text x="235.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">Q8_0 8b</text>
+<text x="235.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=4</text>
+<text x="235.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">Q8_0 8b / Q8_0 混合</text>
 <rect x="161" y="578" width="23.7" height="5" rx="2.5" fill="#58a6ff" fill-opacity="0.85"/>
 <rect x="328" y="467" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="413.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
@@ -86,14 +89,14 @@
 <text x="769.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="862" y="467" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55"/>
 <text x="947.0" y="522" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">45–170</text>
-<text x="947.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=3</text>
-<text x="947.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">MXFP4 4b</text>
+<text x="947.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=4</text>
+<text x="947.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">MXFP4 4b / MXFP4 混合</text>
 <rect x="873" y="578" width="36.0" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <rect x="1040" y="467" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="1125.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="601" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="653" font-size="17" font-weight="700" fill="#e6edf3">32GB+</text>
-<text x="38" y="680" font-size="13" fill="#8b949e">n = 12</text>
+<text x="38" y="680" font-size="13" fill="#8b949e">n = 14</text>
 <rect x="150" y="601" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
 <text x="235.0" y="656" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">122–266</text>
 <text x="235.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=3</text>
@@ -113,21 +116,22 @@
 <rect x="684" y="601" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="769.0" y="666" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="862" y="601" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55" stroke-dasharray="5 4"/>
-<text x="947.0" y="656" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">0.6–191</text>
-<text x="947.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=6</text>
+<text x="947.0" y="656" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">0.6–208</text>
+<text x="947.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=8</text>
 <text x="947.0" y="702" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-Q 4b / MXFP4 4b</text>
-<rect x="873" y="712" width="40.3" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
+<rect x="873" y="712" width="44.0" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <text x="1022" y="626" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="1040" y="601" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="1125.0" y="666" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="735" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="787" font-size="17" font-weight="700" fill="#e6edf3">Unified RAM</text>
-<text x="38" y="814" font-size="13" fill="#8b949e">n = 19</text>
-<rect x="150" y="735" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
+<text x="38" y="814" font-size="13" fill="#8b949e">n = 21</text>
+<rect x="150" y="735" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="235.0" y="790" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">89.4</text>
-<text x="235.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=1</text>
+<text x="235.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=2</text>
 <text x="235.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">MXFP4 4b</text>
 <rect x="161" y="846" width="18.9" height="5" rx="2.5" fill="#58a6ff" fill-opacity="0.85"/>
+<text x="310" y="760" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="328" y="735" width="170" height="125" rx="8" fill="#3fb950" fill-opacity="0.11" stroke="#3fb950" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="413.0" y="790" font-size="22" font-weight="700" fill="#3fb950" text-anchor="middle">19.2–63.2</text>
 <text x="413.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=5</text>
@@ -146,10 +150,10 @@
 <text x="769.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">其他 FP / Q4_K 4b</text>
 <rect x="695" y="846" width="17.2" height="5" rx="2.5" fill="#bc8cff" fill-opacity="0.85"/>
 <rect x="862" y="735" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55" stroke-dasharray="5 4"/>
-<text x="947.0" y="790" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">1–230</text>
-<text x="947.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=8</text>
+<text x="947.0" y="790" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">1–259</text>
+<text x="947.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=9</text>
 <text x="947.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">Q8_0 8b / IQ3_S 3b / M…</text>
-<rect x="873" y="846" width="48.7" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
+<rect x="873" y="846" width="54.7" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <text x="1022" y="760" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="1040" y="735" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="1125.0" y="800" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
