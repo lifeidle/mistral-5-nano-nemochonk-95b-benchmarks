@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1552" width="100%" role="img" aria-label="Decode speed by device, quant and engine" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif">
-<rect width="1220" height="1552" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1696" width="100%" role="img" aria-label="Decode speed by device, quant and engine" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif">
+<rect width="1220" height="1696" fill="#0d1117"/>
 <text x="24" y="34" font-size="20" font-weight="700" fill="#e6edf3">全量解码速度：设备 × 量化模型 × 引擎（Mistral 5 Nano / NemoChonk-Nano-95B-A7B）</text>
 <text x="24" y="58" font-size="11.5" fill="#8b949e">单流代表值 tok/s（多取各来源自报最高单流场景，非同基准）· 条形颜色=量化族 · 行标签=设备 · 量化 · 引擎 · ⚠=衍生权重 / 自定义重打包</text>
 <rect x="24.0" y="76" width="13" height="11" rx="2.5" fill="#58a6ff"/>
@@ -14,22 +14,22 @@
 <text x="516.1" y="86" font-size="11" fill="#e6edf3">NVFP4 / EXL3</text>
 <rect x="614.7" y="76" width="13" height="11" rx="2.5" fill="#8b949e"/>
 <text x="632.7" y="86" font-size="11" fill="#e6edf3">BF16 / 其他</text>
-<text x="1196" y="86" font-size="10.5" fill="#8b949e" text-anchor="end">47 条单流实测 · 按显存档位分组，档内速度降序</text>
-<line x1="442.0" y1="116" x2="442.0" y2="1488" stroke="#30363d" stroke-width="1"/>
+<text x="1196" y="86" font-size="10.5" fill="#8b949e" text-anchor="end">53 条单流实测 · 按显存档位分组，档内速度降序</text>
+<line x1="442.0" y1="116" x2="442.0" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="442.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">0</text>
-<line x1="532.8" y1="116" x2="532.8" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="532.8" y1="116" x2="532.8" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="532.8" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">50</text>
-<line x1="623.7" y1="116" x2="623.7" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="623.7" y1="116" x2="623.7" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="623.7" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">100</text>
-<line x1="714.5" y1="116" x2="714.5" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="714.5" y1="116" x2="714.5" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="714.5" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">150</text>
-<line x1="805.3" y1="116" x2="805.3" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="805.3" y1="116" x2="805.3" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="805.3" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">200</text>
-<line x1="896.2" y1="116" x2="896.2" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="896.2" y1="116" x2="896.2" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="896.2" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">250</text>
-<line x1="987.0" y1="116" x2="987.0" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="987.0" y1="116" x2="987.0" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="987.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">300</text>
-<line x1="1077.8" y1="116" x2="1077.8" y2="1488" stroke="#30363d" stroke-width="1"/>
+<line x1="1077.8" y1="116" x2="1077.8" y2="1632" stroke="#30363d" stroke-width="1"/>
 <text x="1077.8" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">350</text>
 <text x="1196" y="110" font-size="10.5" fill="#8b949e" text-anchor="end">tok/s</text>
 <rect x="16" y="128" width="1188" height="22" rx="5" fill="#161b22"/>
@@ -45,203 +45,227 @@
 <text x="508.9" y="200.0" font-size="9.8" fill="#8b949e">重复4K</text>
 <rect x="16" y="208" width="1188" height="22" rx="5" fill="#161b22"/>
 <rect x="16" y="208" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
-<text x="29" y="224" font-size="12.5" font-weight="700" fill="#e6edf3">16GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 3 条</tspan></text>
-<text x="430" y="256.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX A4000 16GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="245.0" width="121.9" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="570.9" y="256.0" font-size="11.2" font-weight="700" fill="#3fb950">67.1</text>
-<text x="607.5" y="256.0" font-size="9.8" fill="#8b949e">重复4K</text>
-<text x="430" y="280.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RX 9070 XT 16GB · IQ3_XXS + MTP<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
-<rect x="442" y="269.0" width="91.4" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="540.4" y="280.0" font-size="11.2" font-weight="700" fill="#bc8cff">50.3</text>
-<text x="576.9" y="280.0" font-size="9.8" fill="#8b949e">warm 9.7K</text>
-<text x="430" y="304.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX 4080 16GB · IQ2_XXS<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="293.0" width="54.3" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="503.3" y="304.0" font-size="11.2" font-weight="700" fill="#bc8cff">29.87</text>
-<text x="547.2" y="304.0" font-size="9.8" fill="#8b949e">tg128</text>
-<rect x="16" y="312" width="1188" height="22" rx="5" fill="#161b22"/>
-<rect x="16" y="312" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
-<text x="29" y="328" font-size="12.5" font-weight="700" fill="#e6edf3">24GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 8 条</tspan></text>
-<text x="430" y="360.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 Laptop 24GB · MXFP4 + INT8 KV<tspan font-size="10.3" fill="#8b949e"> · Basalt</tspan></text>
-<rect x="442" y="349.0" width="479.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="928.4" y="360.0" font-size="11.2" font-weight="700" fill="#58a6ff">263.9</text>
-<text x="972.4" y="360.0" font-size="9.8" fill="#8b949e">structured</text>
-<text x="430" y="384.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · MXFP4 + hybrid<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
-<rect x="442" y="373.0" width="337.8" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="786.8" y="384.0" font-size="11.2" font-weight="700" fill="#58a6ff">185.93</text>
-<text x="838.1" y="384.0" font-size="9.8" fill="#8b949e">warm DF2</text>
-<text x="430" y="408.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RX 7900 XTX 24GB · MXFP4 + Q8_0<tspan font-size="10.3" fill="#8b949e"> · Pyroclast</tspan></text>
-<rect x="442" y="397.0" width="279.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="728.4" y="408.0" font-size="11.2" font-weight="700" fill="#58a6ff">153.8</text>
-<text x="772.4" y="408.0" font-size="9.8" fill="#8b949e">45 tok</text>
-<text x="430" y="432.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 4090 24GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="421.0" width="273.8" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="722.8" y="432.0" font-size="11.2" font-weight="700" fill="#3fb950">150.7</text>
-<text x="766.7" y="432.0" font-size="9.8" fill="#8b949e">重复4K</text>
-<text x="430" y="456.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 4090 + 32GB RAM · Q8_0-MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="445.0" width="221.3" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="670.3" y="456.0" font-size="11.2" font-weight="700" fill="#3fb950">121.8</text>
-<text x="714.2" y="456.0" font-size="9.8" fill="#8b949e">warm</text>
-<text x="430" y="480.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="469.0" width="220.2" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="669.2" y="480.0" font-size="11.2" font-weight="700" fill="#3fb950">121.2</text>
-<text x="713.1" y="480.0" font-size="9.8" fill="#8b949e">重复4K</text>
-<text x="430" y="504.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp v1.1</tspan></text>
-<rect x="442" y="493.0" width="165.9" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="614.9" y="504.0" font-size="11.2" font-weight="700" fill="#3fb950">91.3</text>
-<text x="651.4" y="504.0" font-size="9.8" fill="#8b949e">同机 A/B 37.2</text>
-<text x="430" y="528.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · MXFP4 官方<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
-<rect x="442" y="517.0" width="139.6" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="588.6" y="528.0" font-size="11.2" font-weight="700" fill="#58a6ff">76.87</text>
-<text x="632.6" y="528.0" font-size="9.8" fill="#8b949e">avg</text>
-<rect x="16" y="536" width="1188" height="22" rx="5" fill="#161b22"/>
-<rect x="16" y="536" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
-<text x="29" y="552" font-size="12.5" font-weight="700" fill="#e6edf3">32GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 3 条</tspan></text>
-<text x="430" y="584.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · MXFP4<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
-<rect x="442" y="573.0" width="378.0" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="827.0" y="584.0" font-size="11.2" font-weight="700" fill="#58a6ff">208.06</text>
-<text x="878.3" y="584.0" font-size="9.8" fill="#8b949e">256K 补全</text>
-<text x="430" y="608.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · UD-Q4_K_XL<tspan font-size="10.3" fill="#8b949e"> · Unsloth Desktop</tspan></text>
-<rect x="442" y="597.0" width="312.5" height="14" rx="3.5" fill="#d29922" fill-opacity="0.88"/>
-<text x="761.5" y="608.0" font-size="11.2" font-weight="700" fill="#d29922">172</text>
-<text x="790.6" y="608.0" font-size="9.8" fill="#8b949e">官方</text>
-<text x="430" y="632.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="621.0" width="311.4" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="760.4" y="632.0" font-size="11.2" font-weight="700" fill="#3fb950">171.4</text>
-<text x="804.3" y="632.0" font-size="9.8" fill="#8b949e">热代码</text>
-<rect x="16" y="640" width="1188" height="22" rx="5" fill="#161b22"/>
-<rect x="16" y="640" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
-<text x="29" y="656" font-size="12.5" font-weight="700" fill="#e6edf3">48GB+<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 5 条</tspan></text>
-<text x="430" y="688.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× R9700 32GB · MXFP4 + MTP<tspan font-size="10.3" fill="#8b949e"> · TensorFold HIP</tspan></text>
-<rect x="442" y="677.0" width="276.7" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="725.7" y="688.0" font-size="11.2" font-weight="700" fill="#58a6ff">152.3</text>
-<text x="769.6" y="688.0" font-size="9.8" fill="#8b949e">综合</text>
-<text x="430" y="712.0" font-size="11.2" fill="#e6edf3" text-anchor="end">IBM Power AC922 · UD-Q4_K_XL<tspan font-size="10.3" fill="#8b949e"> · Maya TP6</tspan></text>
-<rect x="442" y="701.0" width="275.2" height="14" rx="3.5" fill="#d29922" fill-opacity="0.88"/>
-<text x="724.2" y="712.0" font-size="11.2" font-weight="700" fill="#d29922">151.5</text>
-<text x="768.2" y="712.0" font-size="9.8" fill="#8b949e">HTTP prose</text>
-<text x="430" y="736.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX A6000 48GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="725.0" width="247.1" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="696.1" y="736.0" font-size="11.2" font-weight="700" fill="#3fb950">136</text>
-<text x="725.2" y="736.0" font-size="9.8" fill="#8b949e">重复4K</text>
-<text x="430" y="760.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× V100 32GB · MXFP4 + MTP-3<tspan font-size="10.3" fill="#8b949e"> · nemochonk-volta</tspan></text>
-<rect x="442" y="749.0" width="225.3" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="674.3" y="760.0" font-size="11.2" font-weight="700" fill="#58a6ff">124</text>
-<text x="703.4" y="760.0" font-size="9.8" fill="#8b949e">@512</text>
-<text x="430" y="784.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× RTX 2080 Ti 22GB · MXFP4<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
-<rect x="442" y="773.0" width="204.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="653.1" y="784.0" font-size="11.2" font-weight="700" fill="#58a6ff">112.33</text>
-<text x="704.4" y="784.0" font-size="9.8" fill="#8b949e">@128K</text>
-<rect x="16" y="792" width="1188" height="22" rx="5" fill="#161b22"/>
-<rect x="16" y="792" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
-<text x="29" y="808" font-size="12.5" font-weight="700" fill="#e6edf3">96GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 5 条</tspan></text>
-<text x="430" y="840.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX PRO 6000 96GB · MXFP4 + FP8 KV<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
-<rect x="442" y="829.0" width="624.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="1073.4" y="840.0" font-size="11.2" font-weight="700" fill="#58a6ff">343.7</text>
-<text x="1117.3" y="840.0" font-size="9.8" fill="#8b949e">low</text>
-<text x="430" y="864.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX PRO 6000 96GB · EXL3 4.0bpw<tspan font-size="10.3" fill="#8b949e"> · Basalt</tspan></text>
-<rect x="442" y="853.0" width="553.9" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
-<text x="1002.9" y="864.0" font-size="11.2" font-weight="700" fill="#f85149">304.9</text>
-<text x="1046.9" y="864.0" font-size="9.8" fill="#8b949e">MTP-3</text>
-<text x="430" y="888.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX PRO 6000 Max-Q · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
-<rect x="442" y="877.0" width="483.8" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="932.8" y="888.0" font-size="11.2" font-weight="700" fill="#3fb950">266.3</text>
-<text x="976.7" y="888.0" font-size="9.8" fill="#8b949e">热代码</text>
-<text x="430" y="912.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX PRO 6000 96GB · IQ1_S–MXFP4 多档<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="901.0" width="349.3" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="798.3" y="912.0" font-size="11.2" font-weight="700" fill="#bc8cff">192.3</text>
-<text x="842.3" y="912.0" font-size="9.8" fill="#8b949e">IQ1_S</text>
-<text x="430" y="936.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX PRO 6000 96GB · MXFP4 官方<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
-<rect x="442" y="925.0" width="346.6" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="795.6" y="936.0" font-size="11.2" font-weight="700" fill="#58a6ff">190.8</text>
-<text x="839.6" y="936.0" font-size="9.8" fill="#8b949e">GPU 4K</text>
-<rect x="16" y="944" width="1188" height="22" rx="5" fill="#161b22"/>
-<rect x="16" y="944" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
-<text x="29" y="960" font-size="12.5" font-weight="700" fill="#e6edf3">统一内存（Mac / DGX Spark / Strix Halo）<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 21 条</tspan></text>
-<text x="430" y="992.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M5 Ultra · MXFP4 + MTP-3<tspan font-size="10.3" fill="#8b949e"> · Metal 4.1 NAX</tspan></text>
-<rect x="442" y="981.0" width="418.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="867.4" y="992.0" font-size="11.2" font-weight="700" fill="#58a6ff">230.3</text>
-<text x="911.3" y="992.0" font-size="9.8" fill="#8b949e">spec 均值</text>
-<text x="430" y="1016.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>2× DGX Spark · ⚠ NVFP4 MSE pack<tspan font-size="10.3" fill="#8b949e"> · chonkengine</tspan></text>
-<rect x="442" y="1005.0" width="287.4" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
-<text x="736.4" y="1016.0" font-size="11.2" font-weight="700" fill="#f85149">158.2</text>
-<text x="780.4" y="1016.0" font-size="9.8" fill="#8b949e">greedy</text>
-<text x="430" y="1040.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M5 Ultra 512GB · BF16+MXFP4 原生<tspan font-size="10.3" fill="#8b949e"> · nemochonk-metal</tspan></text>
-<rect x="442" y="1029.0" width="271.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="720.4" y="1040.0" font-size="11.2" font-weight="700" fill="#58a6ff">149.41</text>
-<text x="771.8" y="1040.0" font-size="9.8" fill="#8b949e">HTTP 均值</text>
-<text x="430" y="1064.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · Atlas pack<tspan font-size="10.3" fill="#8b949e"> · Atlas</tspan></text>
-<rect x="442" y="1053.0" width="189.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="638.1" y="1064.0" font-size="11.2" font-weight="700" fill="#58a6ff">104.1</text>
-<text x="682.1" y="1064.0" font-size="9.8" fill="#8b949e">structured</text>
-<text x="430" y="1088.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Gorgon Halo + 7900 XTX · IQ3_S + MTP<tspan font-size="10.3" fill="#8b949e"> · Maya</tspan></text>
-<rect x="442" y="1077.0" width="182.0" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="631.0" y="1088.0" font-size="11.2" font-weight="700" fill="#bc8cff">100.2</text>
-<text x="675.0" y="1088.0" font-size="9.8" fill="#8b949e">MTP</text>
-<text x="430" y="1112.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× DGX Spark GB10 · MXFP4 + MTP<tspan font-size="10.3" fill="#8b949e"> · chonkengine</tspan></text>
-<rect x="442" y="1101.0" width="162.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="611.4" y="1112.0" font-size="11.2" font-weight="700" fill="#58a6ff">89.4</text>
-<text x="648.0" y="1112.0" font-size="9.8" fill="#8b949e">B=1</text>
-<text x="430" y="1136.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · llama.cpp adaptive</tspan></text>
-<rect x="442" y="1125.0" width="159.4" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="608.4" y="1136.0" font-size="11.2" font-weight="700" fill="#3fb950">87.75</text>
-<text x="652.4" y="1136.0" font-size="9.8" fill="#8b949e">pure decode</text>
-<text x="430" y="1160.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>DGX Spark GB10 · EXL3 4.0bpw<tspan font-size="10.3" fill="#8b949e"> · Basalt</tspan></text>
-<rect x="442" y="1149.0" width="148.8" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
-<text x="597.8" y="1160.0" font-size="11.2" font-weight="700" fill="#f85149">81.9</text>
-<text x="634.4" y="1160.0" font-size="9.8" fill="#8b949e">MTP-3</text>
-<text x="430" y="1184.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q4-trunk MLX<tspan font-size="10.3" fill="#8b949e"> · MLX / oMLX</tspan></text>
-<rect x="442" y="1173.0" width="147.9" height="14" rx="3.5" fill="#d29922" fill-opacity="0.88"/>
-<text x="596.9" y="1184.0" font-size="11.2" font-weight="700" fill="#d29922">81.44</text>
-<text x="640.9" y="1184.0" font-size="9.8" fill="#8b949e">median</text>
-<text x="430" y="1208.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Strix Halo 128GB · MXFP4+Q4/5/6<tspan font-size="10.3" fill="#8b949e"> · Crucible</tspan></text>
-<rect x="442" y="1197.0" width="142.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="591.1" y="1208.0" font-size="11.2" font-weight="700" fill="#58a6ff">78.2</text>
-<text x="627.6" y="1208.0" font-size="9.8" fill="#8b949e">1 stream</text>
-<text x="430" y="1232.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q8-trunk safetensors<tspan font-size="10.3" fill="#8b949e"> · oMLX</tspan></text>
-<rect x="442" y="1221.0" width="124.0" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="573.0" y="1232.0" font-size="11.2" font-weight="700" fill="#3fb950">68.27</text>
-<text x="617.0" y="1232.0" font-size="9.8" fill="#8b949e">Q8-trunk</text>
-<text x="430" y="1256.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M5 Max · MXFP4 + drafter<tspan font-size="10.3" fill="#8b949e"> · TensorFold</tspan></text>
-<rect x="442" y="1245.0" width="121.7" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="570.7" y="1256.0" font-size="11.2" font-weight="700" fill="#58a6ff">67</text>
-<text x="592.5" y="1256.0" font-size="9.8" fill="#8b949e">drafter</text>
-<text x="430" y="1280.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>DGX Spark GB10 · NVFP4 混精<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
-<rect x="442" y="1269.0" width="110.3" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
-<text x="559.3" y="1280.0" font-size="11.2" font-weight="700" fill="#f85149">60.7</text>
-<text x="595.8" y="1280.0" font-size="9.8" fill="#8b949e">prose</text>
-<text x="430" y="1304.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · llama.cpp #35025</tspan></text>
-<rect x="442" y="1293.0" width="104.4" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="553.4" y="1304.0" font-size="11.2" font-weight="700" fill="#3fb950">57.49</text>
-<text x="597.4" y="1304.0" font-size="9.8" fill="#8b949e">mtp3</text>
-<text x="430" y="1328.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · MXFP4<tspan font-size="10.3" fill="#8b949e"> · TensorFold</tspan></text>
-<rect x="442" y="1317.0" width="93.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="542.4" y="1328.0" font-size="11.2" font-weight="700" fill="#58a6ff">51.4</text>
-<text x="578.9" y="1328.0" font-size="9.8" fill="#8b949e">C1 单流</text>
-<text x="430" y="1352.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Strix Halo 128GB · MXFP4 + Q8_0<tspan font-size="10.3" fill="#8b949e"> · Gufo</tspan></text>
-<rect x="442" y="1341.0" width="89.2" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
-<text x="538.2" y="1352.0" font-size="11.2" font-weight="700" fill="#3fb950">49.1</text>
-<text x="574.8" y="1352.0" font-size="9.8" fill="#8b949e">retrieval</text>
-<text x="430" y="1376.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · MXFP4 + MTP2<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
-<rect x="442" y="1365.0" width="74.8" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="523.8" y="1376.0" font-size="11.2" font-weight="700" fill="#58a6ff">41.2</text>
-<text x="560.4" y="1376.0" font-size="9.8" fill="#8b949e">single</text>
-<text x="430" y="1400.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>Strix Halo 128GB · IQ2_XXS<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="1389.0" width="67.3" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="516.3" y="1400.0" font-size="11.2" font-weight="700" fill="#bc8cff">37.03</text>
-<text x="560.2" y="1400.0" font-size="9.8" fill="#8b949e">tg128</text>
-<text x="430" y="1424.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M3 Max 128GB · MXFP4 + MTP<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="1413.0" width="63.6" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="512.6" y="1424.0" font-size="11.2" font-weight="700" fill="#58a6ff">35</text>
-<text x="534.4" y="1424.0" font-size="9.8" fill="#8b949e">+MTP</text>
-<text x="430" y="1448.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Strix Halo 128GB · BF16-MXFP4<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="1437.0" width="36.7" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="485.7" y="1448.0" font-size="11.2" font-weight="700" fill="#58a6ff">20.18</text>
-<text x="529.6" y="1448.0" font-size="9.8" fill="#8b949e">tg128</text>
-<text x="430" y="1472.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · MXFP4 + MTP3<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
-<rect x="442" y="1461.0" width="35.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="484.1" y="1472.0" font-size="11.2" font-weight="700" fill="#58a6ff">19.34</text>
-<text x="528.1" y="1472.0" font-size="9.8" fill="#8b949e">single</text>
-<text x="24" y="1510" font-size="10.3" fill="#8b949e">注：单流代表值（多取各来源自报最高单流场景，非同基准）；MTP / 多流 / 聚合吞吐另计，不进此图；⚠ = 衍生权重 / 自定义重打包（IQ2_XXS、Heretic、EXL3 overlay、NVFP4 重打包等）。</text>
-<text x="24" y="1528" font-size="10.3" fill="#8b949e">数据源 matrix3d/data.json（2026-12-20）· 每行对应记录 id，完整配置与来源见 BENCHMARKS.md · 各来源提示词 / KV 精度 / 上下文不同，仅作方向参考</text>
-<text x="1196" y="1544" font-size="11" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
+<text x="29" y="224" font-size="12.5" font-weight="700" fill="#e6edf3">16GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 4 条</tspan></text>
+<text x="430" y="256.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Tesla P100 16GB · MXFP4<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
+<rect x="442" y="245.0" width="132.0" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="581.0" y="256.0" font-size="11.2" font-weight="700" fill="#58a6ff">72.66</text>
+<text x="625.0" y="256.0" font-size="9.8" fill="#8b949e">64 tok warm</text>
+<text x="430" y="280.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX A4000 16GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="269.0" width="121.9" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="570.9" y="280.0" font-size="11.2" font-weight="700" fill="#3fb950">67.1</text>
+<text x="607.5" y="280.0" font-size="9.8" fill="#8b949e">重复4K</text>
+<text x="430" y="304.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RX 9070 XT 16GB · IQ3_XXS + MTP<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
+<rect x="442" y="293.0" width="91.4" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="540.4" y="304.0" font-size="11.2" font-weight="700" fill="#bc8cff">50.3</text>
+<text x="576.9" y="304.0" font-size="9.8" fill="#8b949e">warm 9.7K</text>
+<text x="430" y="328.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX 4080 16GB · IQ2_XXS<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="317.0" width="54.3" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="503.3" y="328.0" font-size="11.2" font-weight="700" fill="#bc8cff">29.87</text>
+<text x="547.2" y="328.0" font-size="9.8" fill="#8b949e">tg128</text>
+<rect x="16" y="336" width="1188" height="22" rx="5" fill="#161b22"/>
+<rect x="16" y="336" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
+<text x="29" y="352" font-size="12.5" font-weight="700" fill="#e6edf3">24GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 9 条</tspan></text>
+<text x="430" y="384.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 Laptop 24GB · MXFP4 + INT8 KV<tspan font-size="10.3" fill="#8b949e"> · Basalt</tspan></text>
+<rect x="442" y="373.0" width="479.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="928.4" y="384.0" font-size="11.2" font-weight="700" fill="#58a6ff">263.9</text>
+<text x="972.4" y="384.0" font-size="9.8" fill="#8b949e">structured</text>
+<text x="430" y="408.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · MXFP4 + hybrid<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
+<rect x="442" y="397.0" width="337.8" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="786.8" y="408.0" font-size="11.2" font-weight="700" fill="#58a6ff">185.93</text>
+<text x="838.1" y="408.0" font-size="9.8" fill="#8b949e">warm DF2</text>
+<text x="430" y="432.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RX 7900 XTX 24GB · MXFP4 + Q8_0<tspan font-size="10.3" fill="#8b949e"> · Pyroclast</tspan></text>
+<rect x="442" y="421.0" width="279.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="728.4" y="432.0" font-size="11.2" font-weight="700" fill="#58a6ff">153.8</text>
+<text x="772.4" y="432.0" font-size="9.8" fill="#8b949e">45 tok</text>
+<text x="430" y="456.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 4090 24GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="445.0" width="273.8" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="722.8" y="456.0" font-size="11.2" font-weight="700" fill="#3fb950">150.7</text>
+<text x="766.7" y="456.0" font-size="9.8" fill="#8b949e">重复4K</text>
+<text x="430" y="480.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · Q3_K GPTQ<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="469.0" width="226.4" height="14" rx="3.5" fill="#8b949e" fill-opacity="0.88"/>
+<text x="675.4" y="480.0" font-size="11.2" font-weight="700" fill="#8b949e">124.6</text>
+<text x="719.3" y="480.0" font-size="9.8" fill="#8b949e">short</text>
+<text x="430" y="504.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 4090 + 32GB RAM · Q8_0-MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="493.0" width="221.3" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="670.3" y="504.0" font-size="11.2" font-weight="700" fill="#3fb950">121.8</text>
+<text x="714.2" y="504.0" font-size="9.8" fill="#8b949e">warm</text>
+<text x="430" y="528.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="517.0" width="220.2" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="669.2" y="528.0" font-size="11.2" font-weight="700" fill="#3fb950">121.2</text>
+<text x="713.1" y="528.0" font-size="9.8" fill="#8b949e">重复4K</text>
+<text x="430" y="552.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp v1.1</tspan></text>
+<rect x="442" y="541.0" width="165.9" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="614.9" y="552.0" font-size="11.2" font-weight="700" fill="#3fb950">91.3</text>
+<text x="651.4" y="552.0" font-size="9.8" fill="#8b949e">同机 A/B 37.2</text>
+<text x="430" y="576.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · MXFP4 官方<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
+<rect x="442" y="565.0" width="139.6" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="588.6" y="576.0" font-size="11.2" font-weight="700" fill="#58a6ff">76.87</text>
+<text x="632.6" y="576.0" font-size="9.8" fill="#8b949e">avg</text>
+<rect x="16" y="584" width="1188" height="22" rx="5" fill="#161b22"/>
+<rect x="16" y="584" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
+<text x="29" y="600" font-size="12.5" font-weight="700" fill="#e6edf3">32GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 3 条</tspan></text>
+<text x="430" y="632.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · MXFP4<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
+<rect x="442" y="621.0" width="378.0" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="827.0" y="632.0" font-size="11.2" font-weight="700" fill="#58a6ff">208.06</text>
+<text x="878.3" y="632.0" font-size="9.8" fill="#8b949e">256K 补全</text>
+<text x="430" y="656.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · UD-Q4_K_XL<tspan font-size="10.3" fill="#8b949e"> · Unsloth Desktop</tspan></text>
+<rect x="442" y="645.0" width="312.5" height="14" rx="3.5" fill="#d29922" fill-opacity="0.88"/>
+<text x="761.5" y="656.0" font-size="11.2" font-weight="700" fill="#d29922">172</text>
+<text x="790.6" y="656.0" font-size="9.8" fill="#8b949e">官方</text>
+<text x="430" y="680.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="669.0" width="311.4" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="760.4" y="680.0" font-size="11.2" font-weight="700" fill="#3fb950">171.4</text>
+<text x="804.3" y="680.0" font-size="9.8" fill="#8b949e">热代码</text>
+<rect x="16" y="688" width="1188" height="22" rx="5" fill="#161b22"/>
+<rect x="16" y="688" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
+<text x="29" y="704" font-size="12.5" font-weight="700" fill="#e6edf3">48GB+<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 7 条</tspan></text>
+<text x="430" y="736.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× R9700 32GB · MXFP4 + MTP<tspan font-size="10.3" fill="#8b949e"> · TensorFold HIP</tspan></text>
+<rect x="442" y="725.0" width="276.7" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="725.7" y="736.0" font-size="11.2" font-weight="700" fill="#58a6ff">152.3</text>
+<text x="769.6" y="736.0" font-size="9.8" fill="#8b949e">综合</text>
+<text x="430" y="760.0" font-size="11.2" fill="#e6edf3" text-anchor="end">IBM Power AC922 · UD-Q4_K_XL<tspan font-size="10.3" fill="#8b949e"> · Maya TP6</tspan></text>
+<rect x="442" y="749.0" width="275.2" height="14" rx="3.5" fill="#d29922" fill-opacity="0.88"/>
+<text x="724.2" y="760.0" font-size="11.2" font-weight="700" fill="#d29922">151.5</text>
+<text x="768.2" y="760.0" font-size="9.8" fill="#8b949e">HTTP prose</text>
+<text x="430" y="784.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX A6000 48GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="773.0" width="247.1" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="696.1" y="784.0" font-size="11.2" font-weight="700" fill="#3fb950">136</text>
+<text x="725.2" y="784.0" font-size="9.8" fill="#8b949e">重复4K</text>
+<text x="430" y="808.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× V100 32GB · MXFP4 + MTP-3<tspan font-size="10.3" fill="#8b949e"> · nemochonk-volta</tspan></text>
+<rect x="442" y="797.0" width="225.3" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="674.3" y="808.0" font-size="11.2" font-weight="700" fill="#58a6ff">124</text>
+<text x="703.4" y="808.0" font-size="9.8" fill="#8b949e">@512</text>
+<text x="430" y="832.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× RTX 2080 Ti 22GB · MXFP4<tspan font-size="10.3" fill="#8b949e"> · Strata</tspan></text>
+<rect x="442" y="821.0" width="204.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="653.1" y="832.0" font-size="11.2" font-weight="700" fill="#58a6ff">112.33</text>
+<text x="704.4" y="832.0" font-size="9.8" fill="#8b949e">@128K</text>
+<text x="430" y="856.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× Tesla P100 16GB · MXFP4<tspan font-size="10.3" fill="#8b949e"> · Scream-NC</tspan></text>
+<rect x="442" y="845.0" width="197.8" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="646.8" y="856.0" font-size="11.2" font-weight="700" fill="#58a6ff">108.9</text>
+<text x="690.8" y="856.0" font-size="9.8" fill="#8b949e">tg64</text>
+<text x="430" y="880.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RX 7800XT + 9060XT · MXFP4<tspan font-size="10.3" fill="#8b949e"> · nemochonk-hip</tspan></text>
+<rect x="442" y="869.0" width="74.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="523.4" y="880.0" font-size="11.2" font-weight="700" fill="#58a6ff">40.95</text>
+<text x="567.4" y="880.0" font-size="9.8" fill="#8b949e">short</text>
+<rect x="16" y="888" width="1188" height="22" rx="5" fill="#161b22"/>
+<rect x="16" y="888" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
+<text x="29" y="904" font-size="12.5" font-weight="700" fill="#e6edf3">96GB<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 6 条</tspan></text>
+<text x="430" y="936.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX PRO 6000 96GB · MXFP4 + FP8 KV<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
+<rect x="442" y="925.0" width="624.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="1073.4" y="936.0" font-size="11.2" font-weight="700" fill="#58a6ff">343.7</text>
+<text x="1117.3" y="936.0" font-size="9.8" fill="#8b949e">low</text>
+<text x="430" y="960.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX PRO 6000 96GB · ⚠ MXFP4 uncensored<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
+<rect x="442" y="949.0" width="595.2" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="1044.2" y="960.0" font-size="11.2" font-weight="700" fill="#58a6ff">327.64</text>
+<text x="1095.6" y="960.0" font-size="9.8" fill="#8b949e">B2 mean</text>
+<text x="430" y="984.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX PRO 6000 96GB · EXL3 4.0bpw<tspan font-size="10.3" fill="#8b949e"> · Basalt</tspan></text>
+<rect x="442" y="973.0" width="553.9" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
+<text x="1002.9" y="984.0" font-size="11.2" font-weight="700" fill="#f85149">304.9</text>
+<text x="1046.9" y="984.0" font-size="9.8" fill="#8b949e">MTP-3</text>
+<text x="430" y="1008.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX PRO 6000 Max-Q · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · chonk.cpp</tspan></text>
+<rect x="442" y="997.0" width="483.8" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="932.8" y="1008.0" font-size="11.2" font-weight="700" fill="#3fb950">266.3</text>
+<text x="976.7" y="1008.0" font-size="9.8" fill="#8b949e">热代码</text>
+<text x="430" y="1032.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>RTX PRO 6000 96GB · IQ1_S–MXFP4 多档<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="1021.0" width="349.3" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="798.3" y="1032.0" font-size="11.2" font-weight="700" fill="#bc8cff">192.3</text>
+<text x="842.3" y="1032.0" font-size="9.8" fill="#8b949e">IQ1_S</text>
+<text x="430" y="1056.0" font-size="11.2" fill="#e6edf3" text-anchor="end">RTX PRO 6000 96GB · MXFP4 官方<tspan font-size="10.3" fill="#8b949e"> · NInfer-all</tspan></text>
+<rect x="442" y="1045.0" width="346.6" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="795.6" y="1056.0" font-size="11.2" font-weight="700" fill="#58a6ff">190.8</text>
+<text x="839.6" y="1056.0" font-size="9.8" fill="#8b949e">GPU 4K</text>
+<rect x="16" y="1064" width="1188" height="22" rx="5" fill="#161b22"/>
+<rect x="16" y="1064" width="3.5" height="22" rx="1.7" fill="#8b949e"/>
+<text x="29" y="1080" font-size="12.5" font-weight="700" fill="#e6edf3">统一内存（Mac / DGX Spark / Strix Halo）<tspan font-size="10.5" font-weight="400" fill="#8b949e">  · 22 条</tspan></text>
+<text x="430" y="1112.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M5 Ultra · MXFP4 + MTP-3<tspan font-size="10.3" fill="#8b949e"> · Metal 4.1 NAX</tspan></text>
+<rect x="442" y="1101.0" width="418.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="867.4" y="1112.0" font-size="11.2" font-weight="700" fill="#58a6ff">230.3</text>
+<text x="911.3" y="1112.0" font-size="9.8" fill="#8b949e">spec 均值</text>
+<text x="430" y="1136.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>2× DGX Spark · ⚠ NVFP4 MSE pack<tspan font-size="10.3" fill="#8b949e"> · chonkengine</tspan></text>
+<rect x="442" y="1125.0" width="287.4" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
+<text x="736.4" y="1136.0" font-size="11.2" font-weight="700" fill="#f85149">158.2</text>
+<text x="780.4" y="1136.0" font-size="9.8" fill="#8b949e">greedy</text>
+<text x="430" y="1160.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M5 Ultra 512GB · BF16+MXFP4 原生<tspan font-size="10.3" fill="#8b949e"> · nemochonk-metal</tspan></text>
+<rect x="442" y="1149.0" width="271.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="720.4" y="1160.0" font-size="11.2" font-weight="700" fill="#58a6ff">149.41</text>
+<text x="771.8" y="1160.0" font-size="9.8" fill="#8b949e">HTTP 均值</text>
+<text x="430" y="1184.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · Atlas pack<tspan font-size="10.3" fill="#8b949e"> · Atlas</tspan></text>
+<rect x="442" y="1173.0" width="189.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="638.1" y="1184.0" font-size="11.2" font-weight="700" fill="#58a6ff">104.1</text>
+<text x="682.1" y="1184.0" font-size="9.8" fill="#8b949e">structured</text>
+<text x="430" y="1208.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Gorgon Halo + 7900 XTX · IQ3_S + MTP<tspan font-size="10.3" fill="#8b949e"> · Maya</tspan></text>
+<rect x="442" y="1197.0" width="182.0" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="631.0" y="1208.0" font-size="11.2" font-weight="700" fill="#bc8cff">100.2</text>
+<text x="675.0" y="1208.0" font-size="9.8" fill="#8b949e">MTP</text>
+<text x="430" y="1232.0" font-size="11.2" fill="#e6edf3" text-anchor="end">2× DGX Spark GB10 · MXFP4 + MTP<tspan font-size="10.3" fill="#8b949e"> · chonkengine</tspan></text>
+<rect x="442" y="1221.0" width="162.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="611.4" y="1232.0" font-size="11.2" font-weight="700" fill="#58a6ff">89.4</text>
+<text x="648.0" y="1232.0" font-size="9.8" fill="#8b949e">B=1</text>
+<text x="430" y="1256.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · llama.cpp adaptive</tspan></text>
+<rect x="442" y="1245.0" width="159.4" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="608.4" y="1256.0" font-size="11.2" font-weight="700" fill="#3fb950">87.75</text>
+<text x="652.4" y="1256.0" font-size="9.8" fill="#8b949e">pure decode</text>
+<text x="430" y="1280.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>DGX Spark GB10 · EXL3 4.0bpw<tspan font-size="10.3" fill="#8b949e"> · Basalt</tspan></text>
+<rect x="442" y="1269.0" width="148.8" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
+<text x="597.8" y="1280.0" font-size="11.2" font-weight="700" fill="#f85149">81.9</text>
+<text x="634.4" y="1280.0" font-size="9.8" fill="#8b949e">MTP-3</text>
+<text x="430" y="1304.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q4-trunk MLX<tspan font-size="10.3" fill="#8b949e"> · MLX / oMLX</tspan></text>
+<rect x="442" y="1293.0" width="147.9" height="14" rx="3.5" fill="#d29922" fill-opacity="0.88"/>
+<text x="596.9" y="1304.0" font-size="11.2" font-weight="700" fill="#d29922">81.44</text>
+<text x="640.9" y="1304.0" font-size="9.8" fill="#8b949e">median</text>
+<text x="430" y="1328.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Strix Halo 128GB · MXFP4+Q4/5/6<tspan font-size="10.3" fill="#8b949e"> · Crucible</tspan></text>
+<rect x="442" y="1317.0" width="142.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="591.1" y="1328.0" font-size="11.2" font-weight="700" fill="#58a6ff">78.2</text>
+<text x="627.6" y="1328.0" font-size="9.8" fill="#8b949e">1 stream</text>
+<text x="430" y="1352.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q8-trunk safetensors<tspan font-size="10.3" fill="#8b949e"> · oMLX</tspan></text>
+<rect x="442" y="1341.0" width="124.0" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="573.0" y="1352.0" font-size="11.2" font-weight="700" fill="#3fb950">68.27</text>
+<text x="617.0" y="1352.0" font-size="9.8" fill="#8b949e">Q8-trunk</text>
+<text x="430" y="1376.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M5 Max · MXFP4 + drafter<tspan font-size="10.3" fill="#8b949e"> · TensorFold</tspan></text>
+<rect x="442" y="1365.0" width="121.7" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="570.7" y="1376.0" font-size="11.2" font-weight="700" fill="#58a6ff">67</text>
+<text x="592.5" y="1376.0" font-size="9.8" fill="#8b949e">drafter</text>
+<text x="430" y="1400.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M1 Max 64GB · MXFP4 + Q8 trunk<tspan font-size="10.3" fill="#8b949e"> · oMLX</tspan></text>
+<rect x="442" y="1389.0" width="112.3" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="561.3" y="1400.0" font-size="11.2" font-weight="700" fill="#58a6ff">61.84</text>
+<text x="605.3" y="1400.0" font-size="9.8" fill="#8b949e">C20 median</text>
+<text x="430" y="1424.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>DGX Spark GB10 · NVFP4 混精<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
+<rect x="442" y="1413.0" width="110.3" height="14" rx="3.5" fill="#f85149" fill-opacity="0.88"/>
+<text x="559.3" y="1424.0" font-size="11.2" font-weight="700" fill="#f85149">60.7</text>
+<text x="595.8" y="1424.0" font-size="9.8" fill="#8b949e">prose</text>
+<text x="430" y="1448.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M4 Max 128GB · Q8_0 + MXFP4<tspan font-size="10.3" fill="#8b949e"> · llama.cpp #35025</tspan></text>
+<rect x="442" y="1437.0" width="104.4" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="553.4" y="1448.0" font-size="11.2" font-weight="700" fill="#3fb950">57.49</text>
+<text x="597.4" y="1448.0" font-size="9.8" fill="#8b949e">mtp3</text>
+<text x="430" y="1472.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · MXFP4<tspan font-size="10.3" fill="#8b949e"> · TensorFold</tspan></text>
+<rect x="442" y="1461.0" width="93.4" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="542.4" y="1472.0" font-size="11.2" font-weight="700" fill="#58a6ff">51.4</text>
+<text x="578.9" y="1472.0" font-size="9.8" fill="#8b949e">C1 单流</text>
+<text x="430" y="1496.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Strix Halo 128GB · MXFP4 + Q8_0<tspan font-size="10.3" fill="#8b949e"> · Gufo</tspan></text>
+<rect x="442" y="1485.0" width="89.2" height="14" rx="3.5" fill="#3fb950" fill-opacity="0.88"/>
+<text x="538.2" y="1496.0" font-size="11.2" font-weight="700" fill="#3fb950">49.1</text>
+<text x="574.8" y="1496.0" font-size="9.8" fill="#8b949e">retrieval</text>
+<text x="430" y="1520.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · MXFP4 + MTP2<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
+<rect x="442" y="1509.0" width="74.8" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="523.8" y="1520.0" font-size="11.2" font-weight="700" fill="#58a6ff">41.2</text>
+<text x="560.4" y="1520.0" font-size="9.8" fill="#8b949e">single</text>
+<text x="430" y="1544.0" font-size="11.2" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>Strix Halo 128GB · IQ2_XXS<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="1533.0" width="67.3" height="14" rx="3.5" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="516.3" y="1544.0" font-size="11.2" font-weight="700" fill="#bc8cff">37.03</text>
+<text x="560.2" y="1544.0" font-size="9.8" fill="#8b949e">tg128</text>
+<text x="430" y="1568.0" font-size="11.2" fill="#e6edf3" text-anchor="end">M3 Max 128GB · MXFP4 + MTP<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="1557.0" width="63.6" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="512.6" y="1568.0" font-size="11.2" font-weight="700" fill="#58a6ff">35</text>
+<text x="534.4" y="1568.0" font-size="9.8" fill="#8b949e">+MTP</text>
+<text x="430" y="1592.0" font-size="11.2" fill="#e6edf3" text-anchor="end">Strix Halo 128GB · BF16-MXFP4<tspan font-size="10.3" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="1581.0" width="36.7" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="485.7" y="1592.0" font-size="11.2" font-weight="700" fill="#58a6ff">20.18</text>
+<text x="529.6" y="1592.0" font-size="9.8" fill="#8b949e">tg128</text>
+<text x="430" y="1616.0" font-size="11.2" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · MXFP4 + MTP3<tspan font-size="10.3" fill="#8b949e"> · vLLM</tspan></text>
+<rect x="442" y="1605.0" width="35.1" height="14" rx="3.5" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="484.1" y="1616.0" font-size="11.2" font-weight="700" fill="#58a6ff">19.34</text>
+<text x="528.1" y="1616.0" font-size="9.8" fill="#8b949e">single</text>
+<text x="24" y="1654" font-size="10.3" fill="#8b949e">注：单流代表值（多取各来源自报最高单流场景，非同基准）；MTP / 多流 / 聚合吞吐另计，不进此图；⚠ = 衍生权重 / 自定义重打包（IQ2_XXS、Heretic、EXL3 overlay、NVFP4 重打包等）。</text>
+<text x="24" y="1672" font-size="10.3" fill="#8b949e">数据源 matrix3d/data.json（2026-12-20）· 每行对应记录 id，完整配置与来源见 BENCHMARKS.md · 各来源提示词 / KV 精度 / 上下文不同，仅作方向参考</text>
+<text x="1196" y="1688" font-size="11" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
