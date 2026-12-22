@@ -71,7 +71,9 @@
    "TensorFold",
    "Metal 4.1",
    "Atlas",
-   "nemochonk-engine"
+   "nemochonk-engine",
+   "Scream-NC",
+   "nemochonk-hip"
   ],
   "techniques": [
    "MTP",
@@ -1488,6 +1490,216 @@
    "prefillEn": "4,746–5,554（1.5–2.3× 原版）",
    "qualityEn": "32K 首 token 6 s / 128K 27 s / 508K 155 s / 1.03M 445 s",
    "memoryEn": "—"
+  },
+  {
+   "hardware": "NVIDIA Tesla P100 16GB（sm_60，PCIe Gen3 x16）",
+   "hwTier": "16GB",
+   "platform": "NVIDIA",
+   "quantText": "MXFP4 + 手写 sm_60 trunk（10.5 GiB VRAM 专家 + 32 GiB RAM SLRU）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "Strata 自定义 sm_60 构建（MSVC + CUDA 12.8）",
+   "techniques": [
+    "专家缓存",
+    "专家卸载"
+   ],
+   "context": "—",
+   "decode": "64 tok 暖 72.66 / 256 tok 66.37 / 512 tok 65.79；冷 42.96",
+   "prefill": "413 @8K / 446 @16,368",
+   "quality": "官方 Strata 明确不支持 sm_60；missed experts 走 AVX2 CPU；Windows 11",
+   "memory": "10.5 GiB VRAM 专家 + 32 GiB RAM",
+   "source": "apple-t3a GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/apple-t3a/strata-nano-p100",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "51",
+   "hardwareEn": "NVIDIA Tesla P100 16GB（sm_60，PCIe Gen3 x16）",
+   "engineTextEn": "Strata 自定义 sm_60 构建（MSVC + CUDA 12.8）",
+   "quantTextEn": "MXFP4 + 手写 sm_60 trunk（10.5 GiB VRAM 专家 + 32 GiB RAM SLRU）",
+   "contextEn": "—",
+   "decodeEn": "64 tok 暖 72.66 / 256 tok 66.37 / 512 tok 65.79；冷 42.96",
+   "prefillEn": "413 @8K / 446 @16,368",
+   "qualityEn": "官方 Strata 明确不支持 sm_60；missed experts 走 AVX2 CPU；Windows 11",
+   "memoryEn": "10.5 GiB VRAM 专家 + 32 GiB RAM"
+  },
+  {
+   "hardware": "NVIDIA RTX 3090 24GB（+32GB RAM，256K）",
+   "hwTier": "24GB",
+   "platform": "NVIDIA",
+   "quantText": "Q3_K GPTQ（45.7 GB GGUF；dense Q8_0 + routed experts Q3_K）",
+   "quantFamily": "Q3_K_M",
+   "bits": "3-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "chonk.cpp / llama.cpp + MTP（bit-exact）",
+   "techniques": [
+    "MTP",
+    "专家卸载"
+   ],
+   "context": "256K",
+   "decode": "短提示 124.6；8K 112–116；32K 96–106；128K 106.2；256K 89.1",
+   "prefill": "2,790 @32K / 2,607 @64K / 1,077 @256K",
+   "quality": "KLD 0.036 vs BF16；Top-1 94%；59/60 功能题（官方 API 60/60）；24 GiB 硬 RAM cgroup 通过",
+   "memory": "24 GB GPU + 32 GB RAM；45.7 GB GGUF",
+   "source": "OrtariaCore GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/OrtariaCore/NemoChonk-3090",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "52",
+   "hardwareEn": "NVIDIA RTX 3090 24GB（+32GB RAM，256K）",
+   "engineTextEn": "chonk.cpp / llama.cpp + MTP（bit-exact）",
+   "quantTextEn": "Q3_K GPTQ（45.7 GB GGUF；dense Q8_0 + routed experts Q3_K）",
+   "contextEn": "256K",
+   "decodeEn": "短提示 124.6；8K 112–116；32K 96–106；128K 106.2；256K 89.1",
+   "prefillEn": "2,790 @32K / 2,607 @64K / 1,077 @256K",
+   "qualityEn": "KLD 0.036 vs BF16；Top-1 94%；59/60 功能题（官方 API 60/60）；24 GiB 硬 RAM cgroup 通过",
+   "memoryEn": "24 GB GPU + 32 GB RAM；45.7 GB GGUF"
+  },
+  {
+   "hardware": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+   "hwTier": "96GB",
+   "platform": "NVIDIA",
+   "quantText": "⚠ OpenUncensored v2 WaveCut MXFP4（NInfer-all）+ 每槽独立 CUDA Graph",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "NInfer-all"
+   ],
+   "engineText": "NInfer-all + E2/B2 CUDA Graph 补丁",
+   "techniques": [
+    "MTP",
+    "前缀缓存"
+   ],
+   "context": "1,048,576（双窗口）",
+   "decode": "B2 单流 327.64（12 请求均值；Python 338.18）；双并发 398.20",
+   "prefill": "14,237 @32K / 14,407 @128K / 10,608 @1M",
+   "quality": "1,000,207-token 提示 94.29 s 预填、95.78 s 完成；⚠ 去审查 v2 权重",
+   "memory": "96 GB 显存（1M 双窗口）",
+   "source": "kim-opensourcer GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/kim-opensourcer/mistral-nano-cuda-graphs",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh",
+   "id": "53",
+   "hardwareEn": "NVIDIA RTX PRO 6000 Blackwell 96GB",
+   "engineTextEn": "NInfer-all + E2/B2 CUDA Graph 补丁",
+   "quantTextEn": "⚠ OpenUncensored v2 WaveCut MXFP4（NInfer-all）+ 每槽独立 CUDA Graph",
+   "contextEn": "1,048,576（双窗口）",
+   "decodeEn": "B2 单流 327.64（12 请求均值；Python 338.18）；双并发 398.20",
+   "prefillEn": "14,237 @32K / 14,407 @128K / 10,608 @1M",
+   "qualityEn": "1,000,207-token 提示 94.29 s 预填、95.78 s 完成；⚠ 去审查 v2 权重",
+   "memoryEn": "96 GB 显存（1M 双窗口）"
+  },
+  {
+   "hardware": "2× NVIDIA Tesla P100 16GB（Pascal sm_60，Scream-NC）",
+   "hwTier": "48GB+",
+   "platform": "NVIDIA",
+   "quantText": "MXFP4（DP4A dense）+ Q8_0 dense 重打包；GitHub 另测 Heretic Q3_K_M（⚠ 去审查）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "Scream-NC"
+   ],
+   "engineText": "Scream-NC（P100 原生 C++/CUDA，专家均衡 + AVX-512）",
+   "techniques": [
+    "专家缓存",
+    "TP2"
+   ],
+   "context": "256K",
+   "decode": "tg64 108.9（Strata phase-1 49.8，2.19×）；Heretic Q3_K_M 123.4；live smoke ~130",
+   "prefill": "pp128 276.6；Heretic 291 @32K",
+   "quality": "107.94–111.91 tok/s 两次干净复测；7,047/14,848 专家槽双卡均衡；256K 上下文",
+   "memory": "7,047 / 14,848 专家槽（双卡 47.5%）",
+   "source": "blackttc55 GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/blackttc55/scream-nc",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "54",
+   "hardwareEn": "2× NVIDIA Tesla P100 16GB（Pascal sm_60，Scream-NC）",
+   "engineTextEn": "Scream-NC（P100 原生 C++/CUDA，专家均衡 + AVX-512）",
+   "quantTextEn": "MXFP4（DP4A dense）+ Q8_0 dense 重打包；GitHub 另测 Heretic Q3_K_M（⚠ 去审查）",
+   "contextEn": "256K",
+   "decodeEn": "tg64 108.9（Strata phase-1 49.8，2.19×）；Heretic Q3_K_M 123.4；live smoke ~130",
+   "prefillEn": "pp128 276.6；Heretic 291 @32K",
+   "qualityEn": "107.94–111.91 tok/s 两次干净复测；7,047/14,848 专家槽双卡均衡；256K 上下文",
+   "memoryEn": "7,047 / 14,848 专家槽（双卡 47.5%）"
+  },
+  {
+   "hardware": "RX 7800 XT 16GB + RX 9060 XT 16GB（gfx1101+gfx1200，ROCm 10.2）",
+   "hwTier": "48GB+",
+   "platform": "AMD",
+   "quantText": "MXFP4 专家 + FP8 indexer（非对称双卡 H1+H2 host MoE）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "nemochonk-hip"
+   ],
+   "engineText": "nemochonk-hip（自研 C++20/HIP，静态 HIP Graph）",
+   "techniques": [
+    "专家卸载",
+    "PCIe预取"
+   ],
+   "context": "128K（--ctx 131072）",
+   "decode": "短上下文 39.5–40.95；6.1K–48K 深度 39.16–39.63（零深度漂移）",
+   "prefill": "211.9 @512 / 184.6 @6.1K",
+   "quality": "golden block0 cos=0.9999900；router 40/40；greedy 2/2 exact；0/64 不确定",
+   "memory": "双卡空闲 VRAM 416 / 257 MiB（0–1 MiB 泄漏）",
+   "source": "kisentech GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/kisentech/nemochonk-hip",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "55",
+   "hardwareEn": "RX 7800 XT 16GB + RX 9060 XT 16GB（gfx1101+gfx1200，ROCm 10.2）",
+   "engineTextEn": "nemochonk-hip（自研 C++20/HIP，静态 HIP Graph）",
+   "quantTextEn": "MXFP4 专家 + FP8 indexer（非对称双卡 H1+H2 host MoE）",
+   "contextEn": "128K（--ctx 131072）",
+   "decodeEn": "短上下文 39.5–40.95；6.1K–48K 深度 39.16–39.63（零深度漂移）",
+   "prefillEn": "211.9 @512 / 184.6 @6.1K",
+   "qualityEn": "golden block0 cos=0.9999900；router 40/40；greedy 2/2 exact；0/64 不确定",
+   "memoryEn": "双卡空闲 VRAM 416 / 257 MiB（0–1 MiB 泄漏）"
+  },
+  {
+   "hardware": "Apple M1 Max 64GB（oMLX 0.8.6rc2+m1max）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "MXFP4（专家零 offload）+ Q8 trunk / 选择性 Q4 + MTP-3",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "oMLX"
+   ],
+   "engineText": "oMLX M1 Max 定制分支（G13 Metal 内核 + Lightning MTP-3）",
+   "techniques": [
+    "MTP",
+    "专家卸载"
+   ],
+   "context": "—",
+   "decode": "C20 配置 decode 中位 61.84（均值 64.38 / 峰 90.51）；lossless best 23.82；Q8 trunk 37.45",
+   "prefill": "502.4 @4K / 513.7 @8K（C20；4K+4K warm 487.4）",
+   "quality": "87 轮三路交错测试；C20 PPL 22.46；top-1 parity 100%；5/5 PASS",
+   "memory": "64 GB 统一内存",
+   "source": "regismesquita GitHub 一手 README（2026-12-21）",
+   "sourceUrl": "https://github.com/regismesquita/rdsm-omlx-chonk-m1max",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "56",
+   "hardwareEn": "Apple M1 Max 64GB（oMLX 0.8.6rc2+m1max）",
+   "engineTextEn": "oMLX M1 Max 定制分支（G13 Metal 内核 + Lightning MTP-3）",
+   "quantTextEn": "MXFP4（专家零 offload）+ Q8 trunk / 选择性 Q4 + MTP-3",
+   "contextEn": "—",
+   "decodeEn": "C20 配置 decode 中位 61.84（均值 64.38 / 峰 90.51）；lossless best 23.82；Q8 trunk 37.45",
+   "prefillEn": "502.4 @4K / 513.7 @8K（C20；4K+4K warm 487.4）",
+   "qualityEn": "87 轮三路交错测试；C20 PPL 22.46；top-1 parity 100%；5/5 PASS",
+   "memoryEn": "64 GB 统一内存"
   }
  ]
 }
