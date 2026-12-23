@@ -73,7 +73,11 @@
    "Atlas",
    "nemochonk-engine",
    "Scream-NC",
-   "nemochonk-hip"
+   "nemochonk-hip",
+   "nano-spark-w8",
+   "NemoChonkXe2",
+   "nemochonk-5070",
+   "me"
   ],
   "techniques": [
    "MTP",
@@ -1700,6 +1704,214 @@
    "prefillEn": "502.4 @4K / 513.7 @8K（C20；4K+4K warm 487.4）",
    "qualityEn": "87 轮三路交错测试；C20 PPL 22.46；top-1 parity 100%；5/5 PASS",
    "memoryEn": "64 GB 统一内存"
+  },
+  {
+   "hardware": "NVIDIA DGX Spark GB10 128GB（单台，W8-V3）",
+   "hwTier": "统一内存",
+   "platform": "NVIDIA",
+   "quantText": "官方 MXFP4 + W8-V3 推测解码（1M）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "nano-spark-w8"
+   ],
+   "engineText": "nano-spark-w8（自定义 CUDA 推测解码）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "1,048,576",
+   "decode": "W8-V3 中位 51.78（W8 对照 45.92）；4 并发 109.36；TTFT 中位 298 ms",
+   "prefill": "—",
+   "quality": "Top-1 与 stock 一致 97.45%（6,301 位）；全窗口检索 3/3",
+   "memory": "—",
+   "source": "art22s GitHub 一手 README（2026-12-22）",
+   "sourceUrl": "https://github.com/art22s/mistral5-nano-dgx-spark-w8",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "57",
+   "hardwareEn": "NVIDIA DGX Spark GB10 128GB（单台，W8-V3）",
+   "engineTextEn": "nano-spark-w8（自定义 CUDA 推测解码）",
+   "quantTextEn": "官方 MXFP4 + W8-V3 推测解码（1M）",
+   "contextEn": "1,048,576",
+   "decodeEn": "W8-V3 中位 51.78（W8 对照 45.92）；4 并发 109.36；TTFT 中位 298 ms",
+   "prefillEn": "—",
+   "qualityEn": "Top-1 与 stock 一致 97.45%（6,301 位）；全窗口检索 3/3",
+   "memoryEn": "—"
+  },
+  {
+   "hardware": "2× Intel Arc Pro B65 24GB（Xe2）",
+   "hwTier": "48GB+",
+   "platform": "Intel",
+   "quantText": "MXFP4 + 自适应投机（NemoChonkXe2 双卡调优）",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "NemoChonkXe2"
+   ],
+   "engineText": "NemoChonkXe2 / dual-b65 调优分支",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "—",
+   "decode": "写作 206（30 答中位）/ 未调优提示 217；8K 预填 1.62 s（4,847）",
+   "prefill": "4,847 @8K",
+   "quality": "PPL +0.04%、top word 98%；硬编码任务 19/24（同卡 Qwen4 17/24）；27 GB/卡 + 2.1 GB RAM",
+   "memory": "27 GB/卡 + 2.1 GB 主内存",
+   "source": "dzbodula GitHub 一手 README（2026-12-22）",
+   "sourceUrl": "https://github.com/dzbodula/mistral-5-nano-dual-b65",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "58",
+   "hardwareEn": "2× Intel Arc Pro B65 24GB（Xe2）",
+   "engineTextEn": "NemoChonkXe2 / dual-b65 调优分支",
+   "quantTextEn": "MXFP4 + 自适应投机（NemoChonkXe2 双卡调优）",
+   "contextEn": "—",
+   "decodeEn": "写作 206（30 答中位）/ 未调优提示 217；8K 预填 1.62 s（4,847）",
+   "prefillEn": "4,847 @8K",
+   "qualityEn": "PPL +0.04%、top word 98%；硬编码任务 19/24（同卡 Qwen4 17/24）；27 GB/卡 + 2.1 GB RAM",
+   "memoryEn": "27 GB/卡 + 2.1 GB 主内存"
+  },
+  {
+   "hardware": "NVIDIA RTX 5070 12GB（Blackwell sm_120a，Rust + CUDA）",
+   "hwTier": "12GB",
+   "platform": "NVIDIA",
+   "quantText": "Siphon-5090 MXFP4 + 无损 MTP/PLD 树 + 3 层前缀缓存",
+   "quantFamily": "MXFP4",
+   "bits": "4-bit",
+   "engines": [
+    "nemochonk-5070"
+   ],
+   "engineText": "nemochonk-5070（自研 Rust/CUDA）",
+   "techniques": [
+    "MTP",
+    "前缀缓存",
+    "专家卸载"
+   ],
+   "context": "128K（87K needle 实测）",
+   "decode": "V3 decode 84.5（7.5G RAM 62.2；动态 Top-K 95.5 coding / 130.8 JSON）；87K needle 11.9 s",
+   "prefill": "6,188–7,331 @128K；8,310 @87K（1.5G RAM）",
+   "quality": "2/2 SAFE 门控；87,244-tok needle 命中；bit-exact，compute-sanitizer 0 错误",
+   "memory": "7.5 GiB RAM（128K）/ 14.9 GiB RAM 全量",
+   "source": "IlyaasK GitHub 一手 README（2026-12-22）",
+   "sourceUrl": "https://github.com/IlyaasK/nemochonk-5070",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "59",
+   "hardwareEn": "NVIDIA RTX 5070 12GB（Blackwell sm_120a，Rust + CUDA）",
+   "engineTextEn": "nemochonk-5070（自研 Rust/CUDA）",
+   "quantTextEn": "Siphon-5090 MXFP4 + 无损 MTP/PLD 树 + 3 层前缀缓存",
+   "contextEn": "128K（87K needle 实测）",
+   "decodeEn": "V3 decode 84.5（7.5G RAM 62.2；动态 Top-K 95.5 coding / 130.8 JSON）；87K needle 11.9 s",
+   "prefillEn": "6,188–7,331 @128K；8,310 @87K（1.5G RAM）",
+   "qualityEn": "2/2 SAFE 门控；87,244-tok needle 命中；bit-exact，compute-sanitizer 0 错误",
+   "memoryEn": "7.5 GiB RAM（128K）/ 14.9 GiB RAM 全量"
+  },
+  {
+   "hardware": "4× NVIDIA Tesla P100 16GB（Volta sm_70，Strata SM60）",
+   "hwTier": "48GB+",
+   "platform": "NVIDIA",
+   "quantText": "Unsloth UD-Q4_K_XL GGUF + Q8_0 MTP",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "Strata SM60 自研引擎（4×P100，1M 主端口）",
+   "techniques": [
+    "MTP",
+    "TP2"
+   ],
+   "context": "1M（主端口）/ 262K（3 worker）",
+   "decode": "Python 320 tok 68.3 / 散文 61.9 / JSON 69.3 / Rust 71.5；4 并发 58.9–61.1 each",
+   "prefill": "1,144 @15,858 tok（主冷预填）",
+   "quality": "四卡 SM60 独立部署；主端口 1M + 3 个 262K worker 共享队列",
+   "memory": "4×16 GB HBM2",
+   "source": "dspevo-afk GitHub 一手 README（2026-12-22）",
+   "sourceUrl": "https://github.com/dspevo-afk/nano-pascal",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "60",
+   "hardwareEn": "4× NVIDIA Tesla P100 16GB（Volta sm_70，Strata SM60）",
+   "engineTextEn": "Strata SM60 自研引擎（4×P100，1M 主端口）",
+   "quantTextEn": "Unsloth UD-Q4_K_XL GGUF + Q8_0 MTP",
+   "contextEn": "1M（主端口）/ 262K（3 worker）",
+   "decodeEn": "Python 320 tok 68.3 / 散文 61.9 / JSON 69.3 / Rust 71.5；4 并发 58.9–61.1 each",
+   "prefillEn": "1,144 @15,858 tok（主冷预填）",
+   "qualityEn": "四卡 SM60 独立部署；主端口 1M + 3 个 262K worker 共享队列",
+   "memoryEn": "4×16 GB HBM2"
+  },
+  {
+   "hardware": "Intel Core Ultra 7 纯 CPU 主机（无独显）",
+   "hwTier": "统一内存",
+   "platform": "Intel",
+   "quantText": "UD-Q4_K_XL + MTP（默认 q8s int8 dense 拷贝）",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "me"
+   ],
+   "engineText": "me（qe2 移植，纯 CPU 推理）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "4K–6.5K",
+   "decode": "chat greedy 20.9（llama.cpp 9.2，2.3×）；采样 19.8；无草稿 13.4",
+   "prefill": "275 @4,096（llama.cpp 71.8，3.8×）",
+   "quality": "PPL 7.840（llama.cpp 7.817）；KL 0.0055；top-1 一致 95.9%",
+   "memory": "系统内存",
+   "source": "haschka GitHub 一手 README（2026-12-22）",
+   "sourceUrl": "https://github.com/haschka/me",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "61",
+   "hardwareEn": "Intel Core Ultra 7 纯 CPU 主机（无独显）",
+   "engineTextEn": "me（qe2 移植，纯 CPU 推理）",
+   "quantTextEn": "UD-Q4_K_XL + MTP（默认 q8s int8 dense 拷贝）",
+   "contextEn": "4K–6.5K",
+   "decodeEn": "chat greedy 20.9（llama.cpp 9.2，2.3×）；采样 19.8；无草稿 13.4",
+   "prefillEn": "275 @4,096（llama.cpp 71.8，3.8×）",
+   "qualityEn": "PPL 7.840（llama.cpp 7.817）；KL 0.0055；top-1 一致 95.9%",
+   "memoryEn": "系统内存"
+  },
+  {
+   "hardware": "RTX 4080 Laptop 12GB + RTX 2080 Ti 22GB（Strata 0.2.36-B）",
+   "hwTier": "多卡",
+   "platform": "NVIDIA",
+   "quantText": "⚠ Heretic IQ3_XXS GGUF（36.10 GiB）+ MTP",
+   "quantFamily": "IQ3_XXS",
+   "bits": "3-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "strata-nemochonk 0.1.88（PR #10138 + C1/C2/C4 + iqfix）",
+   "techniques": [
+    "MTP",
+    "专家缓存"
+   ],
+   "context": "512K / 716K / 1M",
+   "decode": "tg 41.11 @512K（pp 797.47）/ 37.96 @716K / 32.04 @1M；MTP 接受 56.4–56.8%",
+   "prefill": "797.47 @512K / 447.67 @716K / 322.82 @1M",
+   "quality": "质量 4/4、3/3、3/3；VRAM 命中 91–94%；专家驻留 67–74%；⚠ 去审查衍生权重",
+   "memory": "11,018 / 21,066 MiB 峰值",
+   "source": "an94-code GitHub 一手 README（2026-12-22）",
+   "sourceUrl": "https://github.com/an94-code/nemochonk-95b-1m-repro",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh",
+   "id": "62",
+   "hardwareEn": "RTX 4080 Laptop 12GB + RTX 2080 Ti 22GB（Strata 0.2.36-B）",
+   "engineTextEn": "strata-nemochonk 0.1.88（PR #10138 + C1/C2/C4 + iqfix）",
+   "quantTextEn": "⚠ Heretic IQ3_XXS GGUF（36.10 GiB）+ MTP",
+   "contextEn": "512K / 716K / 1M",
+   "decodeEn": "tg 41.11 @512K（pp 797.47）/ 37.96 @716K / 32.04 @1M；MTP 接受 56.4–56.8%",
+   "prefillEn": "797.47 @512K / 447.67 @716K / 322.82 @1M",
+   "qualityEn": "质量 4/4、3/3、3/3；VRAM 命中 91–94%；专家驻留 67–74%；⚠ 去审查衍生权重",
+   "memoryEn": "11,018 / 21,066 MiB 峰值"
   }
  ]
 }
