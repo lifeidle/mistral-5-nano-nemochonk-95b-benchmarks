@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1089" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="1089" fill="#0d1117"/>
+<text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
+<text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
+<text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
+<text x="396" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Mean KLD ↓ (shorter = better)</text>
+<text x="640" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Top-1 agreement ↑ (78-100%)</text>
+<text x="892" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">PPL drift / downstream</text>
+<text x="1196" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="end">Source</text>
+<line x1="24" y1="92" x2="1196" y2="92" stroke="#30363d"/>
+<rect x="16" y="112" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="112" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="133" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol A · Nibbler-GB10 / WhiteWh (BF16 ref, single request)</text>
+<rect x="20" y="154" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="172" font-size="12.3" font-weight="700" fill="#e6edf3">官方 MXFP4 / MXFP8（Nibbler 0.4.2） ✓</text>
+<text x="28" y="186" font-size="10.3" fill="#8b949e">~63.3 GB</text>
+<rect x="396" y="170" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="170" width="8.4" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="178" font-size="11.5" font-weight="700" fill="#e6edf3">0.0098</text>
+<rect x="640" y="170" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="170" width="117.7" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="178" font-size="11.5" font-weight="700" fill="#e6edf3">96.5%</text>
+<text x="892" y="178" font-size="11.2" fill="#e6edf3">vs BF16 参考</text>
+<text x="1196" y="178" font-size="11" fill="#8b949e" text-anchor="end">WhiteWh</text>
+<rect x="16" y="204" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="204" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="225" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol B · vLLM-Moet (7/6-bpw dense trunk + native MXFP4 experts)</text>
+<rect x="20" y="246" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="264" font-size="12.3" font-weight="700" fill="#e6edf3">7/6-bpw dense + MXFP4 专家 ✓</text>
+<text x="28" y="278" font-size="10.3" fill="#8b949e">~63 GB</text>
+<rect x="396" y="262" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="262" width="2.5" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="270" font-size="11.5" font-weight="700" fill="#e6edf3">0.00295</text>
+<text x="640" y="270" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="270" font-size="11.2" fill="#e6edf3">vs checkpoint</text>
+<text x="1196" y="270" font-size="11" fill="#8b949e" text-anchor="end">vLLM-Moet</text>
+<rect x="16" y="296" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="296" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="317" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol C · RedStrata (313 held-out JA+EN+Code tok, MXFP4 5.1787 ref)</text>
+<text x="28" y="356" font-size="12.3" font-weight="400" fill="#e6edf3">MXFP4 基线（85/512 专家）</text>
+<text x="28" y="370" font-size="10.3" fill="#8b949e">8.30 GiB 常驻</text>
+<rect x="396" y="354" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="354" width="2.0" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="362" font-size="11.5" font-weight="400" fill="#e6edf3">0</text>
+<text x="640" y="362" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="362" font-size="11.2" fill="#e6edf3">PPL 5.1787</text>
+<text x="1196" y="362" font-size="11" fill="#8b949e" text-anchor="end">RedStrata</text>
+<rect x="20" y="376" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="394" font-size="12.3" font-weight="700" fill="#e6edf3">QTIP3 29L Hybrid（124/512） ✓</text>
+<text x="28" y="408" font-size="10.3" fill="#8b949e">8.29 GiB 常驻</text>
+<rect x="396" y="392" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="392" width="7.9" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="400" font-size="11.5" font-weight="700" fill="#e6edf3">0.0092</text>
+<rect x="640" y="392" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="392" width="97.4" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="400" font-size="11.5" font-weight="700" fill="#e6edf3">93.3%</text>
+<text x="892" y="400" font-size="11.2" fill="#e6edf3">PPL 5.2592 (+1.55%)</text>
+<text x="1196" y="400" font-size="11" fill="#8b949e" text-anchor="end">RedStrata</text>
+<rect x="16" y="426" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="426" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="447" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol D · TandemEngine three tiers (4-domain Mean KL vs native checkpoint)</text>
+<rect x="20" y="468" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="486" font-size="12.3" font-weight="700" fill="#e6edf3">EXL3 H2 overlay + 5b head + 48k NVFP4 draft ✓</text>
+<text x="28" y="500" font-size="10.3" fill="#8b949e">63.33 + 3.27 GB</text>
+<rect x="396" y="484" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="484" width="15.7" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="492" font-size="11.5" font-weight="700" fill="#e6edf3">0.0182</text>
+<text x="640" y="492" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="492" font-size="11.2" fill="#e6edf3">三档最佳 · 70.8/78.9 tok/s</text>
+<text x="1196" y="492" font-size="11" fill="#8b949e" text-anchor="end">irr</text>
+<text x="28" y="524" font-size="12.3" font-weight="400" fill="#e6edf3">其余两档（见仓库说明）</text>
+<text x="28" y="538" font-size="10.3" fill="#8b949e">—</text>
+<text x="396" y="530" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="530" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="530" font-size="11.2" fill="#e6edf3">高于 0.0182</text>
+<text x="1196" y="530" font-size="11" fill="#8b949e" text-anchor="end">irr</text>
+<rect x="16" y="556" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="556" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="577" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol reference · engine self-compare / short slice</text>
+<text x="28" y="616" font-size="12.3" font-weight="400" fill="#e6edf3">ChonkStream（引擎自比）</text>
+<text x="28" y="630" font-size="10.3" fill="#8b949e">官方 MXFP4</text>
+<rect x="396" y="614" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="614" width="2.0" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="622" font-size="11.5" font-weight="400" fill="#e6edf3">0.0019</text>
+<text x="640" y="622" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="622" font-size="11.2" fill="#e6edf3">PPL 5.2263→5.2253</text>
+<text x="1196" y="622" font-size="11" fill="#8b949e" text-anchor="end">Straull</text>
+<text x="28" y="654" font-size="12.3" font-weight="400" fill="#e6edf3">Hyperflare NVFP4-Spark（6 提示 ×64）</text>
+<text x="28" y="668" font-size="10.3" fill="#8b949e">2×Spark</text>
+<rect x="396" y="652" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="652" width="15.2" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="660" font-size="11.5" font-weight="400" fill="#e6edf3">0.0177</text>
+<rect x="640" y="652" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="652" width="100.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="660" font-size="11.5" font-weight="400" fill="#e6edf3">93.75–100%</text>
+<text x="892" y="660" font-size="11.2" fill="#e6edf3">top-20 KL 0.0013–0.0177</text>
+<text x="1196" y="660" font-size="11" fill="#8b949e" text-anchor="end">mrdevlorx</text>
+<rect x="16" y="686" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="686" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="707" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Unsloth UD GGUF per-tier Top-1 (UD-Q8_K_XL lossless ref, excerpt)</text>
+<text x="28" y="746" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ2_XXS</text>
+<text x="28" y="760" font-size="10.3" fill="#8b949e">26.76 GB</text>
+<text x="396" y="752" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="744" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="744" width="24.4" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="752" font-size="11.5" font-weight="400" fill="#e6edf3">81.84%</text>
+<text x="892" y="752" font-size="11.2" fill="#e6edf3">est 64.0</text>
+<text x="1196" y="752" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="784" font-size="12.3" font-weight="400" fill="#e6edf3">UD-Q2_K_XL</text>
+<text x="28" y="798" font-size="10.3" fill="#8b949e">38.33 GB</text>
+<text x="396" y="790" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="782" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="782" width="84.4" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="790" font-size="11.5" font-weight="400" fill="#e6edf3">91.27%</text>
+<text x="892" y="790" font-size="11.2" fill="#e6edf3">est 71.4</text>
+<text x="1196" y="790" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="822" font-size="12.3" font-weight="400" fill="#e6edf3">UD-IQ3_XXS</text>
+<text x="28" y="836" font-size="10.3" fill="#8b949e">41.40 GB</text>
+<text x="396" y="828" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="820" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="820" width="90.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="828" font-size="11.5" font-weight="400" fill="#e6edf3">92.19%</text>
+<text x="892" y="828" font-size="11.2" fill="#e6edf3">est 72.1</text>
+<text x="1196" y="828" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="860" font-size="12.3" font-weight="400" fill="#e6edf3">UD-Q3_K_XL</text>
+<text x="28" y="874" font-size="10.3" fill="#8b949e">49.91 GB</text>
+<text x="396" y="866" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="858" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="858" width="116.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="866" font-size="11.5" font-weight="400" fill="#e6edf3">96.28%</text>
+<text x="892" y="866" font-size="11.2" fill="#e6edf3">est 75.3</text>
+<text x="1196" y="866" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="898" font-size="12.3" font-weight="400" fill="#e6edf3">UD-Q4_K_XL</text>
+<text x="28" y="912" font-size="10.3" fill="#8b949e">53.38 GB</text>
+<text x="396" y="904" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="896" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="896" width="129.1" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="904" font-size="11.5" font-weight="400" fill="#e6edf3">98.28%</text>
+<text x="892" y="904" font-size="11.2" fill="#e6edf3">est 76.9</text>
+<text x="1196" y="904" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="936" font-size="12.3" font-weight="400" fill="#e6edf3">UD-Q8_K_XL（参考）</text>
+<text x="28" y="950" font-size="10.3" fill="#8b949e">58.02 GB</text>
+<text x="396" y="942" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="934" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="934" width="140.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="942" font-size="11.5" font-weight="400" fill="#e6edf3">100.0%</text>
+<text x="892" y="942" font-size="11.2" fill="#e6edf3">est 78.2</text>
+<text x="1196" y="942" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="24" y="1000" font-size="11.2" fill="#8b949e">Same-size example: the EXL3 H2 overlay (~3.27 GB) keeps all 28 routed MoE layers in untouched MXFP4 and achieves the best 4-domain Mean KL 0.0182 of three tiers; QTIP3 29L Hybrid fits 45.9% more resident experts in the same 8.29 GiB budget at only</text>
+<text x="24" y="1017" font-size="11.2" fill="#8b949e"> +1.55% dPPL.</text>
+<text x="24" y="1034" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="1075" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
+</svg>
