@@ -1,0 +1,178 @@
+{
+ "meta": {
+  "title_zh": "同体积量化质量对比：谁的量化保真度更高",
+  "title_en": "Quantization quality at comparable size: which pack preserves the model better",
+  "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
+  "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
+  "note_zh": "同体积示例：EXL3 H2 覆盖层（~3.27 GB）保留全部 28 层原生 MXFP4 专家，4 域 Mean KL 0.0182 为三档最佳；QTIP3 29L Hybrid 在相同 8.29 GiB 专家驻留预算下比 MXFP4 基线多 45.9% 槽位，dPPL 仅 +1.55%。",
+  "note_en": "Same-size example: the EXL3 H2 overlay (~3.27 GB) keeps all 28 routed MoE layers in untouched MXFP4 and achieves the best 4-domain Mean KL 0.0182 of three tiers; QTIP3 29L Hybrid fits 45.9% more resident experts in the same 8.29 GiB budget at only +1.55% dPPL."
+ },
+ "groups": [
+  {
+   "title_zh": "🟢 同协议 A · Nibbler-GB10 / WhiteWh（BF16 参考，单请求）",
+   "title_en": "🟢 Same-protocol A · Nibbler-GB10 / WhiteWh (BF16 ref, single request)",
+   "rows": [
+    {
+     "name": "官方 MXFP4 / MXFP8（Nibbler 0.4.2）",
+     "size": "~63.3 GB",
+     "kld": 0.0098,
+     "top1": "96.5%",
+     "top1v": 96.5,
+     "extra": "vs BF16 参考",
+     "src": "WhiteWh",
+     "best": true
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 B · vLLM-Moet（7/6-bpw 稠密主干 + 原生 MXFP4 专家）",
+   "title_en": "🟢 Same-protocol B · vLLM-Moet (7/6-bpw dense trunk + native MXFP4 experts)",
+   "rows": [
+    {
+     "name": "7/6-bpw dense + MXFP4 专家",
+     "size": "~63 GB",
+     "kld": 0.00295,
+     "top1": "—",
+     "top1v": null,
+     "extra": "vs checkpoint",
+     "src": "vLLM-Moet",
+     "best": true
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 C · RedStrata（313 held-out JA+EN+Code tok，MXFP4 5.1787 参考）",
+   "title_en": "🟢 Same-protocol C · RedStrata (313 held-out JA+EN+Code tok, MXFP4 5.1787 ref)",
+   "rows": [
+    {
+     "name": "MXFP4 基线（85/512 专家）",
+     "size": "8.30 GiB 常驻",
+     "kld": 0.0,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 5.1787",
+     "src": "RedStrata"
+    },
+    {
+     "name": "QTIP3 29L Hybrid（124/512）",
+     "size": "8.29 GiB 常驻",
+     "kld": 0.0092,
+     "top1": "93.3%",
+     "top1v": 93.3,
+     "extra": "PPL 5.2592 (+1.55%)",
+     "src": "RedStrata",
+     "best": true
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 D · TandemEngine 三档（4 域 Mean KL vs 原生 checkpoint）",
+   "title_en": "🟢 Same-protocol D · TandemEngine three tiers (4-domain Mean KL vs native checkpoint)",
+   "rows": [
+    {
+     "name": "EXL3 H2 overlay + 5b head + 48k NVFP4 draft",
+     "size": "63.33 + 3.27 GB",
+     "kld": 0.0182,
+     "top1": "—",
+     "top1v": null,
+     "extra": "三档最佳 · 70.8/78.9 tok/s",
+     "src": "irr",
+     "best": true
+    },
+    {
+     "name": "其余两档（见仓库说明）",
+     "size": "—",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "高于 0.0182",
+     "src": "irr"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 · 引擎自比 / 短样本（不可与上方直接相减）",
+   "title_en": "⚠ Cross-protocol reference · engine self-compare / short slice",
+   "rows": [
+    {
+     "name": "ChonkStream（引擎自比）",
+     "size": "官方 MXFP4",
+     "kld": 0.0019,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 5.2263→5.2253",
+     "src": "Straull"
+    },
+    {
+     "name": "Hyperflare NVFP4-Spark（6 提示 ×64）",
+     "size": "2×Spark",
+     "kld": 0.0177,
+     "top1": "93.75–100%",
+     "top1v": 93.75,
+     "extra": "top-20 KL 0.0013–0.0177",
+     "src": "mrdevlorx"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 Unsloth UD GGUF 逐档 Top-1（UD-Q8_K_XL lossless 参考，节选）",
+   "title_en": "🟢 Unsloth UD GGUF per-tier Top-1 (UD-Q8_K_XL lossless ref, excerpt)",
+   "rows": [
+    {
+     "name": "UD-IQ2_XXS",
+     "size": "26.76 GB",
+     "kld": null,
+     "top1": "81.84%",
+     "top1v": 81.84,
+     "extra": "est 64.0",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-Q2_K_XL",
+     "size": "38.33 GB",
+     "kld": null,
+     "top1": "91.27%",
+     "top1v": 91.27,
+     "extra": "est 71.4",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-IQ3_XXS",
+     "size": "41.40 GB",
+     "kld": null,
+     "top1": "92.19%",
+     "top1v": 92.19,
+     "extra": "est 72.1",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-Q3_K_XL",
+     "size": "49.91 GB",
+     "kld": null,
+     "top1": "96.28%",
+     "top1v": 96.28,
+     "extra": "est 75.3",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-Q4_K_XL",
+     "size": "53.38 GB",
+     "kld": null,
+     "top1": "98.28%",
+     "top1v": 98.28,
+     "extra": "est 76.9",
+     "src": "Unsloth"
+    },
+    {
+     "name": "UD-Q8_K_XL（参考）",
+     "size": "58.02 GB",
+     "kld": null,
+     "top1": "100.0%",
+     "top1v": 100.0,
+     "extra": "est 78.2",
+     "src": "Unsloth"
+    }
+   ]
+  }
+ ]
+}
