@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "同体积示例：EXL3 H2 覆盖层（~3.27 GB）保留全部 28 层原生 MXFP4 专家，4 域 Mean KL 0.0182 为三档最佳；QTIP3 29L Hybrid 在相同 8.29 GiB 专家驻留预算下比 MXFP4 基线多 45.9% 槽位，dPPL 仅 +1.55%。",
-  "note_en": "Same-size example: the EXL3 H2 overlay (~3.27 GB) keeps all 28 routed MoE layers in untouched MXFP4 and achieves the best 4-domain Mean KL 0.0182 of three tiers; QTIP3 29L Hybrid fits 45.9% more resident experts in the same 8.29 GiB budget at only +1.55% dPPL."
+  "note_zh": "同体积示例：EXL3 H2 覆盖层（~3.27 GB）保留全部 28 层原生 MXFP4 专家，4 域 Mean KL 0.0182 为三档最佳；QTIP3 29L Hybrid 在相同 8.29 GiB 专家驻留预算下比 MXFP4 基线多 45.9% 槽位，dPPL 仅 +1.55%。新数据：abliter8 EXL3 3.16bpw（35.31 GiB）median KL 0.01042 低于 uniform 3.12bpw（0.01338），但尾部 mean/p99 略逊；Strata 6GB 组合包里 Our Quality（47.73 GiB，KLD 0.0297）优于更小的 Our Speed（42.00 GiB，0.0608）。",
+  "note_en": "Same-size: the EXL3 H2 overlay (~3.27 GB) keeps all 28 routed MoE layers in untouched MXFP4 and achieves the best 4-domain Mean KL 0.0182; QTIP3 29L Hybrid fits 45.9% more resident experts in the same 8.29 GiB budget at only +1.55% dPPL. New: abliter8 EXL3 3.16bpw (35.31 GiB) has lower median KL 0.01042 than uniform 3.12bpw (0.01338) but a worse mean/p99 tail; in the Strata 6GB packs Our Quality (47.73 GiB, KLD 0.0297) beats the smaller Our Speed (42.00 GiB, 0.0608)."
  },
  "groups": [
   {
@@ -91,6 +91,92 @@
    ]
   },
   {
+   "title_zh": "🟢 同协议 E · abliter8 EXL3 分档（WikiText-2 40,960 tok，vs 未量化权重参考）",
+   "title_en": "🟢 Same-protocol E · abliter8 EXL3 tiers (WikiText-2 40,960 tok, vs unquantised reference)",
+   "rows": [
+    {
+     "name": "EXL3 3.16bpw（Tier 1 v2）",
+     "size": "35.31 GiB 文本权重",
+     "kld": 0.01042,
+     "top1": "—",
+     "top1v": null,
+     "extra": "median 最低；尾部较差",
+     "src": "abliter8",
+     "best": true
+    },
+    {
+     "name": "Uniform 3.12bpw（turboderp）",
+     "size": "34.74 GiB",
+     "kld": 0.01338,
+     "top1": "—",
+     "top1v": null,
+     "extra": "mean 0.0253 / p99 0.206 最长",
+     "src": "turboderp"
+    },
+    {
+     "name": "EXL3 3.02bpw（Tier 1）",
+     "size": "34.03 GiB",
+     "kld": 0.01272,
+     "top1": "—",
+     "top1v": null,
+     "extra": "mean 0.0371 / p99 0.440",
+     "src": "abliter8"
+    },
+    {
+     "name": "EXL3 2.18bpw（Tier 2）",
+     "size": "24.72 GiB",
+     "kld": 0.04047,
+     "top1": "—",
+     "top1v": null,
+     "extra": "小 10.6 GiB；中位 4×",
+     "src": "abliter8"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 F · Strata-nemochonk 6GB 组合包（public corpus 4,132 tok，vs 原始 safetensors）",
+   "title_en": "🟢 Same-protocol F · Strata-nemochonk 6GB packs (public corpus 4,132 tok, vs original safetensors)",
+   "rows": [
+    {
+     "name": "Our Quality（47.73 GiB）",
+     "size": "47.73 GiB",
+     "kld": 0.029698,
+     "top1": "96.10%",
+     "top1v": 96.1,
+     "extra": "macro 0.0252 · PPL +0.89%",
+     "src": "Strata-6GB",
+     "best": true
+    },
+    {
+     "name": "Strata Ultra",
+     "size": "—",
+     "kld": 0.044061,
+     "top1": "95.03%",
+     "top1v": 95.03,
+     "extra": "macro 0.0384",
+     "src": "Strata-6GB"
+    },
+    {
+     "name": "Our Speed（42.00 GiB）",
+     "size": "42.00 GiB",
+     "kld": 0.060824,
+     "top1": "92.48%",
+     "top1v": 92.48,
+     "extra": "macro 0.0543 · PPL -0.75%",
+     "src": "Strata-6GB"
+    },
+    {
+     "name": "Strata Compact",
+     "size": "—",
+     "kld": 0.1383,
+     "top1": "88.39%",
+     "top1v": 88.39,
+     "extra": "macro 0.1275",
+     "src": "Strata-6GB"
+    }
+   ]
+  },
+  {
    "title_zh": "⚠ 跨协议参考 · 引擎自比 / 短样本（不可与上方直接相减）",
    "title_en": "⚠ Cross-protocol reference · engine self-compare / short slice",
    "rows": [
@@ -111,6 +197,24 @@
      "top1v": 93.75,
      "extra": "top-20 KL 0.0013–0.0177",
      "src": "mrdevlorx"
+    },
+    {
+     "name": "Sweetspot Max Speed（RTX 5060 Ti）",
+     "size": "4-bit 41.93 GiB",
+     "kld": 0.0085,
+     "top1": "—",
+     "top1v": null,
+     "extra": "KL 0.0077–0.0092；Ultra 97.9%",
+     "src": "joybnuuy"
+    },
+    {
+     "name": "FWHT64-LM（RX 7900 XT）",
+     "size": "33.53 GiB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 6.48 vs 5.74（1.13×）",
+     "src": "piotrhladik"
     }
    ]
   },
