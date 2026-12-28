@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "同体积示例：EXL3 H2 覆盖层（~3.27 GB）保留全部 28 层原生 MXFP4 专家，4 域 Mean KL 0.0182 为三档最佳；QTIP3 29L Hybrid 在相同 8.29 GiB 专家驻留预算下比 MXFP4 基线多 45.9% 槽位，dPPL 仅 +1.55%。新数据：abliter8 EXL3 3.16bpw（35.31 GiB）median KL 0.01042 低于 uniform 3.12bpw（0.01338），但尾部 mean/p99 略逊；Strata 6GB 组合包里 Our Quality（47.73 GiB，KLD 0.0297）优于更小的 Our Speed（42.00 GiB，0.0608）。",
-  "note_en": "Same-size: the EXL3 H2 overlay (~3.27 GB) keeps all 28 routed MoE layers in untouched MXFP4 and achieves the best 4-domain Mean KL 0.0182; QTIP3 29L Hybrid fits 45.9% more resident experts in the same 8.29 GiB budget at only +1.55% dPPL. New: abliter8 EXL3 3.16bpw (35.31 GiB) has lower median KL 0.01042 than uniform 3.12bpw (0.01338) but a worse mean/p99 tail; in the Strata 6GB packs Our Quality (47.73 GiB, KLD 0.0297) beats the smaller Our Speed (42.00 GiB, 0.0608)."
+  "note_zh": "新结论：Strigid Aggressive IQ4_NL 纯 AR WikiText-2 PPL 仅 +0.68%（KL 0.0137 / Top-1 94.67%）；spark.cu v10-lossless Mean KL 0.00891、v10-crown 0.01003 且 4-bench 仅落后原生 0.13 pp；abliter8 3.16 median 0.01042 最优但尾部略逊 uniform；Strata 6GB Our Quality 0.029698/96.10%。",
+  "note_en": "New: Strigid Aggressive IQ4_NL pure-AR WikiText-2 PPL +0.68% only (KL 0.0137 / Top-1 94.67%); spark.cu v10-lossless Mean KL 0.00891 and v10-crown 0.01003 with 4-bench only -0.13 pp vs native; abliter8 3.16 median 0.01042 best but tail slightly behind uniform; Strata 6GB Our Quality 0.029698/96.10%."
  },
  "groups": [
   {
@@ -173,6 +173,83 @@
      "top1v": 88.39,
      "extra": "macro 0.1275",
      "src": "Strata-6GB"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 G · Strigid 纯 AR PPL/KL（Q8_0 参考，WikiText-2 / code32k）",
+   "title_en": "🟢 Same-protocol G · Strigid pure-AR PPL/KL (Q8_0 ref, WikiText-2 / code32k)",
+   "rows": [
+    {
+     "name": "Q8_0（参考）",
+     "size": "Q8_0 dense",
+     "kld": null,
+     "top1": "100%",
+     "top1v": 100.0,
+     "extra": "WT2 PPL 6.6818",
+     "src": "strigid"
+    },
+    {
+     "name": "Aggressive IQ4_NL",
+     "size": "4.5-bit dense",
+     "kld": 0.0137,
+     "top1": "94.67%",
+     "top1v": 94.67,
+     "extra": "WT2 PPL 6.7271 (+0.68%)",
+     "src": "strigid",
+     "best": true
+    },
+    {
+     "name": "Aggressive IQ4_NL · code32k",
+     "size": "4.5-bit dense",
+     "kld": 0.0134,
+     "top1": "96.37%",
+     "top1v": 96.37,
+     "extra": "PPL 2.4534→2.4582",
+     "src": "strigid"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 H · spark.cu v10 962 题（Native BF16+MXFP4 k10 参考）",
+   "title_en": "🟢 Same-protocol H · spark.cu v10 962 problems (Native BF16+MXFP4 k10 ref)",
+   "rows": [
+    {
+     "name": "v10-lossless k10",
+     "size": "0 B 额外",
+     "kld": 0.00891,
+     "top1": "Top-5 100%",
+     "top1v": 100.0,
+     "extra": "4-bench 78.25%",
+     "src": "andginja",
+     "best": true
+    },
+    {
+     "name": "v10-crown",
+     "size": "0 B 额外",
+     "kld": 0.01003,
+     "top1": "Top-5 100%",
+     "top1v": 100.0,
+     "extra": "4-bench 79.47%",
+     "src": "andginja"
+    },
+    {
+     "name": "v10-turbo QTIP-2b",
+     "size": "+10.31 GiB",
+     "kld": 0.034,
+     "top1": "Top-5 99.8%",
+     "top1v": 99.8,
+     "extra": "4-bench 79.12%",
+     "src": "andginja"
+    },
+    {
+     "name": "v10-turbo-adaptive",
+     "size": "+10.31 GiB",
+     "kld": 0.0377,
+     "top1": "Top-5 99.7%",
+     "top1v": 99.7,
+     "extra": "4-bench 80.64%",
+     "src": "andginja"
     }
    ]
   },
