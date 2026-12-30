@@ -2,7 +2,7 @@
 <rect width="1240" height="1084" fill="#0d1117"/>
 <text x="24" y="38" font-size="25" font-weight="700" fill="#e6edf3">硬件速查地图：显存档位 × 引擎 × 实测速度（Mistral 5 Nano）</text>
 <text x="24" y="67" font-size="12.8" fill="#8b949e">每格 = 该档位 × 引擎族的实测条数 / 代表单流解码速度区间（tok/s）· 颜色按引擎族 · ⚠ 为特殊口径，不进区间</text>
-<text x="24" y="90" font-size="12" fill="#8b949e">124 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-29）</text>
+<text x="24" y="90" font-size="12" fill="#8b949e">133 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-30）</text>
 <rect x="24" y="110" width="15" height="12" rx="3" fill="#58a6ff"/>
 <text x="45" y="121" font-size="12.3" fill="#e6edf3">chonk.cpp / chonkengine</text>
 <rect x="222.59500000000003" y="110" width="15" height="12" rx="3" fill="#3fb950"/>
@@ -77,16 +77,16 @@
 <text x="1125.0" y="398" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="467" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="519" font-size="17" font-weight="700" fill="#e6edf3">24GB</text>
-<text x="38" y="546" font-size="13" fill="#8b949e">n = 14</text>
+<text x="38" y="546" font-size="13" fill="#8b949e">n = 16</text>
 <rect x="150" y="467" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
 <text x="235.0" y="522" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">37.2–112</text>
 <text x="235.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=4</text>
 <text x="235.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">Q8_0 8b / Q8_0 混合</text>
 <rect x="161" y="578" width="23.7" height="5" rx="2.5" fill="#58a6ff" fill-opacity="0.85"/>
 <rect x="328" y="467" width="170" height="125" rx="8" fill="#3fb950" fill-opacity="0.11" stroke="#3fb950" stroke-opacity="0.55"/>
-<text x="413.0" y="522" font-size="22" font-weight="700" fill="#3fb950" text-anchor="middle">116</text>
-<text x="413.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=1</text>
-<text x="413.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">Q3_K_M 3b</text>
+<text x="413.0" y="522" font-size="22" font-weight="700" fill="#3fb950" text-anchor="middle">110–116</text>
+<text x="413.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=2</text>
+<text x="413.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">Q3_K_M 3b / UD-Q 8b</text>
 <rect x="339" y="578" width="24.5" height="5" rx="2.5" fill="#3fb950" fill-opacity="0.85"/>
 <rect x="506" y="467" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="591.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
@@ -94,7 +94,7 @@
 <text x="769.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="862" y="467" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="947.0" y="522" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">41.4–170</text>
-<text x="947.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=9</text>
+<text x="947.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=10</text>
 <text x="947.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">MXFP4 4b / MXFP4 混合 …</text>
 <rect x="873" y="578" width="36.0" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <text x="1022" y="492" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -102,7 +102,7 @@
 <text x="1125.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="601" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="653" font-size="17" font-weight="700" fill="#e6edf3">32GB+</text>
-<text x="38" y="680" font-size="13" fill="#8b949e">n = 25</text>
+<text x="38" y="680" font-size="13" fill="#8b949e">n = 26</text>
 <rect x="150" y="601" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
 <text x="235.0" y="656" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">122–266</text>
 <text x="235.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=3</text>
@@ -123,7 +123,7 @@
 <text x="769.0" y="666" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="862" y="601" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="947.0" y="656" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">0.6–418</text>
-<text x="947.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=18</text>
+<text x="947.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=19</text>
 <text x="947.0" y="702" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-Q 4b / MXFP4 4b / E…</text>
 <rect x="873" y="712" width="88.3" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <text x="1022" y="626" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -131,7 +131,7 @@
 <text x="1125.0" y="666" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="735" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="787" font-size="17" font-weight="700" fill="#e6edf3">统一内存</text>
-<text x="38" y="814" font-size="13" fill="#8b949e">n = 48</text>
+<text x="38" y="814" font-size="13" fill="#8b949e">n = 50</text>
 <rect x="150" y="735" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="235.0" y="790" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">89.4</text>
 <text x="235.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=2</text>
@@ -152,13 +152,13 @@
 <text x="666" y="760" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="684" y="735" width="170" height="125" rx="8" fill="#bc8cff" fill-opacity="0.11" stroke="#bc8cff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="769.0" y="790" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">49.3–81.4</text>
-<text x="769.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=4</text>
+<text x="769.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=5</text>
 <text x="769.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">其他 FP / Q4_K 4b / MX…</text>
 <rect x="695" y="846" width="17.2" height="5" rx="2.5" fill="#bc8cff" fill-opacity="0.85"/>
 <text x="844" y="760" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="862" y="735" width="170" height="125" rx="8" fill="#9198a1" fill-opacity="0.11" stroke="#9198a1" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="947.0" y="790" font-size="22" font-weight="700" fill="#9198a1" text-anchor="middle">1–324</text>
-<text x="947.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=30</text>
+<text x="947.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=31</text>
 <text x="947.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">Q8_0 8b / IQ3_S 3b / M…</text>
 <rect x="873" y="846" width="68.5" height="5" rx="2.5" fill="#9198a1" fill-opacity="0.85"/>
 <text x="1022" y="760" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -166,16 +166,19 @@
 <text x="1125.0" y="800" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="869" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="921" font-size="17" font-weight="700" fill="#e6edf3">多卡 / 官方</text>
-<text x="38" y="948" font-size="13" fill="#8b949e">n = 17</text>
+<text x="38" y="948" font-size="13" fill="#8b949e">n = 19</text>
 <rect x="150" y="869" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
 <text x="235.0" y="934" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
-<rect x="328" y="869" width="170" height="125" rx="8" fill="#21262d" fill-opacity="0.55"/>
-<text x="413.0" y="934" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
+<rect x="328" y="869" width="170" height="125" rx="8" fill="#3fb950" fill-opacity="0.11" stroke="#3fb950" stroke-opacity="0.55"/>
+<text x="413.0" y="924" font-size="22" font-weight="700" fill="#3fb950" text-anchor="middle">87</text>
+<text x="413.0" y="949" font-size="12.5" fill="#8b949e" text-anchor="middle">n=1</text>
+<text x="413.0" y="970" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-IQ 2b</text>
+<rect x="339" y="980" width="18.4" height="5" rx="2.5" fill="#3fb950" fill-opacity="0.85"/>
 <rect x="506" y="869" width="170" height="125" rx="8" fill="#f85149" fill-opacity="0.11" stroke="#f85149" stroke-opacity="0.55" stroke-dasharray="5 4"/>
-<text x="591.0" y="924" font-size="22" font-weight="700" fill="#f85149" text-anchor="middle">—</text>
-<text x="591.0" y="949" font-size="12.5" fill="#8b949e" text-anchor="middle">n=1</text>
-<text x="591.0" y="970" font-size="11.2" fill="#8b949e" text-anchor="middle">MXFP4 4b</text>
-<rect x="517" y="980" width="4.0" height="5" rx="2.5" fill="#f85149" fill-opacity="0.85"/>
+<text x="591.0" y="924" font-size="22" font-weight="700" fill="#f85149" text-anchor="middle">465</text>
+<text x="591.0" y="949" font-size="12.5" fill="#8b949e" text-anchor="middle">n=2</text>
+<text x="591.0" y="970" font-size="11.2" fill="#8b949e" text-anchor="middle">FITQ 3.15b</text>
+<rect x="517" y="980" width="98.3" height="5" rx="2.5" fill="#f85149" fill-opacity="0.85"/>
 <text x="666" y="894" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="684" y="869" width="170" height="125" rx="8" fill="#bc8cff" fill-opacity="0.11" stroke="#bc8cff" stroke-opacity="0.55"/>
 <text x="769.0" y="924" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">26.2</text>
@@ -195,6 +198,6 @@
 <rect x="1051" y="980" width="4.0" height="5" rx="2.5" fill="#f778ba" fill-opacity="0.85"/>
 <text x="1200" y="894" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <text x="24" y="1030" font-size="11.2" fill="#8b949e">注：格子区间只统计常规单流口径；衍生权重（IQ2_XXS 重打包、Heretic 多档、EXL3 overlay、NVFP4 重打包、sh0wie/Unsloth 定制）标 ⚠，均不进区间；Magnitude 三档保真度与 AA v5.0.2 官方行无速度，仅作质量对照。</text>
-<text x="24" y="1046" font-size="11.2" fill="#8b949e">数据截至 2026-12-29 · 档位首选路线、代表机型与逐条配置见页面下方「先看这张：按档位选路线」、完整明细表与 BENCHMARKS.md。</text>
+<text x="24" y="1046" font-size="11.2" fill="#8b949e">数据截至 2026-12-30 · 档位首选路线、代表机型与逐条配置见页面下方「先看这张：按档位选路线」、完整明细表与 BENCHMARKS.md。</text>
 <text x="1216" y="1072" font-size="11.5" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
