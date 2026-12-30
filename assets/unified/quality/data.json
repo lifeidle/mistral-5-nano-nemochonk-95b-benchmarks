@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：dgx-spark-inferencetune 0.0195 KLD / Top-10 100% / PPL×1.0039；RNA4219 物理剪裁 K=448 减 5.58 GiB 仅 KL 0.0298 / Top-1 94.28%；Strigid IQ4_NL PPL +0.68% / KL 0.0137；spark.cu v10-lossless KL 0.00891。",
-  "note_en": "New: dgx-spark-inferencetune 0.0195 KLD / Top-10 100% / PPL x1.0039; RNA4219 K=448 physical pruning saves 5.58 GiB at KL 0.0298 / Top-1 94.28%; Strigid IQ4_NL PPL +0.68% / KL 0.0137; spark.cu v10-lossless KL 0.00891."
+  "note_zh": "新结论：adrienbrault FITQ 2.0 3.15bpw 无 BreadChonk Mean KL 0.0149/95.43%，r20-waveb14 0.0184/95.55%；saim-x 192E Q3_K 17.76GB KL 0.213（160E Q3_K 15.33GB 0.304）明显优于 2-bit 坍塌；dgx-spark-inferencetune 0.0195 KLD / Top-10 100%；RNA4219 K=448 剪裁减 5.58 GiB 仅 KL 0.0298。",
+  "note_en": "New: adrienbrault FITQ 2.0 3.15bpw base Mean KL 0.0149/95.43%, r20-waveb14 0.0184/95.55%; saim-x 192E Q3_K 17.76GB KL 0.213 (160E Q3_K 15.33GB 0.304) far better than collapsed 2-bit; dgx-spark-inferencetune 0.0195 KLD / Top-10 100%; RNA4219 K=448 pruning saves 5.58 GiB at KL 0.0298."
  },
  "groups": [
   {
@@ -309,6 +309,100 @@
      "top1v": 90.84,
      "extra": "25% 剪裁 · 覆盖 95.18%",
      "src": "RNA4219"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 I · adrienbrault FITQ 2.0 3.15bpw（vs stock MXFP4，同 vLLM，1,642 pos）",
+   "title_en": "🟢 Same-protocol I · adrienbrault FITQ 2.0 3.15bpw (vs stock MXFP4, same vLLM, 1,642 pos)",
+   "rows": [
+    {
+     "name": "FITQ 2.0 base 无 BreadChonk ✓",
+     "size": "3.15 bpw",
+     "kld": 0.0149,
+     "top1": "95.43%",
+     "top1v": 95.43,
+     "extra": "code KL 0.0076",
+     "src": "adrienbrault",
+     "best": true
+    },
+    {
+     "name": "r20-waveb14 (cold)",
+     "size": "3.15 bpw + BreadChonk",
+     "kld": 0.0184,
+     "top1": "95.55%",
+     "top1v": 95.55,
+     "extra": "code KL 0.0103/97.74%",
+     "src": "adrienbrault"
+    },
+    {
+     "name": "r20 post-wake",
+     "size": "3.15 bpw + BreadChonk",
+     "kld": 0.0179,
+     "top1": "95.43%",
+     "top1v": 95.43,
+     "extra": "0/923 flips",
+     "src": "adrienbrault"
+    },
+    {
+     "name": "r20 extended / sampled",
+     "size": "8,090 / 5,843 pos",
+     "kld": 0.0216,
+     "top1": "94.86%",
+     "top1v": 94.86,
+     "extra": "sampled KL 0.0451",
+     "src": "adrienbrault"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 J · saim-x 专家剪裁 / Q3_K 消融（vs 224E MXFP4，510 tok WikiText-2）",
+   "title_en": "🟢 Same-protocol J · saim-x expert pruning / Q3_K ablation (vs 224E MXFP4, 510 tok WikiText-2)",
+   "rows": [
+    {
+     "name": "224E · MXFP4（参考）",
+     "size": "26.33 GB",
+     "kld": null,
+     "top1": "ARC 44/50",
+     "top1v": null,
+     "extra": "PPL 7.08–7.09",
+     "src": "saim-x"
+    },
+    {
+     "name": "224E · Q3_K",
+     "size": "20.19 GB",
+     "kld": 0.12,
+     "top1": "ARC 42/50",
+     "top1v": null,
+     "extra": "PPL 8.46",
+     "src": "saim-x"
+    },
+    {
+     "name": "160E · MXFP4",
+     "size": "18.19 GB",
+     "kld": 0.198,
+     "top1": "ARC 44/50",
+     "top1v": null,
+     "extra": "PPL 9.00",
+     "src": "saim-x"
+    },
+    {
+     "name": "192E · Q3_K",
+     "size": "17.76 GB",
+     "kld": 0.213,
+     "top1": "ARC 43/50",
+     "top1v": null,
+     "extra": "PPL 9.53",
+     "src": "saim-x"
+    },
+    {
+     "name": "160E · Q3_K",
+     "size": "15.33 GB",
+     "kld": 0.304,
+     "top1": "ARC 42/50",
+     "top1v": null,
+     "extra": "PPL 10.83",
+     "src": "saim-x"
     }
    ]
   },
