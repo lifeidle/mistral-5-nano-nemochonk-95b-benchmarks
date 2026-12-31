@@ -63,7 +63,7 @@
 | IQ3_XXS | 41.0 GB | 0.0318 | 95.04% | 95.51% |
 | IQ2_XXS | 29.7 GB | 0.1061 | 91.10% | 91.76% |
 
-## 1. 矩阵总览（107 条）
+## 1. 矩阵总览（141 条）
 
 | # | 硬件 | 引擎 | 量化 | 上下文 | Decode tok/s | Prefill | 质量/备注 | 显存 | 三层标签 | 来源 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -200,6 +200,14 @@
 | 131 | NVIDIA RTX 2080 Ti 22GB（Turing sm_75，解锁 72 SM + 300 W） | nemochonk-sm75-opt（Turing 内核补丁） | Strata NemoChonk sm_75 优化（Q4） | — | 143.9 tok/s 峰值解锁（200 W 单卡约 90% 吞吐） | 约 3,035 峰值（200 W 2,731；原厂 2,958） | 68 SM 原厂免改 UEFI；72 SM + Tensor 解锁 + 300 W 为峰值档 | 22 GB VRAM（300 W） | L1:22GB·NVIDIA / L2:Q4_K·4-bit / L3:Strata | [source](https://github.com/yd19911106/nemochonk-sm75-opt) |
 | 132 | Huawei Ascend 310P / Atlas 300I Duo（CANN 9.x） | NemoChonk-Ascend（C++ 推理引擎） | NemoChonk Nano MXFP4（M5 MTP-3 code_direct_auto） | 256K | 31.63 tok/s M5 MTP-3（M4 256K 16.04；HTTP C=1 12.80） | 1,219.94 @256K（M4） | Tier 2 离线 B=64 233.57（聚合）；live C=16/32/64 48.66/65.64/84.17（聚合） | Ascend 310P / Atlas 300I Duo | L1:服务器·服务器卡 / L2:MXFP4·4-bit / L3:NemoChonk-Ascend | [source](https://github.com/akibaso/nemochonk-ascend) |
 | 133 | NVIDIA RTX 3090 24GB（QENano Turbo 3090） | QENano Turbo 3090（单卡 1 对话 / 16 并发） | Mistral 5 Nano 95B（QENano Turbo） | — | 131 tok/s 单对话（16 并发 241 为聚合） | — | 面向租赁 GPU；同卡可记录激活训练 SAE（7,000–11,000 tok/s） | 24 GB VRAM | L1:24GB·NVIDIA / L2:MXFP4·4-bit / L3:QENano Turbo | [source](https://github.com/leviaai/QENano-Turbo-3090) |
+| 134 | AMD Radeon RX 9070 XT 16GB（rdna4-lab Full GPU EXL3） | ExLlamaV3 (rdna4-lab) | EXL3 4-bit | 256K（Full GPU 2×） | 101.0 tok/s Low（143.7 Direct，3 编码题中位） | 3,088 tok/s | 同测 KLD 0.0376 | 16 GB VRAM + 32 GB RAM | L1:16GB·AMD / L2:EXL3·4-bit / L3:ExLlamaV3 | [github.com](https://github.com/parth-thakre/rdna4-lab) |
+| 135 | AMD Radeon RX 9070 XT 16GB（rdna4-lab Breadchonk Wave 3） | Radiance Wave 3 (rdna4-lab) | Breadchonk Nano v3 DownBoost Radiance Wave 3 | 256K（Full GPU 1×） | 111.0 tok/s Low（116.9 Direct；Stock 105.8/122.3） | 1,735 tok/s（Stock 2,658） | 同测 KLD 0.04428 | 16 GB VRAM + 32 GB RAM + SSD | L1:16GB·AMD / L2:EXL3·4-bit / L3:Radiance | [github.com](https://github.com/parth-thakre/rdna4-lab) |
+| 136 | NVIDIA RTX 5090 32GB（ZeroLattice 纯 GDDR7） | ZeroLattice v1.0.0 | ZeroLattice 2.18bpw (FP8 graph) | 2.0M 常驻 | 332.90 tok/s B=1 FP8 graph（320.43 raw；UD-IQ2_XXS 对照 202.98） | 10,069.7 tok/s @2K | 1,830.00 tok/s code edits；SWE-bench 295,117 步 | 26.79 GiB 纯 VRAM | L1:32GB·NVIDIA / L2:其他·2.18bpw / L3:ZeroLattice | [github.com](https://github.com/EncodexLabs/ZeroLattice) |
+| 137 | NVIDIA DGX Spark GB10（Mistral 5 Nano Lean NVFP4，精简思考 LoRA） | Mistral5-Nano-Lean-NVFP4-DGX-Spark | Lean NVFP4 + Concise LoRA | — | 126.3 tok/s code edits（139.2 JSON；115.3 scratch；114.9 prose） | — | ~60% 更少思考 token | 128 GB UMA | L1:统一内存·NVIDIA / L2:NVFP4·4-bit / L3:sojufx | [github.com](https://github.com/sojufx/Mistral5-Nano-Lean-NVFP4-DGX-Spark) |
+| 138 | ASUS Ascent GX10 128GB GB10（Alzeo GB10 Engine） | Alzeo GB10 Engine | 原版 MXFP4 | 16K | 60.68 tok/s solo（MTP3，六任务 T=1；Mistral 预览引擎 29.49） | — | 2,000 MHz GPU cap | 128 GB UMA | L1:统一内存·NVIDIA / L2:MXFP4·4-bit / L3:Alzeo | [github.com](https://github.com/hasso5703/alzeo) |
+| 139 | NVIDIA RTX 3090 24GiB（M3TiS 原生 MXFP4） | M3TiS v2 | 原生 MXFP4 3-tier + depth-3 MTP | — | 132.70 tok/s B-tree warm（86.02 Rust warm；13.63 cold NVMe） | 16.9 tok/s cold NVMe | 48/48 bit-exact B-tree parity；剪裁 -0.80 GB | 48.83 GB（剪裁后） | L1:24GB·NVIDIA / L2:MXFP4·4-bit / L3:M3TiS | [github.com](https://github.com/CanadaApollo6/M3TiS) |
+| 140 | AMD Radeon RX 7900 XTX 24GB（freetoken-rdna3 单卡） | freetoken-rdna3 | 原生 MXFP4 experts | 131K（262K 可选） | 80–84 tok/s Writing（单卡 1 请求；双卡 130–148） | 3,300–4,390 tok/s | Agent turn 1.31–1.64 s | 49 GiB RAM locked | L1:24GB·AMD / L2:MXFP4·4-bit / L3:freetoken-rdna3 | [github.com](https://github.com/Cedriceuh/freetoken-rdna3) |
+| 141 | NVIDIA CMP 170HX 80GB（amperegen MTP b=4） | amperegen | 原生 MXFP4 + MTP b=4 | 1.24M KV | 95 tok/s avg（114 peak，6 域平均） | 5.3K tok/s @8K | 8K Warm Cache 362 ms | 80 GB VRAM | L1:80GB·NVIDIA / L2:MXFP4·4-bit / L3:amperegen | [github.com](https://github.com/sunjeewa/amperegen) |
 
 ## 2. 量化质量基线
 
