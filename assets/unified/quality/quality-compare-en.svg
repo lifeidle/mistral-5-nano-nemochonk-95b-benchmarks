@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2699" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="2699" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2959" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="2959" fill="#ffffff"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#1f2328">Quantization quality at comparable size: which pack preserves the model better</text>
 <text x="24" y="59" font-size="12.3" fill="#656d76">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#2563eb" text-anchor="start">Quant · size</text>
@@ -457,8 +457,52 @@
 <text x="788" y="2552" font-size="11.5" font-weight="400" fill="#1f2328">100.0%</text>
 <text x="892" y="2552" font-size="11.2" fill="#1f2328">est 78.2</text>
 <text x="1196" y="2552" font-size="11" fill="#656d76" text-anchor="end">Unsloth</text>
-<text x="24" y="2610" font-size="11.2" fill="#656d76">New: adrienbrault FITQ 2.0 3.15bpw base Mean KL 0.0149/95.43%, r20-waveb14 0.0184/95.55%; saim-x 192E Q3_K 17.76GB KL 0.213 (160E Q3_K 15.33GB 0.304) far better than collapsed 2-bit; dg</text>
-<text x="24" y="2627" font-size="11.2" fill="#656d76">x-spark-inferencetune 0.0195 KLD / Top-10 100%; RNA4219 K=448 pruning saves 5.58 GiB at KL 0.0298.</text>
-<text x="24" y="2644" font-size="11.2" fill="#656d76">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
-<text x="1196" y="2685" font-size="11" fill="#656d76" text-anchor="end">github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
+<rect x="16" y="2578" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="2578" width="3.5" height="30" rx="1.7" fill="#2563eb"/>
+<text x="28" y="2599" font-size="12.5" font-weight="700" fill="#2563eb">🟢 Same-protocol K · Sushi STQ tiers Cooler KLD + Top-1 agreement</text>
+<rect x="20" y="2620" width="1180" height="36" rx="3" fill="#1a7f37" opacity="0.35"/>
+<text x="28" y="2638" font-size="12.3" font-weight="700" fill="#1f2328">Sushi-STQ 2.75bpw (Eigen-SWA E2E) ✓</text>
+<text x="28" y="2652" font-size="10.3" fill="#656d76">34.73 GiB</text>
+<rect x="396" y="2636" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="2636" width="26.0" height="10" rx="3" fill="#1a7f37"/>
+<text x="558" y="2644" font-size="11.5" font-weight="700" fill="#1f2328">0.0302</text>
+<rect x="640" y="2636" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="2636" width="99.3" height="10" rx="3" fill="#1a7f37"/>
+<text x="788" y="2644" font-size="11.5" font-weight="700" fill="#1f2328">93.60%</text>
+<text x="892" y="2644" font-size="11.2" fill="#1f2328">48GB Mac 推荐</text>
+<text x="1196" y="2644" font-size="11" fill="#656d76" text-anchor="end">beamivalice</text>
+<text x="28" y="2676" font-size="12.3" font-weight="400" fill="#1f2328">Sushi-STQ 2bpw</text>
+<text x="28" y="2690" font-size="10.3" fill="#656d76">—</text>
+<rect x="396" y="2674" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="2674" width="68.8" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="2682" font-size="11.5" font-weight="400" fill="#1f2328">0.0799</text>
+<rect x="640" y="2674" width="140" height="10" rx="3" fill="#eaeef2"/>
+<rect x="640" y="2674" width="76.6" height="10" rx="3" fill="#2563eb"/>
+<text x="788" y="2682" font-size="11.5" font-weight="400" fill="#1f2328">90.04%</text>
+<text x="892" y="2682" font-size="11.2" fill="#1f2328">省 12+ GiB</text>
+<text x="1196" y="2682" font-size="11" fill="#656d76" text-anchor="end">beamivalice</text>
+<rect x="16" y="2708" width="1188" height="30" rx="5" fill="#f6f8fa"/>
+<rect x="16" y="2708" width="3.5" height="30" rx="1.7" fill="#2563eb"/>
+<text x="28" y="2729" font-size="12.5" font-weight="700" fill="#2563eb">🟢 Same-protocol L · rdna4-lab RX 9070 XT paired KLD</text>
+<rect x="20" y="2750" width="1180" height="36" rx="3" fill="#1a7f37" opacity="0.35"/>
+<text x="28" y="2768" font-size="12.3" font-weight="700" fill="#1f2328">NemoChonk Nano EXL3 ✓</text>
+<text x="28" y="2782" font-size="10.3" fill="#656d76">32 GB RAM</text>
+<rect x="396" y="2766" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="2766" width="32.4" height="10" rx="3" fill="#1a7f37"/>
+<text x="558" y="2774" font-size="11.5" font-weight="700" fill="#1f2328">0.0376</text>
+<text x="640" y="2774" font-size="11.5" fill="#656d76">—</text>
+<text x="892" y="2774" font-size="11.2" fill="#1f2328">101.0 / 143.7 t/s</text>
+<text x="1196" y="2774" font-size="11" fill="#656d76" text-anchor="end">rdna4-lab</text>
+<text x="28" y="2806" font-size="12.3" font-weight="400" fill="#1f2328">Breadchonk v3 DownBoost Radiance</text>
+<text x="28" y="2820" font-size="10.3" fill="#656d76">32 GB + SSD</text>
+<rect x="396" y="2804" width="155" height="10" rx="3" fill="#eaeef2"/>
+<rect x="396" y="2804" width="38.1" height="10" rx="3" fill="#2563eb"/>
+<text x="558" y="2812" font-size="11.5" font-weight="400" fill="#1f2328">0.04428</text>
+<text x="640" y="2812" font-size="11.5" fill="#656d76">—</text>
+<text x="892" y="2812" font-size="11.2" fill="#1f2328">111.0 / 116.9 t/s W3</text>
+<text x="1196" y="2812" font-size="11" fill="#656d76" text-anchor="end">rdna4-lab</text>
+<text x="24" y="2870" font-size="11.2" fill="#656d76">New: Sushi STQ 2.75bpw (Eigen-SWA E2E KL-tuned) Cooler KLD 0.0302 / Top-1 93.60%, clearly ahead of 2bpw 0.0799 / 90.04%; rdna4-lab RX 9070 XT paired KLD: NemoChonk EXL3 0.0376 beats Bre</text>
+<text x="24" y="2887" font-size="11.2" fill="#656d76">adchonk v3 DownBoost Radiance 0.04428.</text>
+<text x="24" y="2904" font-size="11.2" fill="#656d76">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="2945" font-size="11" fill="#656d76" text-anchor="end">github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
