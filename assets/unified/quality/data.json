@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：Sushi STQ 2.75bpw（Eigen-SWA E2E KL-tuned）Cooler KLD 0.0302 / Top-1 93.60%，明显优于 2bpw 0.0799 / 90.04%；rdna4-lab RX 9070 XT 同测 NemoChonk EXL3 KLD 0.0376 优于 Breadchonk v3 DownBoost Radiance 0.04428。",
-  "note_en": "New: Sushi STQ 2.75bpw (Eigen-SWA E2E KL-tuned) Cooler KLD 0.0302 / Top-1 93.60%, clearly ahead of 2bpw 0.0799 / 90.04%; rdna4-lab RX 9070 XT paired KLD: NemoChonk EXL3 0.0376 beats Breadchonk v3 DownBoost Radiance 0.04428."
+  "note_zh": "新结论：TandemEngine EXL3-H2 + 原生 MXFP4 mean KL 0.0182（prose 0.0165 / code 0.0222）优于 EXL3 Hybrid-3.14 0.0437 与 3.0 standalone 0.0489；CitrusMaxima IQ3_S 3.36bpw WikiText-2 32×2048 PPL 6.046352（99.9% 5-bench），IQ3_XXS 3.11bpw 6.080535。",
+  "note_en": "New: TandemEngine EXL3-H2 + native MXFP4 mean KL 0.0182 (prose 0.0165 / code 0.0222) beats Hybrid-3.14 0.0437 and 3.0 standalone 0.0489; CitrusMaxima IQ3_S 3.36bpw WikiText-2 32x2048 PPL 6.046352 (99.9% 5-bench), IQ3_XXS 3.11bpw 6.080535."
  },
  "groups": [
   {
@@ -555,6 +555,65 @@
      "top1v": null,
      "extra": "111.0 / 116.9 t/s W3",
      "src": "rdna4-lab"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 M · TandemEngine DGX Spark EXL3/H2 三档 mean KL（prose/code）",
+   "title_en": "🟢 Same-protocol M · TandemEngine DGX Spark EXL3/H2 mean KL (prose/code)",
+   "rows": [
+    {
+     "name": "EXL3-H2 + 原生 MXFP4",
+     "size": "~54.0 GB",
+     "kld": 0.0182,
+     "top1": "—",
+     "top1v": null,
+     "extra": "0.0165/0.0222 · 70.8 t/s",
+     "src": "TandemEngine",
+     "best": true
+    },
+    {
+     "name": "EXL3 Hybrid-3.14",
+     "size": "42.7 GB",
+     "kld": 0.0437,
+     "top1": "—",
+     "top1v": null,
+     "extra": "0.0437/0.0535 · 72.3 t/s",
+     "src": "TandemEngine"
+    },
+    {
+     "name": "EXL3 3.0 standalone",
+     "size": "41.1 GB",
+     "kld": 0.0489,
+     "top1": "—",
+     "top1v": null,
+     "extra": "0.0469/0.0628 · 74.9 t/s",
+     "src": "TandemEngine"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 N · CitrusMaxima WikiText-2 32×2048（RTX A5000 Laptop）",
+   "title_en": "🟢 Same-protocol N · CitrusMaxima WikiText-2 32x2048 (RTX A5000 Laptop)",
+   "rows": [
+    {
+     "name": "GSQ-RCO IQ3_S 3.36bpw",
+     "size": "15.27 GiB",
+     "kld": null,
+     "top1": "99.9% 5-bench",
+     "top1v": 99.9,
+     "extra": "PPL 6.046352 · 76.8 t/s",
+     "src": "CitrusMaxima",
+     "best": true
+    },
+    {
+     "name": "GSQ-RCO IQ3_XXS 3.11bpw",
+     "size": "15.26 GiB",
+     "kld": null,
+     "top1": "99.8% 5-bench",
+     "top1v": 99.8,
+     "extra": "PPL 6.080535 · 91.1 t/s",
+     "src": "CitrusMaxima"
     }
    ]
   }
