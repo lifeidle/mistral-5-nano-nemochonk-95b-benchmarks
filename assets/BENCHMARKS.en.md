@@ -63,7 +63,7 @@ Active weights 9.61->5.53 GB (-42.5%); Q8_0 greedy 16 probes BF16 11/16 vs Q8 9/
 | IQ3_XXS | 41.0 GB | 0.0318 | 95.04% | 95.51% |
 | IQ2_XXS | 29.7 GB | 0.1061 | 91.10% | 91.76% |
 
-## 1. Matrix overview (141 runs)
+## 1. Matrix overview (150 runs)
 
 | # | Hardware | Engine | Quant | Context | Decode tok/s | Prefill | Quality / notes | VRAM | Three-layer tags | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -208,6 +208,15 @@ Active weights 9.61->5.53 GB (-42.5%); Q8_0 greedy 16 probes BF16 11/16 vs Q8 9/
 | 139 | NVIDIA RTX 3090 24GiB（M3TiS 原生 MXFP4） | M3TiS v2 | 原生 MXFP4 3-tier + depth-3 MTP | — | 132.70 tok/s B-tree warm（86.02 Rust warm；13.63 cold NVMe） | 16.9 tok/s cold NVMe | 48/48 bit-exact B-tree parity；剪裁 -0.80 GB | 48.83 GB（剪裁后） | L1:24GB·NVIDIA / L2:MXFP4·4-bit / L3:M3TiS | [github.com](https://github.com/CanadaApollo6/M3TiS) |
 | 140 | AMD Radeon RX 7900 XTX 24GB（freetoken-rdna3 单卡） | freetoken-rdna3 | 原生 MXFP4 experts | 131K（262K 可选） | 80–84 tok/s Writing（单卡 1 请求；双卡 130–148） | 3,300–4,390 tok/s | Agent turn 1.31–1.64 s | 49 GiB RAM locked | L1:24GB·AMD / L2:MXFP4·4-bit / L3:freetoken-rdna3 | [github.com](https://github.com/Cedriceuh/freetoken-rdna3) |
 | 141 | NVIDIA CMP 170HX 80GB（amperegen MTP b=4） | amperegen | 原生 MXFP4 + MTP b=4 | 1.24M KV | 95 tok/s avg（114 peak，6 域平均） | 5.3K tok/s @8K | 8K Warm Cache 362 ms | 80 GB VRAM | L1:80GB·NVIDIA / L2:MXFP4·4-bit / L3:amperegen | [github.com](https://github.com/sunjeewa/amperegen) |
+| 142 | NVIDIA DGX Spark GB10（TandemEngine EXL3 3.0） | TandemEngine v0.26.0 | TandemLLM EXL3 3.0 standalone | 64K | 74.9 tok/s x1（81.4 greedy / 78.8 code；x4 159.3 为聚合） | 2,982 / 3,028 / 2,971 @8K/32K/64K | mean KL 0.0489（prose 0.0469 / code 0.0628） | 41.1 / 46.3 GB（64k peak） | L1:统一内存·NVIDIA / L2:EXL3·3.0bpw / L3:TandemEngine | [github.com](https://github.com/TandemLLM/TandemEngine) |
+| 143 | NVIDIA DGX Spark GB10（TandemEngine EXL3 Hybrid-3.14） | TandemEngine v0.26.0 | TandemLLM EXL3 Hybrid-3.14 (8×3.5b + 20×3.0b) | 64K | 72.3 tok/s x1（77.0 greedy / 80.2 code） | 2,950 / 2,995 / 2,926 @8K/32K/64K | mean KL 0.0437（prose 0.0437 / code 0.0535） | 42.7 / 47.9 GB（64k peak） | L1:统一内存·NVIDIA / L2:EXL3·3.14bpw / L3:TandemEngine | [github.com](https://github.com/TandemLLM/TandemEngine) |
+| 144 | NVIDIA DGX Spark GB10（TandemEngine EXL3-H2-MXFP4 质量档） | TandemEngine v0.26.0 | EXL3-H2 overlay + 原生 MXFP4 | 64K | 70.8 tok/s x1（70.5 greedy / 78.9 code） | 3,431 / 3,447 / 3,376 @8K/32K/64K | mean KL 0.0182（prose 0.0165 / code 0.0222）最佳 | ~54.0 GB（64k peak） | L1:统一内存·NVIDIA / L2:MXFP4·4-bit / L3:TandemEngine | [github.com](https://github.com/TandemLLM/TandemEngine) |
+| 145 | NVIDIA RTX A5000 Laptop 16GB（CitrusMaxima IQ3_S） | CitrusMaxima v1.0 | GSQ-RCO IQ3_S 3.36bpw | 204,800 | 76.8 tok/s @4K（72.2 @64K / 70.4 @128K / 67.8 @200K / 107.2 essay128） | 2,368 @64K · 2,248 @128K · 2,046.5 @200K | WikiText-2 32×2048 PPL 6.046352 · 99.9% 5-bench avg | 15.27 GiB | L1:16GB·NVIDIA / L2:UD-IQ·3.36bpw / L3:CitrusMaxima | [github.com](https://github.com/semcarceri/citrusmaxima) |
+| 146 | NVIDIA RTX A5000 Laptop 16GB（CitrusMaxima IQ3_XXS） | CitrusMaxima v1.0 | GSQ-RCO IQ3_XXS 3.11bpw | 204,800 | 91.1 tok/s @1K（73.6 @64K / 67.1 @128K / 63.2 @200K / 107.2 essay128） | 2,372.4 @64K · 2,256.6 @128K · 2,062.1 @200K | WikiText-2 32×2048 PPL 6.080535 · 99.8% 5-bench avg | 15.26 GiB | L1:16GB·NVIDIA / L2:UD-IQ·3.11bpw / L3:CitrusMaxima | [github.com](https://github.com/semcarceri/citrusmaxima) |
+| 147 | AMD RX 9070 XT 16GB + Radeon AI PRO R9700 32GB（Radiance IQ8R） | Radiance 2.13.0 | IQ8R 8-bit trunk + MXFP4 experts | 256K | 201 tok/s（coding turns） | — | 24/24 agent-eval hardest 8 tasks @ high effort | 两卡拆分 | L1:32GB·AMD / L2:MXFP4·8-bit / L3:Radiance | [github.com](https://github.com/kr4ckhe4d/local-llm-benchmarks) |
+| 148 | AMD Radeon RX 9070 XT 16GB（llama.cpp-rdna-lab Q4） | llama.cpp-rdna-lab | GGUF Q4 4-bit | 475K | 52 tok/s behind 451K tokens | 451K tokens in 134 s | — | 16 GB VRAM | L1:16GB·AMD / L2:其他·4-bit / L3:llama.cpp | [github.com](https://github.com/MrLordCat/llama.cpp-rdna-lab) |
+| 149 | 2× AMD Radeon RX 9070 XT 16GB（llama.cpp-rdna-lab Q4 + MTP） | llama.cpp-rdna-lab | GGUF Q4 4-bit + MTP | 256K（128K MTP） | 96 tok/s @128K with MTP（72 tok/s 无 MTP） | 178K in 29 s | — | 2×16 GB VRAM | L1:多卡·AMD / L2:其他·4-bit / L3:llama.cpp | [github.com](https://github.com/MrLordCat/llama.cpp-rdna-lab) |
+| 150 | NVIDIA RTX 3090 capped 10GB（tqLLM Nano 95B） | tqLLM | GGUF Q4（10GB 上限分层） | 32,768 | 90.8 tok/s chat（8GB 上限 86.8） | 2,810 tok/s @4K | — | 10 GB VRAM cap | L1:24GB·NVIDIA / L2:其他·4-bit / L3:tqLLM | [github.com](https://github.com/turbo-tan/tqllm) |
 
 ## 2. Quant quality baseline
 
