@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：TandemEngine EXL3-H2 + 原生 MXFP4 mean KL 0.0182（prose 0.0165 / code 0.0222）优于 EXL3 Hybrid-3.14 0.0437 与 3.0 standalone 0.0489；CitrusMaxima IQ3_S 3.36bpw WikiText-2 32×2048 PPL 6.046352（99.9% 5-bench），IQ3_XXS 3.11bpw 6.080535。",
-  "note_en": "New: TandemEngine EXL3-H2 + native MXFP4 mean KL 0.0182 (prose 0.0165 / code 0.0222) beats Hybrid-3.14 0.0437 and 3.0 standalone 0.0489; CitrusMaxima IQ3_S 3.36bpw WikiText-2 32x2048 PPL 6.046352 (99.9% 5-bench), IQ3_XXS 3.11bpw 6.080535."
+  "note_zh": "新结论：orinfer Jetson AGX Orin Q6_0 + selective Q8 相比原版 BF16+MXFP4 仅 KLD 0.0039 mean，单流从 12.8 提到 30.3 tok/s；SmallTide DGX Spark FP8 73.2 tok/s（ΔNLL +0.005）比 Strict BF16 60.2 tok/s（ΔNLL +0.001）更快但数值漂移略大。",
+  "note_en": "New: orinfer Jetson AGX Orin Q6_0 + selective Q8 adds only 0.0039 mean KLD vs original BF16+MXFP4 while lifting single-stream 12.8 -> 30.3 tok/s; SmallTide DGX Spark FP8 73.2 tok/s (ΔNLL +0.005) beats Strict BF16 60.2 tok/s (ΔNLL +0.001) at slightly larger numerical drift."
  },
  "groups": [
   {
@@ -614,6 +614,56 @@
      "top1v": 99.8,
      "extra": "PPL 6.080535 · 91.1 t/s",
      "src": "CitrusMaxima"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 O · orinfer Jetson AGX Orin（vs Original BF16+MXFP4）",
+   "title_en": "🟢 Same-protocol O · orinfer Jetson AGX Orin (vs Original BF16+MXFP4)",
+   "rows": [
+    {
+     "name": "Q6_0 + selective Q8",
+     "size": "50.50 GiB",
+     "kld": 0.0039,
+     "top1": "—",
+     "top1v": null,
+     "extra": "30.3 t/s · doc10 0.0035",
+     "src": "orinfer",
+     "best": true
+    },
+    {
+     "name": "Original BF16 + MXFP4",
+     "size": "55.68 GiB",
+     "kld": 0,
+     "top1": "—",
+     "top1v": null,
+     "extra": "12.8 t/s 基线",
+     "src": "orinfer"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 P · SmallTide DGX Spark FP8 vs Strict BF16（ΔNLL 数值精度）",
+   "title_en": "⚠ Cross-protocol reference P · SmallTide DGX Spark FP8 vs Strict BF16 (ΔNLL)",
+   "rows": [
+    {
+     "name": "SmallTide v0.4.4 FP8",
+     "size": "128 GB UMA",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "ΔNLL +0.005 · 73.2/78.1/139.9",
+     "src": "SmallTide",
+     "best": true
+    },
+    {
+     "name": "SmallTide v0.4.4 Strict BF16",
+     "size": "128 GB UMA",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "ΔNLL +0.001 · 60.2/66.8/112.1",
+     "src": "SmallTide"
     }
    ]
   }
