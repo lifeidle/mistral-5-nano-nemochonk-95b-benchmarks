@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2959" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="2959" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3257" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="3257" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
@@ -501,8 +501,56 @@
 <text x="640" y="2812" font-size="11.5" fill="#8b949e">—</text>
 <text x="892" y="2812" font-size="11.2" fill="#e6edf3">111.0 / 116.9 t/s W3</text>
 <text x="1196" y="2812" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
-<text x="24" y="2870" font-size="11.2" fill="#8b949e">New: Sushi STQ 2.75bpw (Eigen-SWA E2E KL-tuned) Cooler KLD 0.0302 / Top-1 93.60%, clearly ahead of 2bpw 0.0799 / 90.04%; rdna4-lab RX 9070 XT paired KLD: NemoChonk EXL3 0.0376 beats Bre</text>
-<text x="24" y="2887" font-size="11.2" fill="#8b949e">adchonk v3 DownBoost Radiance 0.04428.</text>
-<text x="24" y="2904" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
-<text x="1196" y="2945" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
+<rect x="16" y="2838" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2838" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2859" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol M · TandemEngine DGX Spark EXL3/H2 mean KL (prose/code)</text>
+<rect x="20" y="2880" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2898" font-size="12.3" font-weight="700" fill="#e6edf3">EXL3-H2 + 原生 MXFP4 ✓</text>
+<text x="28" y="2912" font-size="10.3" fill="#8b949e">~54.0 GB</text>
+<rect x="396" y="2896" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2896" width="15.7" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2904" font-size="11.5" font-weight="700" fill="#e6edf3">0.0182</text>
+<text x="640" y="2904" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2904" font-size="11.2" fill="#e6edf3">0.0165/0.0222 · 70.8 t/s</text>
+<text x="1196" y="2904" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
+<text x="28" y="2936" font-size="12.3" font-weight="400" fill="#e6edf3">EXL3 Hybrid-3.14</text>
+<text x="28" y="2950" font-size="10.3" fill="#8b949e">42.7 GB</text>
+<rect x="396" y="2934" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2934" width="37.6" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2942" font-size="11.5" font-weight="400" fill="#e6edf3">0.0437</text>
+<text x="640" y="2942" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2942" font-size="11.2" fill="#e6edf3">0.0437/0.0535 · 72.3 t/s</text>
+<text x="1196" y="2942" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
+<text x="28" y="2974" font-size="12.3" font-weight="400" fill="#e6edf3">EXL3 3.0 standalone</text>
+<text x="28" y="2988" font-size="10.3" fill="#8b949e">41.1 GB</text>
+<rect x="396" y="2972" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2972" width="42.1" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2980" font-size="11.5" font-weight="400" fill="#e6edf3">0.0489</text>
+<text x="640" y="2980" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2980" font-size="11.2" fill="#e6edf3">0.0469/0.0628 · 74.9 t/s</text>
+<text x="1196" y="2980" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
+<rect x="16" y="3006" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="3006" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="3027" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol N · CitrusMaxima WikiText-2 32x2048 (RTX A5000 Laptop)</text>
+<rect x="20" y="3048" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="3066" font-size="12.3" font-weight="700" fill="#e6edf3">GSQ-RCO IQ3_S 3.36bpw ✓</text>
+<text x="28" y="3080" font-size="10.3" fill="#8b949e">15.27 GiB</text>
+<text x="396" y="3072" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="3064" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3064" width="139.4" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="3072" font-size="11.5" font-weight="700" fill="#e6edf3">99.9% 5-bench</text>
+<text x="892" y="3072" font-size="11.2" fill="#e6edf3">PPL 6.046352 · 76.8 t/s</text>
+<text x="1196" y="3072" font-size="11" fill="#8b949e" text-anchor="end">CitrusMaxima</text>
+<text x="28" y="3104" font-size="12.3" font-weight="400" fill="#e6edf3">GSQ-RCO IQ3_XXS 3.11bpw</text>
+<text x="28" y="3118" font-size="10.3" fill="#8b949e">15.26 GiB</text>
+<text x="396" y="3110" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="3102" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3102" width="138.7" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3110" font-size="11.5" font-weight="400" fill="#e6edf3">99.8% 5-bench</text>
+<text x="892" y="3110" font-size="11.2" fill="#e6edf3">PPL 6.080535 · 91.1 t/s</text>
+<text x="1196" y="3110" font-size="11" fill="#8b949e" text-anchor="end">CitrusMaxima</text>
+<text x="24" y="3168" font-size="11.2" fill="#8b949e">New: TandemEngine EXL3-H2 + native MXFP4 mean KL 0.0182 (prose 0.0165 / code 0.0222) beats Hybrid-3.14 0.0437 and 3.0 standalone 0.0489; CitrusMaxima IQ3_S 3.36bpw WikiText-2 32x2048 PP</text>
+<text x="24" y="3185" font-size="11.2" fill="#8b949e">L 6.046352 (99.9% 5-bench), IQ3_XXS 3.11bpw 6.080535.</text>
+<text x="24" y="3202" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="3243" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks</text>
 </svg>
